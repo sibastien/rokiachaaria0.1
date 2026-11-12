@@ -771,316 +771,827 @@
             <div>
               <h3 class="text-lg font-bold text-white flex items-center gap-2">
                 <i data-lucide="search" class="w-5 h-5 text-lime-400"></i>
-                إدارة SEO والظهور في محركات البحث
+                <span>منصة إدارة الـ SEO والظهور الرقمي المتقدمة</span>
               </h3>
-              <p class="text-xs text-slate-400 mt-0.5">تحكم كامل في بيانات SEO، التحويلات، robots.txt، والتحليل الشامل لكل صفحة</p>
+              <p class="text-xs text-slate-400 mt-0.5">تحكم مركزي شامل: الميتا، المعاينة الحية، الروابط والتحويلات 301، Sitemap، Robots، وفهرسة IndexNow</p>
             </div>
-            <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-800 p-1 rounded-xl text-xs flex-wrap">
+            <div class="flex items-center gap-1 bg-slate-900 border border-slate-800 p-1 rounded-xl text-xs flex-wrap">
               <button onclick="switchSeoSubtab('overview')" id="seoSubtabOverview"
-                      class="px-3 py-1.5 rounded-lg font-bold bg-lime-500 text-slate-900 transition-all">نظرة عامة</button>
+                      class="px-3 py-1.5 rounded-lg font-bold bg-lime-500 text-slate-900 transition-all flex items-center gap-1.5">
+                <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+                <span>نظرة عامة</span>
+              </button>
               <button onclick="switchSeoSubtab('pages')" id="seoSubtabPages"
-                      class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all">وصف الصفحات</button>
-              <button onclick="switchSeoSubtab('redirects')" id="seoSubtabRedirects"
-                      class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all">التحويلات</button>
+                      class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                <span>إدارة الصفحات والميتا</span>
+              </button>
+              <button onclick="switchSeoSubtab('urls')" id="seoSubtabUrls"
+                      class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+                <i data-lucide="link-2" class="w-3.5 h-3.5"></i>
+                <span>الروابط والتحويلات 301</span>
+              </button>
+              <button onclick="switchSeoSubtab('sitemap')" id="seoSubtabSitemap"
+                      class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+                <i data-lucide="map" class="w-3.5 h-3.5"></i>
+                <span>Sitemap.xml</span>
+              </button>
               <button onclick="switchSeoSubtab('robots')" id="seoSubtabRobots"
-                      class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all">Robots.txt</button>
+                      class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+                <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+                <span>Robots.txt</span>
+              </button>
+              <button onclick="switchSeoSubtab('indexing')" id="seoSubtabIndexing"
+                      class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                <span>الفهرسة و IndexNow</span>
+              </button>
               <button onclick="switchSeoSubtab('analysis')" id="seoSubtabAnalysis"
-                      class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all">تحليل SEO</button>
+                      class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <span>التدقيق المتقدم</span>
+              </button>
             </div>
           </div>
 
-          <!-- ── OVERVIEW ── -->
+          <!-- ── PANE 1: OVERVIEW DASHBOARD ── -->
           <div id="seo-pane-overview" class="space-y-6">
-            <!-- Score cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-                <p class="text-xs text-slate-400 mb-1">متوسط نقاط SEO</p>
+            <!-- 8 Real-time KPI Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl relative overflow-hidden">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs text-slate-400">متوسط صحة الـ SEO</span>
+                  <i data-lucide="gauge" class="w-4 h-4 text-lime-400"></i>
+                </div>
                 <h3 id="seoAvgScore" class="text-3xl font-black text-lime-400">-</h3>
-                <p class="text-[11px] text-slate-500 mt-1">من 100 نقطة</p>
+                <p class="text-[11px] text-slate-500 mt-1">من أصل 100 نقطة قياسية</p>
               </div>
-              <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-                <p class="text-xs text-slate-400 mb-1">الصفحات المحللة</p>
+
+              <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl relative overflow-hidden">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs text-slate-400">إجمالي صفحات الموقع</span>
+                  <i data-lucide="layers" class="w-4 h-4 text-sky-400"></i>
+                </div>
                 <h3 id="seoTotalPages" class="text-3xl font-black text-white">-</h3>
-                <p class="text-[11px] text-slate-500 mt-1">صفحات ثابتة + مقالات</p>
+                <p class="text-[11px] text-slate-500 mt-1"><span id="seoIndexedCount" class="text-emerald-400 font-bold">-</span> صفحة مؤهلة للفهرسة</p>
               </div>
-              <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-                <p class="text-xs text-slate-400 mb-1">مشاكل حرجة</p>
-                <h3 id="seoCriticalIssues" class="text-3xl font-black text-red-400">-</h3>
-                <p class="text-[11px] text-slate-500 mt-1">تحتاج إصلاح فوري</p>
+
+              <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl relative overflow-hidden">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs text-slate-400">عناوين مفقودة / مكررة</span>
+                  <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i>
+                </div>
+                <div class="flex items-baseline gap-2">
+                  <h3 id="seoMissingTitles" class="text-2xl font-black text-amber-400">-</h3>
+                  <span class="text-xs text-slate-500">مفقود</span>
+                  <span class="text-slate-700">|</span>
+                  <h3 id="seoDupTitles" class="text-2xl font-black text-amber-300">-</h3>
+                  <span class="text-xs text-slate-500">مكرر</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">تؤثر مباشرة على CTR في البحث</p>
               </div>
-              <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-                <p class="text-xs text-slate-400 mb-1">التحويلات النشطة</p>
-                <h3 id="seoActiveRedirects" class="text-3xl font-black text-sky-400">-</h3>
-                <p class="text-[11px] text-slate-500 mt-1">قاعدة redirect</p>
+
+              <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl relative overflow-hidden">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs text-slate-400">أوصاف مفقودة / مكررة</span>
+                  <i data-lucide="file-question" class="w-4 h-4 text-rose-400"></i>
+                </div>
+                <div class="flex items-baseline gap-2">
+                  <h3 id="seoMissingDescs" class="text-2xl font-black text-rose-400">-</h3>
+                  <span class="text-xs text-slate-500">مفقود</span>
+                  <span class="text-slate-700">|</span>
+                  <h3 id="seoDupDescs" class="text-2xl font-black text-rose-300">-</h3>
+                  <span class="text-xs text-slate-500">مكرر</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">Meta Description الناقصة</p>
               </div>
             </div>
 
-            <!-- Action buttons -->
-            <div class="flex flex-wrap gap-3">
-              <button onclick="runSeoAnalysis()" id="btnRunAnalysis"
-                      class="flex items-center gap-2 bg-lime-500 hover:bg-lime-400 text-slate-900 font-bold text-xs px-5 py-2.5 rounded-xl shadow-lg shadow-lime-500/20 transition-all">
-                <i data-lucide="scan-search" class="w-4 h-4"></i>
-                <span>تشغيل تحليل SEO الشامل</span>
-              </button>
-              <button onclick="triggerIndexNow()"
-                      class="flex items-center gap-2 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 font-bold text-xs px-5 py-2.5 rounded-xl transition-all">
-                <i data-lucide="zap" class="w-4 h-4"></i>
-                <span>إرسال IndexNow لمحركات البحث</span>
-              </button>
-              <a href="/sitemap.xml" target="_blank"
-                 class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs px-5 py-2.5 rounded-xl transition-all">
-                <i data-lucide="map" class="w-4 h-4"></i>
-                <span>معاينة Sitemap.xml</span>
-              </a>
+            <!-- Two Status Cards (Sitemap & IndexNow) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Sitemap status widget -->
+              <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-400">
+                      <i data-lucide="map" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-sm text-white">حالة خريطة الموقع (Sitemap.xml)</h4>
+                      <p class="text-xs text-slate-400">تحديث تلقائي ديناميكي لكافة الروابط المنشورة</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    نشط وصحيح
+                  </span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+                  <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800/80">
+                    <span class="text-slate-400 block text-[11px]">الروابط المدرجة:</span>
+                    <span id="seoDashSitemapCount" class="font-black text-white text-base">-</span>
+                  </div>
+                  <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800/80">
+                    <span class="text-slate-400 block text-[11px]">آخر توليد:</span>
+                    <span id="seoDashSitemapDate" class="font-mono text-slate-300 text-xs">-</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 pt-1">
+                  <a href="/sitemap.xml" target="_blank" class="flex-1 py-2 px-3 text-center bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    معاينة الملف المباشر
+                  </a>
+                  <button onclick="regenerateSitemapNow()" class="py-2 px-3 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    تحديث فوري
+                  </button>
+                </div>
+              </div>
+
+              <!-- IndexNow status widget -->
+              <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-xl bg-lime-500/10 flex items-center justify-center text-lime-400">
+                      <i data-lucide="zap" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-sm text-white">فهرسة IndexNow السريعة</h4>
+                      <p class="text-xs text-slate-400">إشعار محركات البحث (Bing, Yandex) بالتحديثات فوراً</p>
+                    </div>
+                  </div>
+                  <span id="seoDashIndexNowBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-lime-500/15 text-lime-400">
+                    المفتاح مفعل ✓
+                  </span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+                  <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800/80">
+                    <span class="text-slate-400 block text-[11px]">آخر إرسال:</span>
+                    <span id="seoDashLastSubmitDate" class="font-mono text-slate-300 text-xs">-</span>
+                  </div>
+                  <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800/80">
+                    <span class="text-slate-400 block text-[11px]">الروابط المُرسلة:</span>
+                    <span id="seoDashLastSubmitCount" class="font-black text-lime-400 text-base">-</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 pt-1">
+                  <button onclick="submitAllUrlsIndexNow()" class="flex-1 py-2 px-3 bg-lime-500 hover:bg-lime-400 text-slate-900 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-lg shadow-lime-500/15">
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                    إرسال جميع الروابط الآن
+                  </button>
+                  <button onclick="switchSeoSubtab('indexing')" class="py-2 px-3 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition">
+                    سجل الإرسال
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <!-- Pages score table -->
+            <!-- Pages score & health table -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-              <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
-                <h4 class="font-bold text-sm text-white">نقاط SEO لكل صفحة</h4>
-                <span class="text-xs text-slate-500">آخر تحليل: <span id="seoLastScan">لم يتم بعد</span></span>
+              <div class="px-5 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h4 class="font-bold text-sm text-white">حالة الـ SEO لكل صفحة في الموقع</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">تقييم شامل لسلامة العناوين والأوصاف والبيانات المنظمة</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="runSeoAnalysis()" class="bg-lime-500 hover:bg-lime-400 text-slate-900 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                    <i data-lucide="scan-search" class="w-3.5 h-3.5"></i>
+                    <span>إعادة فحص كافة الصفحات</span>
+                  </button>
+                </div>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-right text-xs">
                   <thead class="bg-slate-950/70 text-slate-400 font-bold border-b border-slate-800">
                     <tr>
-                      <th class="p-4">الصفحة</th>
-                      <th class="p-4">الرابط</th>
-                      <th class="p-4">نقاط SEO</th>
-                      <th class="p-4">المشاكل</th>
-                      <th class="p-4 text-center">إجراءات</th>
+                      <th class="p-3.5">الصفحة</th>
+                      <th class="p-3.5">الرابط</th>
+                      <th class="p-3.5">العنوان Meta Title</th>
+                      <th class="p-3.5">الوصف Description</th>
+                      <th class="p-3.5">نقاط SEO</th>
+                      <th class="p-3.5 text-center">إجراءات</th>
                     </tr>
                   </thead>
                   <tbody id="seoOverviewTableBody" class="divide-y divide-slate-800/60">
-                    <tr><td colspan="5" class="text-center py-8 text-slate-500">اضغط "تشغيل تحليل SEO" لعرض النتائج</td></tr>
+                    <tr><td colspan="6" class="text-center py-8 text-slate-500">جاري تحميل تقرير الصفحات...</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
           </div>
 
-          <!-- ── PAGE META ── -->
+          <!-- ── PANE 2: PAGE & METADATA MANAGER WITH LIVE SERP PREVIEW ── -->
           <div id="seo-pane-pages" class="hidden space-y-4">
-            <div class="flex items-center justify-between">
-              <p class="text-xs text-slate-400">اختر صفحة من القائمة لتعديل بياناتها. التغييرات تُحفظ في قاعدة البيانات مباشرةً.</p>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-              <!-- Pages list -->
-              <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-                <div class="px-4 py-3 border-b border-slate-800">
-                  <h4 class="font-bold text-sm text-white">الصفحات</h4>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-xs text-slate-400">تعديل الميتا والبيانات المنظمة لجميع الصفحات. <span class="text-lime-400 font-semibold">تُطبّق التعديلات فوراً على استجابة الخادم الأولية (SSR).</span></p>
+              <!-- Filters -->
+              <div class="flex items-center gap-2">
+                <div class="relative">
+                  <i data-lucide="search" class="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                  <input type="text" id="seoPagesSearchInput" oninput="filterSeoPages()" placeholder="ابحث باسم أو رابط الصفحة..."
+                         class="bg-slate-950 border border-slate-800 text-slate-200 text-xs py-1.5 pr-8 pl-3 rounded-xl focus:outline-none focus:border-lime-500 w-56">
                 </div>
-                <div id="seoPagesList" class="divide-y divide-slate-800/60 max-h-[520px] overflow-y-auto">
-                  <div class="text-center py-6 text-slate-500 text-xs">جاري تحميل الصفحات...</div>
+                <select id="seoPagesCategoryFilter" onchange="filterSeoPages()" class="bg-slate-950 border border-slate-800 text-slate-300 text-xs py-1.5 px-3 rounded-xl focus:outline-none focus:border-lime-500">
+                  <option value="all">كل الصفحات</option>
+                  <option value="static">صفحات ثابتة</option>
+                  <option value="article">المقالات المنشورة</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <!-- Left: Pages list -->
+              <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col h-[700px]">
+                <div class="px-4 py-3 border-b border-slate-800 bg-slate-950/60 flex items-center justify-between">
+                  <h4 class="font-bold text-xs text-white">قائمة الصفحات (<span id="seoPagesFilteredCount">-</span>)</h4>
+                  <span class="text-[10px] text-slate-500">انقر لاختيار الصفحة</span>
+                </div>
+                <div id="seoPagesList" class="divide-y divide-slate-800/60 overflow-y-auto flex-1">
+                  <div class="text-center py-10 text-slate-500 text-xs">جاري تحميل الصفحات...</div>
                 </div>
               </div>
 
-              <!-- Meta editor -->
-              <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+              <!-- Right: Metadata Editor & Live Previews -->
+              <div class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-5 overflow-y-auto max-h-[700px]">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                  <h4 class="font-bold text-sm text-white flex items-center gap-2">
-                    <i data-lucide="edit-3" class="w-4 h-4 text-lime-400"></i>
-                    <span id="seoMetaEditorTitle">اختر صفحة للتعديل</span>
-                  </h4>
-                  <button onclick="saveSeoPageMeta()" id="btnSavePageMeta"
-                          class="hidden bg-lime-500 hover:bg-lime-400 text-slate-900 font-bold text-xs px-4 py-1.5 rounded-lg flex items-center gap-1.5 transition-all">
-                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                    <span>حفظ</span>
-                  </button>
+                  <div>
+                    <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                      <i data-lucide="edit-3" class="w-4 h-4 text-lime-400"></i>
+                      <span id="seoMetaEditorTitle">اختر صفحة من القائمة للتعديل</span>
+                    </h4>
+                    <p id="seoMetaEditorSubtitle" class="text-[11px] text-slate-500 font-mono mt-0.5">---</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="saveSeoPageMeta()" id="btnSavePageMeta"
+                            class="hidden bg-lime-500 hover:bg-lime-400 text-slate-900 font-bold text-xs px-5 py-2 rounded-xl flex items-center gap-1.5 transition-all shadow-lg shadow-lime-500/20">
+                      <i data-lucide="check" class="w-4 h-4"></i>
+                      <span>حفظ وتطبيق فوراً</span>
+                    </button>
+                  </div>
                 </div>
+
                 <input type="hidden" id="seoEditingPageKey">
 
-                <div id="seoMetaEditorEmpty" class="flex flex-col items-center justify-center py-16 gap-3 text-slate-600">
-                  <i data-lucide="mouse-pointer-click" class="w-10 h-10"></i>
-                  <p class="text-sm">اختر صفحة من القائمة اليسرى للبدء بالتحرير</p>
+                <div id="seoMetaEditorEmpty" class="flex flex-col items-center justify-center py-24 gap-3 text-slate-600">
+                  <i data-lucide="mouse-pointer-click" class="w-12 h-12 text-slate-700"></i>
+                  <p class="text-sm font-medium">اختر صفحة من القائمة للبدء بتحرير بيانات الـ SEO والمعاينة الحية</p>
                 </div>
 
-                <div id="seoMetaEditorForm" class="hidden space-y-3 text-xs">
-                  <!-- Row 1 -->
+                <div id="seoMetaEditorForm" class="hidden space-y-4 text-xs">
+
+                  <!-- ── LIVE GOOGLE SEARCH SERP PREVIEW ── -->
+                  <div class="bg-slate-950 border border-slate-800/80 rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center justify-between border-b border-slate-850 pb-2">
+                      <span class="font-bold text-xs text-slate-300 flex items-center gap-1.5">
+                        <i data-lucide="search" class="w-3.5 h-3.5 text-blue-400"></i>
+                        المعاينة الحية لنتيجة البحث في Google (SERP Preview)
+                      </span>
+                      <div class="flex items-center gap-1 text-[10px] bg-slate-900 p-0.5 rounded-lg border border-slate-800">
+                        <button type="button" onclick="setSerpDevice('desktop')" id="btnSerpDesktop" class="px-2 py-0.5 rounded bg-slate-800 text-white font-bold">سطح المكتب</button>
+                        <button type="button" onclick="setSerpDevice('mobile')" id="btnSerpMobile" class="px-2 py-0.5 rounded text-slate-400">الجوال</button>
+                      </div>
+                    </div>
+                    <!-- Google Card -->
+                    <div id="serpPreviewCard" class="bg-white text-slate-900 p-4 rounded-xl shadow-sm text-right dir-rtl max-w-xl">
+                      <div class="flex items-center gap-2 mb-1">
+                        <div class="w-5 h-5 rounded-full bg-sky-100 flex items-center justify-center text-[10px] text-sky-700 font-bold">
+                          ر
+                        </div>
+                        <div class="text-[12px] text-slate-700 leading-tight">
+                          <span class="block font-semibold">منصة الرقية الشرعية أونلاين</span>
+                          <span id="serpPreviewBreadcrumb" class="text-[11px] text-slate-500 font-mono dir-ltr text-right">https://roqiaonline.com › ...</span>
+                        </div>
+                      </div>
+                      <h4 id="serpPreviewTitle" class="text-blue-700 hover:underline font-medium text-base sm:text-lg leading-snug cursor-pointer line-clamp-1 mb-1">
+                        عنوان الصفحة في نتائج البحث
+                      </h4>
+                      <p id="serpPreviewDesc" class="text-slate-600 text-xs sm:text-sm leading-relaxed line-clamp-2">
+                        الوصف التعريفي للصفحة يظهر هنا كما يراه المستخدم في محرك بحث جوجل بدقة...
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- ── TITLE & FOCUS KEYWORD ── -->
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label class="block font-semibold text-slate-300 mb-1 flex items-center justify-between">
-                        <span>عنوان Meta Title</span>
-                        <span id="seoCntTitle" class="font-mono text-slate-500">0/60</span>
+                        <span>عنوان الصفحة (Meta Title) *</span>
+                        <span id="seoCntTitle" class="font-mono text-slate-500 text-[11px]">0/60</span>
                       </label>
-                      <input type="text" id="seoFieldTitle" maxlength="80" placeholder="الرقية الشرعية أونلاين | ..."
-                             oninput="seoCountChars('seoFieldTitle','seoCntTitle',60)"
+                      <input type="text" id="seoFieldTitle" maxlength="85" placeholder="الرقية الشرعية أونلاين | ..."
+                             oninput="handleTitleInput()"
                              class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-2.5 rounded-xl focus:outline-none focus:border-lime-500 transition">
+                      <div id="seoTitleLenFeedback" class="text-[10px] text-slate-500 mt-1 flex items-center gap-1">
+                        <span>المثالي: بين 45 إلى 65 حرفاً</span>
+                      </div>
                     </div>
                     <div>
-                      <label class="block font-semibold text-slate-300 mb-1">الكلمة المفتاحية الرئيسية</label>
-                      <input type="text" id="seoFieldFocusKw" placeholder="رقية شرعية، علاج العين..."
+                      <label class="block font-semibold text-slate-300 mb-1">الكلمة المفتاحية المستهدفة (Focus Keyword)</label>
+                      <input type="text" id="seoFieldFocusKw" placeholder="رقية شرعية، علاج العين والحسد..."
+                             oninput="updateLiveSerpPreview()"
                              class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-2.5 rounded-xl focus:outline-none focus:border-lime-500 transition">
+                      <div id="seoKwFeedback" class="text-[10px] text-slate-500 mt-1">
+                        يُفضل تضمينها في العنوان والوصف
+                      </div>
                     </div>
                   </div>
 
-                  <!-- Description -->
+                  <!-- ── DESCRIPTION ── -->
                   <div>
                     <label class="block font-semibold text-slate-300 mb-1 flex items-center justify-between">
-                      <span>وصف Meta Description</span>
-                      <span id="seoCntDesc" class="font-mono text-slate-500">0/160</span>
+                      <span>وصف الصفحة (Meta Description) *</span>
+                      <span id="seoCntDesc" class="font-mono text-slate-500 text-[11px]">0/160</span>
                     </label>
-                    <textarea id="seoFieldDesc" rows="3" maxlength="300" placeholder="وصف مختصر وجذاب يظهر في نتائج البحث (120-160 حرف)"
-                              oninput="seoCountChars('seoFieldDesc','seoCntDesc',160)"
+                    <textarea id="seoFieldDesc" rows="3" maxlength="250" placeholder="وصف جذاب ومشوق يظهر في محركات البحث ويحث الباحث على النقر (130-160 حرف)"
+                              oninput="handleDescInput()"
                               class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-2.5 rounded-xl focus:outline-none focus:border-lime-500 transition resize-none"></textarea>
+                    <div id="seoDescLenFeedback" class="text-[10px] text-slate-500 mt-1">
+                      المثالي: بين 130 إلى 165 حرفاً
+                    </div>
                   </div>
 
-                  <!-- Row 2 -->
+                  <!-- ── CANONICAL & KEYWORDS ── -->
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label class="block font-semibold text-slate-300 mb-1">Canonical URL</label>
+                      <div class="flex items-center justify-between mb-1">
+                        <label class="font-semibold text-slate-300">الرابط المعياري (Canonical URL)</label>
+                        <button type="button" onclick="useCurrentAsCanonical()" class="text-[10px] text-sky-400 hover:underline">استخدم الرابط الحالي</button>
+                      </div>
                       <input type="url" id="seoFieldCanonical" placeholder="https://roqiaonline.com/..."
+                             oninput="updateLiveSerpPreview()"
                              class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-2.5 rounded-xl focus:outline-none focus:border-lime-500 transition dir-ltr text-left">
                     </div>
                     <div>
-                      <label class="block font-semibold text-slate-300 mb-1">الكلمات المفتاحية (مفصولة بفاصلة)</label>
-                      <input type="text" id="seoFieldKeywords" placeholder="رقية شرعية، علاج العين، تحصين..."
+                      <label class="block font-semibold text-slate-300 mb-1">الكلمات الدلالية (Keywords)</label>
+                      <input type="text" id="seoFieldKeywords" placeholder="رقية، تحصين، سنة، أذكار..."
                              class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-2.5 rounded-xl focus:outline-none focus:border-lime-500 transition">
                     </div>
                   </div>
 
-                  <!-- OG Section -->
-                  <div class="border-t border-slate-800 pt-3">
-                    <p class="font-bold text-slate-300 mb-2 flex items-center gap-1.5">
-                      <i data-lucide="share-2" class="w-3.5 h-3.5 text-blue-400"></i>
-                      Open Graph / وسائل التواصل الاجتماعي
-                    </p>
+                  <!-- ── SOCIAL SHARING / OPEN GRAPH ── -->
+                  <div class="border-t border-slate-800 pt-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                      <p class="font-bold text-slate-300 flex items-center gap-1.5">
+                        <i data-lucide="share-2" class="w-3.5 h-3.5 text-blue-400"></i>
+                        <span>وسائل التواصل الاجتماعي (Open Graph & Twitter)</span>
+                      </p>
+                      <button type="button" onclick="copyMetaToOg()" class="text-[11px] text-lime-400 hover:text-lime-300 flex items-center gap-1">
+                        <i data-lucide="copy" class="w-3 h-3"></i>
+                        <span>مطابقة مع Meta Title & Description</span>
+                      </button>
+                    </div>
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label class="block font-semibold text-slate-400 mb-1">OG Title</label>
-                        <input type="text" id="seoFieldOgTitle" placeholder="اتركه فارغاً لاستخدام Meta Title"
+                        <label class="block font-semibold text-slate-400 mb-1">OG Title (عنوان المشاركة)</label>
+                        <input type="text" id="seoFieldOgTitle" placeholder="اتركه فارغاً لاستخدام Meta Title تلقائياً"
+                               oninput="updateLiveSocialPreview()"
                                class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-2.5 rounded-xl focus:outline-none focus:border-blue-500 transition">
                       </div>
                       <div>
-                        <label class="block font-semibold text-slate-400 mb-1">OG Image URL</label>
-                        <input type="url" id="seoFieldOgImage" placeholder="https://roqiaonline.com/og-image.jpg"
+                        <label class="block font-semibold text-slate-400 mb-1">OG Image URL (رابط الصورة)</label>
+                        <input type="url" id="seoFieldOgImage" placeholder="https://roqiaonline.com/images/cover.jpg"
+                               oninput="updateLiveSocialPreview()"
                                class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-2.5 rounded-xl focus:outline-none focus:border-blue-500 transition dir-ltr text-left">
                       </div>
                     </div>
-                    <div class="mt-2">
-                      <label class="block font-semibold text-slate-400 mb-1">OG Description</label>
-                      <textarea id="seoFieldOgDesc" rows="2" placeholder="وصف Open Graph — يظهر عند مشاركة الرابط في وسائل التواصل"
+
+                    <div>
+                      <label class="block font-semibold text-slate-400 mb-1">OG Description (وصف المشاركة)</label>
+                      <textarea id="seoFieldOgDesc" rows="2" placeholder="وصف مخصص يظهر عند مشاركة الرابط في فيسبوك، واتساب، وتيليغرام"
+                                oninput="updateLiveSocialPreview()"
                                 class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-2.5 rounded-xl focus:outline-none focus:border-blue-500 transition resize-none"></textarea>
+                    </div>
+
+                    <!-- Live Social Card Preview -->
+                    <div class="bg-slate-950 border border-slate-850 p-3 rounded-xl max-w-md">
+                      <span class="text-[10px] text-slate-400 block mb-2 font-bold flex items-center gap-1">
+                        <i data-lucide="layout" class="w-3 h-3 text-blue-400"></i>
+                        معاينة بطاقة المشاركة الاجتماعية (Social Share Card Preview):
+                      </span>
+                      <div class="rounded-lg overflow-hidden border border-slate-800 bg-slate-900">
+                        <div id="socialPreviewImageContainer" class="h-36 bg-slate-800 flex items-center justify-center text-slate-600 overflow-hidden">
+                          <i data-lucide="image" class="w-8 h-8"></i>
+                        </div>
+                        <div class="p-3 text-right">
+                          <span class="text-[10px] text-slate-400 block font-mono">ROQIAONLINE.COM</span>
+                          <h5 id="socialPreviewTitle" class="font-bold text-xs text-white truncate mt-0.5">عنوان الرابط هنا</h5>
+                          <p id="socialPreviewDesc" class="text-[11px] text-slate-400 line-clamp-2 mt-0.5">وصف المشاركة يظهر هنا...</p>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  <!-- Robots & Schema -->
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-slate-800 pt-3">
+                  <!-- ── ROBOTS & TWITTER CARD ── -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-slate-800 pt-4">
                     <div class="space-y-2">
                       <p class="font-bold text-slate-300 flex items-center gap-1.5">
                         <i data-lucide="bot" class="w-3.5 h-3.5 text-amber-400"></i>
-                        إعدادات الروبوتات (Robots)
+                        <span>توجيهات الروبوتات (Robots Directives)</span>
                       </p>
-                      <label class="flex items-center gap-2.5 cursor-pointer">
-                        <input type="checkbox" id="seoFieldRobotsIndex" class="w-4 h-4 rounded accent-lime-500" checked>
-                        <span class="text-slate-300">index — السماح للبوتات بفهرسة الصفحة</span>
-                      </label>
-                      <label class="flex items-center gap-2.5 cursor-pointer">
-                        <input type="checkbox" id="seoFieldRobotsFollow" class="w-4 h-4 rounded accent-lime-500" checked>
-                        <span class="text-slate-300">follow — السماح للبوتات باتباع الروابط</span>
-                      </label>
+                      <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                        <label class="flex items-center gap-2.5 cursor-pointer">
+                          <input type="checkbox" id="seoFieldRobotsIndex" class="w-4 h-4 rounded accent-lime-500" checked>
+                          <span class="text-slate-300 font-medium">index — السماح لمحركات البحث بفهرسة الصفحة</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 cursor-pointer">
+                          <input type="checkbox" id="seoFieldRobotsFollow" class="w-4 h-4 rounded accent-lime-500" checked>
+                          <span class="text-slate-300 font-medium">follow — السماح للعناكب باتباع الروابط في الصفحة</span>
+                        </label>
+                      </div>
                     </div>
                     <div>
-                      <label class="block font-semibold text-slate-400 mb-1">Twitter Card</label>
+                      <p class="font-bold text-slate-300 mb-2 flex items-center gap-1.5">
+                        <i data-lucide="twitter" class="w-3.5 h-3.5 text-sky-400"></i>
+                        <span>بطاقة Twitter Card</span>
+                      </p>
                       <select id="seoFieldTwitterCard"
                               class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-2.5 rounded-xl focus:outline-none focus:border-lime-500">
-                        <option value="summary_large_image">summary_large_image (صورة كبيرة)</option>
-                        <option value="summary">summary (ملخص عادي)</option>
+                        <option value="summary_large_image">summary_large_image (صورة عريضة وكبيرة)</option>
+                        <option value="summary">summary (بطاقة نصية مع صورة مصغرة)</option>
                       </select>
                     </div>
                   </div>
 
-                  <!-- Schema JSON -->
-                  <div class="border-t border-slate-800 pt-3">
-                    <label class="block font-bold text-slate-300 mb-1 flex items-center gap-1.5">
-                      <i data-lucide="code-2" class="w-3.5 h-3.5 text-purple-400"></i>
-                      Schema.org / JSON-LD (بيانات منظمة)
-                    </label>
+                  <!-- ── SCHEMA JSON-LD ── -->
+                  <div class="border-t border-slate-800 pt-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <label class="font-bold text-slate-300 flex items-center gap-1.5">
+                        <i data-lucide="code-2" class="w-3.5 h-3.5 text-purple-400"></i>
+                        <span>البيانات المنظمة Schema.org / JSON-LD</span>
+                      </label>
+                      <div class="flex items-center gap-2">
+                        <button type="button" onclick="openSchemaGeneratorModal()" class="text-[11px] text-purple-400 hover:text-purple-300 flex items-center gap-1 px-2.5 py-1 rounded bg-purple-500/10 border border-purple-500/20">
+                          <i data-lucide="sparkles" class="w-3 h-3"></i>
+                          <span>توليد قالب Schema جاهز</span>
+                        </button>
+                        <button type="button" onclick="validateSchemaJson()" class="text-[11px] text-slate-400 hover:text-white flex items-center gap-1">
+                          <i data-lucide="check-circle" class="w-3 h-3"></i>
+                          <span>فحص JSON</span>
+                        </button>
+                      </div>
+                    </div>
                     <textarea id="seoFieldSchema" rows="5" placeholder='{"@context":"https://schema.org","@type":"WebPage",...}'
-                              class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-2.5 rounded-xl focus:outline-none focus:border-purple-500 transition font-mono text-[11px] dir-ltr text-left resize-none"></textarea>
-                    <button type="button" onclick="validateSchemaJson()" class="mt-1.5 text-[11px] text-purple-400 hover:text-purple-300 flex items-center gap-1">
-                      <i data-lucide="check-circle" class="w-3 h-3"></i>التحقق من صحة JSON
+                              class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-3 rounded-xl focus:outline-none focus:border-purple-500 transition font-mono text-[11px] dir-ltr text-left resize-none leading-relaxed"></textarea>
+                  </div>
+
+                  <!-- Bottom Save Button -->
+                  <div class="pt-3 border-t border-slate-800 flex justify-end">
+                    <button type="button" onclick="saveSeoPageMeta()" class="bg-lime-500 hover:bg-lime-400 text-slate-900 font-bold text-xs px-6 py-2.5 rounded-xl flex items-center gap-1.5 transition-all shadow-lg shadow-lime-500/20">
+                      <i data-lucide="check" class="w-4 h-4"></i>
+                      <span>حفظ التعديلات فوراً</span>
                     </button>
                   </div>
+
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- ── REDIRECTS ── -->
-          <div id="seo-pane-redirects" class="hidden space-y-4">
-            <div class="flex items-center justify-between">
-              <p class="text-xs text-slate-400">قواعد التحويل 301/302 — يتم تطبيقها تلقائياً على الطلبات الواردة</p>
-              <button onclick="openSeoRedirectModal()"
-                      class="bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 transition-colors">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-                <span>إضافة تحويل</span>
-              </button>
-            </div>
+          <!-- ── PANE 3: URL & SLUG MANAGEMENT WITH 301 REDIRECTS & LOOP TESTER ── -->
+          <div id="seo-pane-urls" class="hidden space-y-6">
+
+            <!-- URLs & Slugs Table -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+              <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <div>
+                  <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                    <i data-lucide="link" class="w-4 h-4 text-sky-400"></i>
+                    <span>إدارة عناوين الـ URL والـ Slugs</span>
+                  </h4>
+                  <p class="text-xs text-slate-400 mt-0.5">عند تعديل رابط أي مقال، يتم تلقائياً إنشاء تحويل 301 دائم لحماية الأرشفة</p>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right text-xs">
+                  <thead class="bg-slate-950/70 text-slate-400 font-bold border-b border-slate-800">
+                    <tr>
+                      <th class="p-4">الصفحة / المقال</th>
+                      <th class="p-4">النوع</th>
+                      <th class="p-4">الرابط الدائم (Slug)</th>
+                      <th class="p-4">الرابط الكامل</th>
+                      <th class="p-4 text-center">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="seoUrlsTableBody" class="divide-y divide-slate-800/60">
+                    <tr><td colspan="5" class="text-center py-8 text-slate-500">جاري تحميل الروابط...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Interactive Redirect Tester -->
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div>
+                  <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                    <i data-lucide="check-check" class="w-4 h-4 text-emerald-400"></i>
+                    <span>أداة فحص واختبار مسارات التحويل (Redirect Loop & Chain Tester)</span>
+                  </h4>
+                  <p class="text-xs text-slate-400 mt-0.5">افحص أي مسار للتأكد من وصوله المباشر للوجهة النهائية وكشف الحلقات اللانهائية</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" id="seoTestRedirectPathInput" placeholder="أدخل مساراً للاختبار (مثال: /index.html أو /article/old-slug)"
+                       class="flex-1 bg-slate-950 border border-slate-800 text-slate-200 text-xs p-3 rounded-xl focus:outline-none focus:border-sky-500 dir-ltr text-left">
+                <button type="button" onclick="testRedirectNow()" class="bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs px-5 py-3 rounded-xl transition flex items-center justify-center gap-2">
+                  <i data-lucide="play" class="w-4 h-4"></i>
+                  <span>اختبار المسار</span>
+                </button>
+              </div>
+
+              <!-- Test Result Box -->
+              <div id="seoRedirectTestResult" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs space-y-2">
+                <!-- Result populated via JS -->
+              </div>
+            </div>
+
+            <!-- Active Redirects Rules Table -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+              <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <div>
+                  <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                    <i data-lucide="arrow-right-left" class="w-4 h-4 text-sky-400"></i>
+                    <span>قواعد التحويل النشطة (301 & 302 Rules)</span>
+                  </h4>
+                  <p class="text-xs text-slate-400 mt-0.5">يتم تطبيقها فوراً على جميع طلبات الويب عبر الـ Middleware</p>
+                </div>
+                <button onclick="openSeoRedirectModal()"
+                        class="bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>إضافة تحويل يدوي</span>
+                </button>
+              </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-right text-xs">
                   <thead class="bg-slate-950/70 text-slate-400 font-bold border-b border-slate-800">
                     <tr>
                       <th class="p-4">المسار الأصلي (From)</th>
-                      <th class="p-4">الهدف (To)</th>
-                      <th class="p-4">نوع</th>
+                      <th class="p-4">الوجهة (To)</th>
+                      <th class="p-4">كود</th>
+                      <th class="p-4">الزيارات (Hits)</th>
                       <th class="p-4">الحالة</th>
                       <th class="p-4">ملاحظة</th>
                       <th class="p-4 text-center">إجراءات</th>
                     </tr>
                   </thead>
                   <tbody id="seoRedirectsTableBody" class="divide-y divide-slate-800/60">
-                    <tr><td colspan="6" class="text-center py-8 text-slate-500">جاري تحميل قواعد التحويل...</td></tr>
+                    <tr><td colspan="7" class="text-center py-8 text-slate-500">جاري تحميل قواعد التحويل...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ── PANE 4: SITEMAP MANAGEMENT ── -->
+          <div id="seo-pane-sitemap" class="hidden space-y-5">
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                <div>
+                  <h4 class="font-bold text-base text-white flex items-center gap-2">
+                    <i data-lucide="map" class="w-5 h-5 text-sky-400"></i>
+                    <span>إدارة خريطة الموقع التلقائية (Sitemap.xml)</span>
+                  </h4>
+                  <p class="text-xs text-slate-400 mt-0.5">تُنشأ خريطة الموقع بصيغة XML قياسية متوافقة مع Google Search Console و Bing Webmaster Tools</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="regenerateSitemapNow()" class="bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-lg shadow-sky-500/20">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    <span>إعادة توليد الخريطة الآن</span>
+                  </button>
+                  <a href="/sitemap.xml" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span>فتح sitemap.xml</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Sitemap Stats Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                  <span class="text-slate-400 block text-[11px] mb-1">الروابط المؤهلة في الخريطة:</span>
+                  <span id="sitemapTabCount" class="font-black text-2xl text-sky-400">-</span>
+                  <span class="text-[10px] text-slate-500 block mt-1">تستثني الصفحات الخاصة (Dashboard) والـ Noindex</span>
+                </div>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                  <span class="text-slate-400 block text-[11px] mb-1">صلاحية XML والمعايير:</span>
+                  <span class="font-bold text-emerald-400 text-sm flex items-center gap-1 mt-1">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                    صحيحة ومتوافقة مع Sitemaps.org
+                  </span>
+                  <span class="text-[10px] text-slate-500 block mt-1">UTF-8 Encoded</span>
+                </div>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                  <span class="text-slate-400 block text-[11px] mb-1">تاريخ آخر تحديث:</span>
+                  <span id="sitemapTabDate" class="font-mono text-sm text-slate-200 block mt-1">-</span>
+                  <span class="text-[10px] text-slate-500 block mt-1">يُحدَّث تلقائياً عند نشر أو تعديل مقال</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- List of URLs in Sitemap -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-slate-800 bg-slate-950/60">
+                <h5 class="font-bold text-xs text-white">الروابط المتضمنة حالياً في خريطة الموقع</h5>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right text-xs">
+                  <thead class="bg-slate-950/70 text-slate-400 font-bold border-b border-slate-800">
+                    <tr>
+                      <th class="p-3.5">الرابط المعياري (Loc)</th>
+                      <th class="p-3.5">الأولوية (Priority)</th>
+                      <th class="p-3.5">التكرار (Changefreq)</th>
+                      <th class="p-3.5">تاريخ التعديل (Lastmod)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sitemapUrlsTableBody" class="divide-y divide-slate-800/60">
+                    <tr><td colspan="4" class="text-center py-8 text-slate-500">جاري تحميل روابط الخريطة...</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
           </div>
 
-          <!-- ── ROBOTS.TXT ── -->
+          <!-- ── PANE 5: ROBOTS.TXT MANAGEMENT & SAFETY VALIDATION ── -->
           <div id="seo-pane-robots" class="hidden space-y-4">
-            <div class="flex items-center justify-between">
-              <p class="text-xs text-slate-400">تعديل مباشر لملف robots.txt — يؤثر على ما تراه روبوتات محركات البحث</p>
-              <button onclick="saveRobotsTxt()"
-                      class="bg-lime-500 hover:bg-lime-400 text-slate-900 font-bold text-xs px-5 py-2.5 rounded-xl flex items-center gap-1.5 transition-all">
-                <i data-lucide="save" class="w-4 h-4"></i>
-                <span>حفظ robots.txt</span>
-              </button>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-              <div class="flex items-center gap-2 mb-3 text-[11px] text-slate-500">
-                <i data-lucide="info" class="w-3.5 h-3.5 text-sky-400"></i>
-                <span>التغييرات محفوظة مباشرةً في الملف على الخادم. تأكد من صحة الصياغة قبل الحفظ.</span>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                  <i data-lucide="bot" class="w-4 h-4 text-amber-400"></i>
+                  <span>إدارة ملف Robots.txt وفحص الأمان</span>
+                </h4>
+                <p class="text-xs text-slate-400 mt-0.5">يحتوي المحرر على فاحص أمان ذكي يمنع حظر الموقع بالكامل بالخطأ</p>
               </div>
-              <textarea id="robotsTxtContent" rows="20" spellcheck="false"
+              <div class="flex items-center gap-2">
+                <button onclick="validateRobotsNow()"
+                        class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+                  <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-400"></i>
+                  <span>فحص الصلاحية</span>
+                </button>
+                <button onclick="saveRobotsTxt()"
+                        class="bg-lime-500 hover:bg-lime-400 text-slate-900 font-bold text-xs px-5 py-2.5 rounded-xl flex items-center gap-1.5 transition-all shadow-lg shadow-lime-500/20">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>حفظ robots.txt</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Validation alert box (hidden by default) -->
+            <div id="robotsValidationAlert" class="hidden p-4 rounded-xl text-xs space-y-1"></div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 border-b border-slate-800 pb-2">
+                <span class="flex items-center gap-1">
+                  <i data-lucide="info" class="w-3.5 h-3.5 text-sky-400"></i>
+                  المسار: <code class="text-slate-300 font-mono">/robots.txt</code>
+                </span>
+                <a href="/robots.txt" target="_blank" class="text-sky-400 hover:underline flex items-center gap-1">
+                  عرض الملف في المتصفح <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+              <textarea id="robotsTxtContent" rows="18" spellcheck="false"
+                        oninput="onRobotsContentChanged()"
                         class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-4 rounded-xl focus:outline-none focus:border-lime-500 font-mono text-xs dir-ltr text-left leading-relaxed resize-none transition">
 جاري التحميل...</textarea>
             </div>
-            <div class="flex flex-wrap gap-3">
-              <button onclick="insertRobotsTemplate('ai')"
-                      class="text-xs text-lime-400 hover:text-lime-300 flex items-center gap-1.5 px-3 py-1.5 border border-slate-700 hover:border-lime-500/50 rounded-lg transition">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>إضافة قواعد بوتات الذكاء الاصطناعي
+
+            <!-- Quick Template Helpers -->
+            <div class="flex flex-wrap items-center gap-3 bg-slate-900/60 border border-slate-800/80 p-3.5 rounded-xl text-xs">
+              <span class="text-slate-400 font-semibold flex items-center gap-1">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+                إدراج قوالب سريعة:
+              </span>
+              <button type="button" onclick="insertRobotsTemplate('ai')"
+                      class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-lime-400 rounded-lg transition flex items-center gap-1">
+                + بوتات الذكاء الاصطناعي (ChatGPT, Claude, Perplexity)
               </button>
-              <button onclick="insertRobotsTemplate('sitemap')"
-                      class="text-xs text-sky-400 hover:text-sky-300 flex items-center gap-1.5 px-3 py-1.5 border border-slate-700 hover:border-sky-500/50 rounded-lg transition">
-                <i data-lucide="map" class="w-3.5 h-3.5"></i>إضافة Sitemap
+              <button type="button" onclick="insertRobotsTemplate('sitemap')"
+                      class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-sky-400 rounded-lg transition flex items-center gap-1">
+                + رابط Sitemap
               </button>
             </div>
           </div>
 
-          <!-- ── ANALYSIS ── -->
-          <div id="seo-pane-analysis" class="hidden space-y-4">
-            <div class="flex items-center justify-between">
-              <p class="text-xs text-slate-400">نتائج آخر تحليل تفصيلي. اضغط "تشغيل تحليل" لتحديث البيانات.</p>
-              <button onclick="runSeoAnalysis()"
-                      class="bg-lime-500 hover:bg-lime-400 text-slate-900 font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition-all">
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                <span>تحديث التحليل</span>
-              </button>
+          <!-- ── PANE 6: INDEXING & INDEXNOW MANAGEMENT ── -->
+          <div id="seo-pane-indexing" class="hidden space-y-6">
+
+            <!-- Submit Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <!-- Fast Single Submit -->
+              <div class="lg:col-span-2 bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-3">
+                <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4 text-lime-400"></i>
+                  <span>إرسال إشعار فهرسة فوري (Instant IndexNow Submission)</span>
+                </h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  أدخل رابطاً أو عدة روابط لإخطار محركات البحث بتحديث محتواها فوراً بدلاً من انتظار الزحف الدوري:
+                </p>
+                <div class="space-y-2">
+                  <textarea id="indexNowManualUrls" rows="3" placeholder="https://roqiaonline.com/article/ayat-ibtalo-sihr-written-quran-guide&#10;https://roqiaonline.com/blog"
+                            class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-3 rounded-xl focus:outline-none focus:border-lime-500 font-mono text-xs dir-ltr text-left resize-none"></textarea>
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] text-slate-500">رابط واحد في كل سطر</span>
+                    <button onclick="submitManualUrlsIndexNow()" class="bg-lime-500 hover:bg-lime-400 text-slate-900 font-bold text-xs px-5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-lg shadow-lime-500/20">
+                      <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                      <span>إرسال الروابط المحددة</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Key & Protocol Info -->
+              <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-3">
+                <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                  <i data-lucide="key" class="w-4 h-4 text-sky-400"></i>
+                  <span>مفتاح التحقق من IndexNow</span>
+                </h4>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-850 font-mono text-[11px] text-sky-300 break-all dir-ltr text-left select-all">
+                  c03fa41f17e04505bf775083a2169572
+                </div>
+                <div class="text-xs text-slate-400 space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span>حالة الملف العام:</span>
+                    <span class="text-emerald-400 font-bold">متاح ونشط ✓</span>
+                  </div>
+                  <a href="/c03fa41f17e04505bf775083a2169572.txt" target="_blank" class="text-sky-400 hover:underline block text-[11px] pt-1">
+                    فحص ملف التحقق العام في المتصفح ←
+                  </a>
+                </div>
+              </div>
             </div>
+
+            <!-- Educational Notice -->
+            <div class="bg-sky-950/40 border border-sky-800/60 p-4 rounded-2xl text-xs text-sky-200 flex items-start gap-3">
+              <i data-lucide="info" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
+              <div class="space-y-1 leading-relaxed">
+                <p class="font-bold text-white">تنويه مهني حول الفهرسة والأرشفة:</p>
+                <p>إرسال الروابط عبر IndexNow يقوم بإخطار محركات البحث (Bing, Yandex, Seznam, Naver) بتعديل المحتوى فورياً، ولكنه <span class="font-bold underline">لا يضمن الأرشفة الحتمية</span>، حيث تخضع كل صفحة لتقييم جودة المحتوى وسياسات كل محرك بحث على حدة.</p>
+              </div>
+            </div>
+
+            <!-- Submission History Table -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+              <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <div>
+                  <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                    <i data-lucide="history" class="w-4 h-4 text-lime-400"></i>
+                    <span>سجل عمليات إرسال الفهرسة (Submission Logs)</span>
+                  </h4>
+                  <p class="text-xs text-slate-400 mt-0.5">تاريخ وتفاصيل كافة طلبات IndexNow السابقة</p>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right text-xs">
+                  <thead class="bg-slate-950/70 text-slate-400 font-bold border-b border-slate-800">
+                    <tr>
+                      <th class="p-3.5">تاريخ الإرسال</th>
+                      <th class="p-3.5">الروابط المُرسلة</th>
+                      <th class="p-3.5">العدد</th>
+                      <th class="p-3.5">الحالة</th>
+                      <th class="p-3.5">كود الاستجابة</th>
+                      <th class="p-3.5">محرك البحث</th>
+                      <th class="p-3.5">ملاحظات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="seoIndexingLogsTableBody" class="divide-y divide-slate-800/60">
+                    <tr><td colspan="7" class="text-center py-8 text-slate-500">جاري تحميل السجل...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ── PANE 7: ADVANCED SEO AUDIT ── -->
+          <div id="seo-pane-analysis" class="hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-lime-400"></i>
+                  <span>التدقيق والفحص المتقدم لكامل الموقع (Deep SEO Audit)</span>
+                </h4>
+                <p class="text-xs text-slate-400 mt-0.5">فحص دقيق للعناوين المكررة، أطوال الأوصاف، الروابط المعيارية، وبيانات Schema</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="seoAuditSeverityFilter" onchange="filterAuditResults()" class="bg-slate-950 border border-slate-800 text-slate-300 text-xs py-2 px-3 rounded-xl focus:outline-none focus:border-lime-500">
+                  <option value="all">كل المشاكل والملاحظات</option>
+                  <option value="critical">مشاكل حرجة فقط 🔴</option>
+                  <option value="warning">تحذيرات هامة 🟡</option>
+                  <option value="recommendation">توصيات تحسين 🔵</option>
+                </select>
+                <button onclick="runSeoAnalysis()"
+                        class="bg-lime-500 hover:bg-lime-400 text-slate-900 font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition-all shadow-lg shadow-lime-500/20">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                  <span>تشغيل فحص جديد</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Audit Cards -->
             <div id="seoAnalysisResults" class="space-y-3">
-              <div class="text-center py-10 text-slate-500 text-sm">اضغط "تحديث التحليل" لعرض التقرير التفصيلي</div>
+              <div class="text-center py-10 text-slate-500 text-sm">جاري جلب تقرير التدقيق المتقدم...</div>
             </div>
           </div>
 
@@ -1594,6 +2105,122 @@
           <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-white transition-colors">إضافة التحويل</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- SEO SLUG MODAL -->
+  <div id="seoSlugModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-2xl p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+        <h3 class="font-bold text-base text-white flex items-center gap-2">
+          <i data-lucide="link" class="w-5 h-5 text-sky-400"></i>
+          <span>تعديل رابط المقال وإدارة التحويل 301</span>
+        </h3>
+        <button onclick="closeModal('seoSlugModal')" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="seoSlugForm" onsubmit="submitChangeSlug(event)" class="space-y-4 text-xs">
+        <input type="hidden" id="slugModalArticleId">
+        <input type="hidden" id="slugModalCurrentSlug">
+
+        <div>
+          <label class="block font-semibold text-slate-400 mb-1">عنوان المقال</label>
+          <input type="text" id="slugModalArticleTitle" readonly
+                 class="w-full bg-slate-950 border border-slate-850 text-slate-400 p-2.5 rounded-xl cursor-not-allowed">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-400 mb-1">الرابط الحالي</label>
+          <input type="text" id="slugModalCurrentPath" readonly dir="ltr"
+                 class="w-full bg-slate-950 border border-slate-850 text-slate-400 p-2.5 rounded-xl font-mono text-left cursor-not-allowed">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-white mb-1">الرابط الجديد (New Slug) *</label>
+          <input type="text" id="slugModalNewSlug" required placeholder="new-seo-friendly-slug" dir="ltr"
+                 oninput="onNewSlugInput(this)"
+                 class="w-full bg-slate-950 border border-slate-700 text-sky-300 p-2.5 rounded-xl font-mono text-left focus:outline-none focus:border-sky-500">
+          <p class="text-[11px] text-slate-500 mt-1">حروف إنجليزية صغيرة وأرقام وشرطات فقط.</p>
+        </div>
+
+        <!-- Automatic 301 Redirect Checkbox -->
+        <div class="bg-sky-950/40 border border-sky-850 p-3.5 rounded-xl space-y-1.5">
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="slugCreateRedirectCheckbox" checked class="w-4 h-4 rounded accent-sky-500 mt-0.5">
+            <div class="space-y-0.5">
+              <span class="text-sky-200 font-bold block">إنشاء تحويل 301 دائم تلقائياً (مُوصى به بشدة)</span>
+              <span class="text-slate-400 text-[11px] block leading-relaxed">
+                يضمن عدم فقدان ترتيب المقال في جوجل وتحويل الزوار من الرابط القديم إلى الرابط الجديد فوراً دون ظهور خطأ 404.
+              </span>
+            </div>
+          </label>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeModal('seoSlugModal')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">إلغاء</button>
+          <button type="submit" id="btnSubmitSlug" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-white transition-all shadow-lg shadow-sky-500/20">تغيير الرابط وإنشاء التحويل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SEO SCHEMA BUILDER MODAL -->
+  <div id="seoSchemaModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-xl rounded-2xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
+        <h3 class="font-bold text-base text-white flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-5 h-5 text-purple-400"></i>
+          <span>مولد البيانات المنظمة Schema.org (JSON-LD)</span>
+        </h3>
+        <button onclick="closeModal('seoSchemaModal')" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">اختر نوع الـ Schema المناسب للصفحة</label>
+          <select id="schemaGenType" onchange="onSchemaTypeChange()"
+                  class="w-full bg-slate-950 border border-slate-800 text-slate-200 p-2.5 rounded-xl focus:outline-none focus:border-purple-500">
+            <option value="Organization">Organization — بيانات المنصة الرسمية والمؤسسة (للصفحة الرئيسية)</option>
+            <option value="WebSite">WebSite — بيانات الموقع ومربع البحث (للرئيسية)</option>
+            <option value="Article">Article — بيانات المقال والناشر وتاريخ النشر (للمقالات)</option>
+            <option value="BreadcrumbList">BreadcrumbList — مسار التنقل والروابط الهرمية</option>
+            <option value="FAQPage">FAQPage — الأسئلة الشائعة والإجابات (للظهور كـ Rich Snippets)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <button type="button" onclick="generateSchemaFromCurrentPage()" class="text-[11px] text-purple-400 hover:text-purple-300 flex items-center gap-1 font-semibold">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+            تعبئة البيانات تلقائياً من الصفحة الحالية
+          </button>
+          <button type="button" onclick="executeSchemaGeneration()" class="px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold transition">
+            توليد كود JSON-LD
+          </button>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-400 mb-1">معاينة كود JSON-LD المولد</label>
+          <textarea id="schemaGenOutput" rows="8" spellcheck="false" dir="ltr"
+                    class="w-full bg-slate-950 border border-slate-800 text-purple-300 p-3 rounded-xl font-mono text-[11px] text-left resize-none focus:outline-none focus:border-purple-500"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+          <button type="button" onclick="copySchemaGenerated()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white transition flex items-center gap-1">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>نسخ الكود</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeModal('seoSchemaModal')" class="px-4 py-2 rounded-xl text-slate-400 hover:text-white">إغلاق</button>
+            <button type="button" onclick="insertSchemaToCurrentEditor()" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold transition flex items-center gap-1">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              <span>إدراج في محرر الصفحة</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -3817,306 +4444,670 @@
     }
 
     // ═══════════════════════════════════════════════════════════════════════
-    // SEO MANAGEMENT — Complete JS Module
+    // SEO MANAGEMENT PLATFORM — Complete Professional JS Engine
     // ═══════════════════════════════════════════════════════════════════════
 
     let currentSeoSubtab = 'overview';
     let seoPages = [];
     let seoArticlePages = [];
+    let seoAuditCache = [];
+    let serpDeviceMode = 'desktop';
 
     // ── Sub-tab switching ────────────────────────────────────────────────────
     function switchSeoSubtab(name) {
       currentSeoSubtab = name;
-      const subtabs = ['overview','pages','redirects','robots','analysis'];
+      const subtabs = ['overview', 'pages', 'urls', 'sitemap', 'robots', 'indexing', 'analysis'];
       subtabs.forEach(t => {
-        const btn  = document.getElementById(`seoSubtab${t.charAt(0).toUpperCase()+t.slice(1)}`);
+        const btn = document.getElementById(`seoSubtab${t.charAt(0).toUpperCase() + t.slice(1)}`);
         const pane = document.getElementById(`seo-pane-${t}`);
-        if (btn)  { btn.className  = t === name ? 'px-3 py-1.5 rounded-lg font-bold bg-lime-500 text-slate-900 transition-all' : 'px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all'; }
-        if (pane) { pane.classList.toggle('hidden', t !== name); }
+        if (btn) {
+          btn.className = t === name
+            ? 'px-3 py-1.5 rounded-lg font-bold bg-lime-500 text-slate-900 transition-all shadow-sm'
+            : 'px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all';
+        }
+        if (pane) {
+          pane.classList.toggle('hidden', t !== name);
+        }
       });
+
       if (name === 'overview')  loadSeoOverview();
       if (name === 'pages')     loadSeoPagesList();
-      if (name === 'redirects') loadSeoRedirects();
+      if (name === 'urls')      loadSeoUrlsAndRedirects();
+      if (name === 'sitemap')   loadSitemapTab();
       if (name === 'robots')    loadRobotsTxtContent();
+      if (name === 'indexing')  loadIndexingTab();
       if (name === 'analysis')  loadSeoAnalysisResults();
+      lucide.createIcons();
     }
 
-    // ── Overview (entry point from refreshCurrentTab) ─────────────────────────
+    // ── 1. Overview Dashboard ───────────────────────────────────────────────
     async function loadSeoOverview() {
-      // Load cached analysis scores
       try {
-        const res = await apiRequest('/seo/analysis');
-        renderSeoOverviewTable(res.results || []);
-        if (res.avgScore !== null) {
-          document.getElementById('seoAvgScore').textContent = res.avgScore;
-          document.getElementById('seoTotalPages').textContent = (res.results || []).length;
-          // Count critical issues
-          let criticals = 0;
-          (res.results || []).forEach(r => {
-            criticals += (r.issues || []).filter(i => i.severity === 'critical').length;
-          });
-          document.getElementById('seoCriticalIssues').textContent = criticals;
-          if ((res.results || []).length > 0 && res.results[0].scannedAt) {
-            document.getElementById('seoLastScan').textContent = formatDate(res.results[0].scannedAt);
+        const res = await apiRequest('/seo/dashboard');
+        const stats = res.stats || {};
+        const recentAudit = res.recentAudit || {};
+
+        const avgEl = document.getElementById('seoAvgScore');
+        if (avgEl) avgEl.textContent = stats.seoScore !== null && stats.seoScore !== undefined ? stats.seoScore : '-';
+        const totalEl = document.getElementById('seoTotalPages');
+        if (totalEl) totalEl.textContent = stats.totalPages || '-';
+        const indexedEl = document.getElementById('seoIndexedCount');
+        if (indexedEl) indexedEl.textContent = stats.indexedEligible || '-';
+        const misTitleEl = document.getElementById('seoMissingTitles');
+        if (misTitleEl) misTitleEl.textContent = stats.missingTitles || 0;
+        const dupTitleEl = document.getElementById('seoDupTitles');
+        if (dupTitleEl) dupTitleEl.textContent = stats.duplicateTitles || 0;
+        const misDescEl = document.getElementById('seoMissingDescs');
+        if (misDescEl) misDescEl.textContent = stats.missingDescriptions || 0;
+        const dupDescEl = document.getElementById('seoDupDescs');
+        if (dupDescEl) dupDescEl.textContent = stats.duplicateDescriptions || 0;
+
+        const smCountEl = document.getElementById('seoDashSitemapCount');
+        if (smCountEl) smCountEl.textContent = stats.sitemap?.totalUrls || '-';
+        const smDateEl = document.getElementById('seoDashSitemapDate');
+        if (smDateEl) smDateEl.textContent = stats.sitemap?.lastUpdated ? formatDate(stats.sitemap.lastUpdated) : 'جاهزة';
+
+        const inBadge = document.getElementById('seoDashIndexNowBadge');
+        if (inBadge) inBadge.textContent = stats.indexNow?.status || 'نشط ✓';
+        const inDate = document.getElementById('seoDashLastSubmitDate');
+        if (inDate) inDate.textContent = stats.indexNow?.lastSubmission ? formatDate(stats.indexNow.lastSubmission) : 'لا يوجد إرسال حديث';
+        const inCnt = document.getElementById('seoDashLastSubmitCount');
+        if (inCnt) inCnt.textContent = stats.indexNow?.lastCount || 0;
+
+        const redEl = document.getElementById('seoActiveRedirects');
+        if (redEl) redEl.textContent = stats.activeRedirects || 0;
+        const critEl = document.getElementById('seoCriticalIssues');
+        if (critEl) critEl.textContent = stats.criticalIssues || 0;
+        const scanEl = document.getElementById('seoLastScan');
+        if (scanEl) scanEl.textContent = stats.lastScan ? formatDate(stats.lastScan) : 'لم يتم الفحص بعد';
+
+        // Update navigation badge
+        const badge = document.getElementById('navSeoBadge');
+        if (badge) {
+          if (stats.criticalIssues > 0) {
+            badge.textContent = stats.criticalIssues;
+            badge.classList.remove('hidden');
+          } else {
+            badge.classList.add('hidden');
           }
         }
-      } catch(e) { /* no results yet */ }
-      // Load redirect count
-      try {
-        const rRes = await apiRequest('/seo/redirects');
-        const active = (rRes.redirects || []).filter(r => r.isActive).length;
-        document.getElementById('seoActiveRedirects').textContent = active;
-      } catch(_) {}
+
+        renderSeoOverviewTable(recentAudit.results || []);
+      } catch (err) {
+        console.error('Failed to load SEO dashboard:', err);
+      }
       lucide.createIcons();
     }
 
     function renderSeoOverviewTable(results) {
       const tbody = document.getElementById('seoOverviewTableBody');
+      if (!tbody) return;
       if (!results || results.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-slate-500">اضغط "تشغيل تحليل SEO الشامل" لعرض النتائج</td></tr>`;
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-slate-500">اضغط "تشغيل تحليل SEO الشامل" لبدء الفحص وعرض مؤشرات الصفحات</td></tr>';
         return;
       }
+
       tbody.innerHTML = results.map(r => {
         const score = r.seoScore || 0;
         const scoreColor = score >= 80 ? 'text-emerald-400' : score >= 60 ? 'text-amber-400' : 'text-red-400';
+        const barColor = score >= 80 ? 'bg-emerald-400' : score >= 60 ? 'bg-amber-400' : 'bg-red-400';
         const criticals = (r.issues || []).filter(i => i.severity === 'critical').length;
-        const warnings  = (r.issues || []).filter(i => i.severity === 'warning').length;
+        const warnings = (r.issues || []).filter(i => i.severity === 'warning').length;
+
         return `<tr class="hover:bg-slate-800/30 transition-colors">
-          <td class="p-4 font-medium text-slate-200">${r.pageTitle || r.pageKey}</td>
-          <td class="p-4 text-slate-500 font-mono text-[11px] dir-ltr">${r.pageUrl}</td>
+          <td class="p-4 font-medium text-slate-200">
+            <div class="truncate max-w-[240px]">${r.pageTitle || r.pageKey}</div>
+          </td>
+          <td class="p-4 text-slate-500 font-mono text-[11px] dir-ltr text-right">
+            <span class="truncate block max-w-[220px]">${r.pageUrl}</span>
+          </td>
           <td class="p-4">
             <div class="flex items-center gap-2">
-              <span class="font-black text-lg ${scoreColor}">${score}</span>
+              <span class="font-black text-sm ${scoreColor}">${score}</span>
               <div class="w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                <div class="h-full rounded-full ${score>=80?'bg-emerald-400':score>=60?'bg-amber-400':'bg-red-400'}" style="width:${score}%"></div>
+                <div class="h-full rounded-full ${barColor}" style="width:${score}%"></div>
               </div>
             </div>
           </td>
           <td class="p-4">
             <div class="flex items-center gap-1.5 flex-wrap">
               ${criticals ? `<span class="text-[10px] font-bold px-1.5 py-0.5 bg-red-500/15 text-red-400 border border-red-500/30 rounded">${criticals} حرجة</span>` : ''}
-              ${warnings  ? `<span class="text-[10px] font-bold px-1.5 py-0.5 bg-amber-500/15 text-amber-400 border border-amber-500/30 rounded">${warnings} تحذيرات</span>` : ''}
-              ${!criticals && !warnings ? `<span class="text-[10px] text-emerald-400">✓ ممتاز</span>` : ''}
+              ${warnings ? `<span class="text-[10px] font-bold px-1.5 py-0.5 bg-amber-500/15 text-amber-400 border border-amber-500/30 rounded">${warnings} تحذيرات</span>` : ''}
+              ${!criticals && !warnings ? `<span class="text-[10px] text-emerald-400 font-bold">✓ ممتاز</span>` : ''}
             </div>
           </td>
           <td class="p-4 text-center">
-            <button onclick="openSeoMetaEditor('${r.pageKey}')" class="text-xs text-sky-400 hover:text-sky-300 underline underline-offset-2">تحرير SEO</button>
+            <button onclick="openSeoMetaEditor('${r.pageKey}')" class="text-xs text-sky-400 hover:text-sky-300 underline underline-offset-2 font-medium">تحرير SEO</button>
           </td>
         </tr>`;
       }).join('');
-    }
-
-    // ── Run Analysis ─────────────────────────────────────────────────────────
-    async function runSeoAnalysis() {
-      const btn = document.getElementById('btnRunAnalysis');
-      const originalHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>جاري التحليل...</span>`;
       lucide.createIcons();
-      try {
-        const res = await apiRequest('/seo/analyze', { method: 'POST' });
-        toast(`تم تحليل ${res.totalPages} صفحة. متوسط النقاط: ${res.avgScore}/100`, 'success');
-        renderSeoOverviewTable(res.results || []);
-        document.getElementById('seoAvgScore').textContent = res.avgScore;
-        document.getElementById('seoTotalPages').textContent = res.totalPages;
-        let criticals = 0;
-        (res.results || []).forEach(r => { criticals += (r.issues || []).filter(i => i.severity === 'critical').length; });
-        document.getElementById('seoCriticalIssues').textContent = criticals;
-        document.getElementById('seoLastScan').textContent = formatDate(new Date());
-        // Also update badge
-        if (criticals > 0) {
-          const badge = document.getElementById('navSeoBadge');
-          badge.textContent = criticals;
-          badge.classList.remove('hidden');
-        }
-        // If on analysis pane, also refresh it
-        if (currentSeoSubtab === 'analysis') renderSeoAnalysisCards(res.results || []);
-      } catch(err) {
-        toast(err.message || 'تعذر تشغيل التحليل', 'error');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = originalHtml;
-        lucide.createIcons();
-      }
     }
 
-    // ── IndexNow trigger ──────────────────────────────────────────────────────
-    async function triggerIndexNow() {
-      try {
-        const res = await apiRequest('/seo/indexnow', { method: 'POST', body: JSON.stringify({}) });
-        toast('تم إرسال تنبيه IndexNow بنجاح ✓', 'success');
-      } catch(err) {
-        toast(err.message || 'تعذر إرسال IndexNow', 'error');
-      }
-    }
-
-    // ── Page Meta List ────────────────────────────────────────────────────────
+    // ── 2. Pages & Metadata Manager ──────────────────────────────────────────
     async function loadSeoPagesList() {
       const list = document.getElementById('seoPagesList');
-      list.innerHTML = `<div class="text-center py-6 text-slate-500 text-xs">جاري التحميل...</div>`;
+      if (list) list.innerHTML = '<div class="text-center py-6 text-slate-500 text-xs">جاري تحميل الصفحات...</div>';
       try {
         const res = await apiRequest('/seo/pages');
         seoPages = res.pages || [];
         seoArticlePages = res.dynamicArticlePages || [];
-        renderSeoPagesList();
-      } catch(err) {
-        list.innerHTML = `<div class="text-center py-6 text-red-400 text-xs">${err.message}</div>`;
+        filterSeoPages();
+      } catch (err) {
+        if (list) list.innerHTML = `<div class="text-center py-6 text-red-400 text-xs">${err.message}</div>`;
       }
     }
 
-    function renderSeoPagesList() {
+    function filterSeoPages() {
       const list = document.getElementById('seoPagesList');
-      const allPages = [
+      const search = (document.getElementById('seoPagesSearchInput')?.value || '').toLowerCase().trim();
+      const cat = document.getElementById('seoPagesCategoryFilter')?.value || 'all';
+
+      let allPages = [
         ...seoPages.map(p => ({ ...p, _type: 'static' })),
         ...seoArticlePages.map(p => ({ ...p, _type: 'article' }))
       ];
+
+      if (cat !== 'all') {
+        allPages = allPages.filter(p => p._type === cat);
+      }
+
+      if (search) {
+        allPages = allPages.filter(p => {
+          const title = (p.metaTitle || p._articleTitle || p.pageKey || '').toLowerCase();
+          const url = (p.pageUrl || p.canonical || '').toLowerCase();
+          const key = (p.pageKey || '').toLowerCase();
+          return title.includes(search) || url.includes(search) || key.includes(search);
+        });
+      }
+
+      const countEl = document.getElementById('seoPagesFilteredCount');
+      if (countEl) countEl.textContent = allPages.length;
+
       if (!allPages.length) {
-        list.innerHTML = `<div class="text-center py-6 text-slate-500 text-xs">لا توجد صفحات محددة</div>`;
+        if (list) list.innerHTML = '<div class="text-center py-8 text-slate-500 text-xs">لا توجد صفحات مطابقة للبحث</div>';
         return;
       }
-      const labels = { home: 'الرئيسية', articles: 'المقالات', forum: 'المنتدى', portal: 'بوابة المستخدم' };
-      list.innerHTML = allPages.map(p => {
-        const label = labels[p.pageKey] || p._articleTitle || p.pageKey;
-        const scoreStr = '';
-        return `<button onclick="openSeoMetaEditor('${p.pageKey}')" class="w-full text-right px-4 py-3 hover:bg-slate-800/60 transition-colors">
-          <div class="flex items-center justify-between">
-            <div class="min-w-0 flex-1">
-              <p class="text-xs font-semibold text-slate-200 truncate">${label}</p>
-              <p class="text-[10px] text-slate-500 font-mono truncate">${p.pageKey}</p>
+
+      const labels = {
+        home: 'الرئيسية (الصفحة الترحيبية)',
+        articles: 'مدونة المقالات (دليل المقالات)',
+        forum: 'منتدى الرقية والأسئلة',
+        portal: 'بوابة المستفيد (حسابي)'
+      };
+
+      if (list) {
+        list.innerHTML = allPages.map(p => {
+          const label = labels[p.pageKey] || p._articleTitle || p.pageKey;
+          const isArticle = p._type === 'article';
+          const typeBadge = isArticle
+            ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">مقال</span>'
+            : '<span class="text-[9px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">رئيسية</span>';
+
+          const hasMeta = !!(p.metaTitle && p.metaDesc);
+          const metaDot = hasMeta
+            ? '<span class="w-2 h-2 rounded-full bg-emerald-400" title="مكتمل بيانات SEO"></span>'
+            : '<span class="w-2 h-2 rounded-full bg-amber-400" title="بحاجة لإكمال البيانات"></span>';
+
+          return `<button type="button" onclick="openSeoMetaEditor('${p.pageKey}')" class="w-full text-right p-3 hover:bg-slate-800/60 transition-colors flex items-center justify-between group border-b border-slate-800/40 last:border-0">
+            <div class="min-w-0 flex-1 pl-2">
+              <div class="flex items-center gap-1.5 mb-1">
+                ${metaDot}
+                <span class="text-xs font-semibold text-slate-200 truncate group-hover:text-lime-400 transition-colors">${label}</span>
+                ${typeBadge}
+              </div>
+              <p class="text-[10px] text-slate-500 font-mono truncate dir-ltr text-right">${p.pageUrl || p.canonical || p.pageKey}</p>
             </div>
-            <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-slate-600 ml-2 flex-shrink-0"></i>
-          </div>
-        </button>`;
-      }).join('');
+            <i data-lucide="chevron-left" class="w-4 h-4 text-slate-600 group-hover:text-lime-400 transition-colors flex-shrink-0"></i>
+          </button>`;
+        }).join('');
+      }
       lucide.createIcons();
     }
 
     function openSeoMetaEditor(pageKey) {
-      // If we're not on the pages sub-tab, switch to it first
       if (currentSeoSubtab !== 'pages') switchSeoSubtab('pages');
 
-      const allPages = [...seoPages, ...seoArticlePages];
-      const page = allPages.find(p => p.pageKey === pageKey);
-      const labels = { home: 'الرئيسية', articles: 'المقالات', forum: 'المنتدى', portal: 'بوابة المستخدم' };
-      const label = (page && (labels[page.pageKey] || page._articleTitle || page.pageKey)) || pageKey;
+      const allPages = [
+        ...seoPages.map(p => ({ ...p, _type: 'static' })),
+        ...seoArticlePages.map(p => ({ ...p, _type: 'article' }))
+      ];
+      const page = allPages.find(p => p.pageKey === pageKey) || { pageKey };
+
+      const labels = {
+        home: 'الرئيسية (الصفحة الترحيبية)',
+        articles: 'دليل المقالات والبحوث',
+        forum: 'منتدى الرقية والأسئلة',
+        portal: 'بوابة المستفيد'
+      };
+      const label = labels[page.pageKey] || page._articleTitle || page.pageKey;
 
       document.getElementById('seoEditingPageKey').value = pageKey;
       document.getElementById('seoMetaEditorTitle').textContent = `تحرير: ${label}`;
-      document.getElementById('btnSavePageMeta').classList.remove('hidden');
+      document.getElementById('seoMetaEditorSubtitle').textContent = page.pageUrl || page.canonical || pageKey;
+
       document.getElementById('seoMetaEditorEmpty').classList.add('hidden');
       document.getElementById('seoMetaEditorForm').classList.remove('hidden');
+      document.getElementById('btnSavePageMeta').classList.remove('hidden');
 
-      // Populate fields
-      document.getElementById('seoFieldTitle').value    = page?.metaTitle    || '';
-      document.getElementById('seoFieldDesc').value     = page?.metaDesc     || '';
-      document.getElementById('seoFieldCanonical').value= page?.canonical    || page?.pageUrl || '';
-      document.getElementById('seoFieldKeywords').value = page?.keywords     || '';
-      document.getElementById('seoFieldFocusKw').value  = page?.focusKeyword || '';
-      document.getElementById('seoFieldOgTitle').value  = page?.ogTitle      || '';
-      document.getElementById('seoFieldOgDesc').value   = page?.ogDesc       || '';
-      document.getElementById('seoFieldOgImage').value  = page?.ogImage      || '';
-      document.getElementById('seoFieldSchema').value   = page?.schemaJson   || '';
-      document.getElementById('seoFieldRobotsIndex').checked  = page?.robotsIndex  !== false;
-      document.getElementById('seoFieldRobotsFollow').checked = page?.robotsFollow !== false;
-      document.getElementById('seoFieldTwitterCard').value = page?.twitterCard || 'summary_large_image';
+      // Fill form values
+      document.getElementById('seoFieldTitle').value = page.metaTitle || '';
+      document.getElementById('seoFieldDesc').value = page.metaDesc || '';
+      document.getElementById('seoFieldCanonical').value = page.canonical || page.pageUrl || '';
+      document.getElementById('seoFieldKeywords').value = page.keywords || '';
+      document.getElementById('seoFieldFocusKw').value = page.focusKeyword || '';
+      document.getElementById('seoFieldOgTitle').value = page.ogTitle || '';
+      document.getElementById('seoFieldOgDesc').value = page.ogDesc || '';
+      document.getElementById('seoFieldOgImage').value = page.ogImage || '';
+      document.getElementById('seoFieldTwitterCard').value = page.twitterCard || 'summary_large_image';
+      document.getElementById('seoFieldRobotsIndex').checked = page.robotsIndex !== false;
+      document.getElementById('seoFieldRobotsFollow').checked = page.robotsFollow !== false;
+      document.getElementById('seoFieldSchema').value = page.schemaJson || '';
 
-      // Update counters
-      seoCountChars('seoFieldTitle', 'seoCntTitle', 60);
-      seoCountChars('seoFieldDesc', 'seoCntDesc', 160);
+      handleTitleInput();
+      handleDescInput();
+      updateLiveSerpPreview();
+      updateLiveSocialPreview();
       lucide.createIcons();
+    }
+
+    function handleTitleInput() {
+      const field = document.getElementById('seoFieldTitle');
+      const val = field ? field.value : '';
+      const len = val.length;
+      const cnt = document.getElementById('seoCntTitle');
+      if (cnt) {
+        cnt.textContent = `${len}/60`;
+        cnt.className = len > 65 ? 'font-mono text-red-400 font-bold text-[11px]'
+                      : len >= 45 ? 'font-mono text-emerald-400 font-bold text-[11px]'
+                      : len > 0 ? 'font-mono text-amber-400 text-[11px]'
+                      : 'font-mono text-slate-500 text-[11px]';
+      }
+
+      const feedback = document.getElementById('seoTitleLenFeedback');
+      if (feedback) {
+        if (len === 0) {
+          feedback.innerHTML = '<span class="text-rose-400">⚠️ مطلوب كتابة عنوان للصفحة</span>';
+        } else if (len < 30) {
+          feedback.innerHTML = `<span class="text-amber-400">العنوان قصير جداً (${len} حرف) — يُنصح بإضافة تفاصيل أو اسم المنصة</span>`;
+        } else if (len <= 65) {
+          feedback.innerHTML = `<span class="text-emerald-400 font-semibold">✓ طول العنوان مثالي لمحركات البحث (${len} حرف)</span>`;
+        } else {
+          feedback.innerHTML = `<span class="text-rose-400 font-semibold">العنوان طويل (${len} حرف) — قد يُقتطع بالنقاط (...) في نتائج جوجل</span>`;
+        }
+      }
+
+      updateLiveSerpPreview();
+      updateLiveSocialPreview();
+    }
+
+    function handleDescInput() {
+      const field = document.getElementById('seoFieldDesc');
+      const val = field ? field.value : '';
+      const len = val.length;
+      const cnt = document.getElementById('seoCntDesc');
+      if (cnt) {
+        cnt.textContent = `${len}/160`;
+        cnt.className = len > 170 ? 'font-mono text-red-400 font-bold text-[11px]'
+                      : len >= 120 ? 'font-mono text-emerald-400 font-bold text-[11px]'
+                      : len > 0 ? 'font-mono text-amber-400 text-[11px]'
+                      : 'font-mono text-slate-500 text-[11px]';
+      }
+
+      const feedback = document.getElementById('seoDescLenFeedback');
+      if (feedback) {
+        if (len === 0) {
+          feedback.innerHTML = '<span class="text-rose-400">⚠️ مطلوب كتابة وصف يوضح محتوى الصفحة</span>';
+        } else if (len < 70) {
+          feedback.innerHTML = `<span class="text-amber-400">الوصف قصير (${len} حرف) — اكتب جملة محفزة للنقر والزيارة</span>`;
+        } else if (len <= 165) {
+          feedback.innerHTML = `<span class="text-emerald-400 font-semibold">✓ طول الوصف ممتاز (${len} حرف)</span>`;
+        } else {
+          feedback.innerHTML = `<span class="text-rose-400 font-semibold">الوصف طويل (${len} حرف) — قد يقتطع محرك البحث آخره</span>`;
+        }
+      }
+
+      updateLiveSerpPreview();
+      updateLiveSocialPreview();
+    }
+
+    function setSerpDevice(mode) {
+      serpDeviceMode = mode;
+      const btnDesk = document.getElementById('btnSerpDesktop');
+      const btnMob = document.getElementById('btnSerpMobile');
+      const card = document.getElementById('serpPreviewCard');
+
+      if (mode === 'desktop') {
+        if (btnDesk) { btnDesk.className = 'px-2 py-0.5 rounded bg-slate-800 text-white font-bold'; }
+        if (btnMob)  { btnMob.className = 'px-2 py-0.5 rounded text-slate-400'; }
+        if (card)    { card.className = 'bg-white text-slate-900 p-4 rounded-xl shadow-sm text-right dir-rtl max-w-xl transition-all'; }
+      } else {
+        if (btnDesk) { btnDesk.className = 'px-2 py-0.5 rounded text-slate-400'; }
+        if (btnMob)  { btnMob.className = 'px-2 py-0.5 rounded bg-slate-800 text-white font-bold'; }
+        if (card)    { card.className = 'bg-white text-slate-900 p-4 rounded-xl shadow-sm text-right dir-rtl max-w-sm transition-all'; }
+      }
+    }
+
+    function updateLiveSerpPreview() {
+      const title = document.getElementById('seoFieldTitle')?.value || 'عنوان الصفحة في نتائج البحث';
+      const desc = document.getElementById('seoFieldDesc')?.value || 'الوصف التعريفي للصفحة يظهر هنا كما يراه المستخدم في محرك بحث جوجل بدقة...';
+      const canonical = document.getElementById('seoFieldCanonical')?.value || 'https://roqiaonline.com/...';
+      const focusKw = (document.getElementById('seoFieldFocusKw')?.value || '').trim();
+
+      const serpTitle = document.getElementById('serpPreviewTitle');
+      const serpDesc = document.getElementById('serpPreviewDesc');
+      const serpBreadcrumb = document.getElementById('serpPreviewBreadcrumb');
+
+      if (serpTitle) serpTitle.textContent = title;
+      if (serpDesc) serpDesc.textContent = desc;
+      if (serpBreadcrumb) serpBreadcrumb.textContent = canonical;
+
+      // Focus keyword density & feedback
+      const kwFeedback = document.getElementById('seoKwFeedback');
+      if (kwFeedback) {
+        if (!focusKw) {
+          kwFeedback.innerHTML = '<span class="text-slate-500">يُفضل تحديد الكلمة المفتاحية لقياس مدى تحسين الصفحة</span>';
+        } else {
+          const inTitle = title.toLowerCase().includes(focusKw.toLowerCase());
+          const inDesc = desc.toLowerCase().includes(focusKw.toLowerCase());
+          if (inTitle && inDesc) {
+            kwFeedback.innerHTML = '<span class="text-emerald-400 font-semibold">✓ الكلمة موجودة في العنوان والوصف</span>';
+          } else if (inTitle) {
+            kwFeedback.innerHTML = '<span class="text-amber-400">الكلمة موجودة في العنوان فقط — يُستحسن تضمينها في الوصف أيضاً</span>';
+          } else if (inDesc) {
+            kwFeedback.innerHTML = '<span class="text-amber-400">الكلمة موجودة في الوصف فقط — أضفها إلى العنوان لأولوية أعلى</span>';
+          } else {
+            kwFeedback.innerHTML = '<span class="text-rose-400">⚠️ الكلمة المستهدفة غير موجودة في العنوان أو الوصف!</span>';
+          }
+        }
+      }
+    }
+
+    function updateLiveSocialPreview() {
+      const metaTitle = document.getElementById('seoFieldTitle')?.value || '';
+      const metaDesc = document.getElementById('seoFieldDesc')?.value || '';
+      const ogTitle = document.getElementById('seoFieldOgTitle')?.value || metaTitle || 'عنوان الرابط عند المشاركة';
+      const ogDesc = document.getElementById('seoFieldOgDesc')?.value || metaDesc || 'وصف المشاركة يظهر هنا في فيسبوك، واتساب، وتيليغرام...';
+      const ogImage = (document.getElementById('seoFieldOgImage')?.value || '').trim();
+
+      const st = document.getElementById('socialPreviewTitle');
+      const sd = document.getElementById('socialPreviewDesc');
+      const sc = document.getElementById('socialPreviewImageContainer');
+
+      if (st) st.textContent = ogTitle;
+      if (sd) sd.textContent = ogDesc;
+      if (sc) {
+        if (ogImage) {
+          sc.innerHTML = `<img src="${ogImage}" alt="OG Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<div class=\\\'flex items-center justify-center w-full h-full text-slate-500 text-xs\\\'>فشل تحميل الصورة</div>'">`;
+        } else {
+          sc.innerHTML = '<i data-lucide="image" class="w-8 h-8 text-slate-600"></i>';
+          lucide.createIcons();
+        }
+      }
+    }
+
+    function useCurrentAsCanonical() {
+      const pageKey = document.getElementById('seoEditingPageKey')?.value;
+      const allPages = [...seoPages, ...seoArticlePages];
+      const page = allPages.find(p => p.pageKey === pageKey);
+      if (page && (page.pageUrl || page.canonical)) {
+        document.getElementById('seoFieldCanonical').value = page.pageUrl || page.canonical;
+        toast('تم ضبط الرابط المعياري من رابط الصفحة الحالي ✓', 'info');
+        updateLiveSerpPreview();
+      }
+    }
+
+    function copyMetaToOg() {
+      const title = document.getElementById('seoFieldTitle')?.value || '';
+      const desc = document.getElementById('seoFieldDesc')?.value || '';
+      document.getElementById('seoFieldOgTitle').value = title;
+      document.getElementById('seoFieldOgDesc').value = desc;
+      updateLiveSocialPreview();
+      toast('تم نسخ Meta Title & Description إلى إعدادات Open Graph ✓', 'success');
     }
 
     async function saveSeoPageMeta() {
-      const pageKey = document.getElementById('seoEditingPageKey').value;
+      const pageKey = document.getElementById('seoEditingPageKey')?.value;
       if (!pageKey) return;
+
       const payload = {
-        pageUrl:      document.getElementById('seoFieldCanonical').value || '',
-        metaTitle:    document.getElementById('seoFieldTitle').value,
-        metaDesc:     document.getElementById('seoFieldDesc').value,
-        keywords:     document.getElementById('seoFieldKeywords').value,
-        canonical:    document.getElementById('seoFieldCanonical').value,
-        ogTitle:      document.getElementById('seoFieldOgTitle').value,
-        ogDesc:       document.getElementById('seoFieldOgDesc').value,
-        ogImage:      document.getElementById('seoFieldOgImage').value,
-        twitterCard:  document.getElementById('seoFieldTwitterCard').value,
-        robotsIndex:  document.getElementById('seoFieldRobotsIndex').checked,
-        robotsFollow: document.getElementById('seoFieldRobotsFollow').checked,
-        schemaJson:   document.getElementById('seoFieldSchema').value,
-        focusKeyword: document.getElementById('seoFieldFocusKw').value,
+        metaTitle: document.getElementById('seoFieldTitle')?.value || '',
+        metaDesc: document.getElementById('seoFieldDesc')?.value || '',
+        canonical: document.getElementById('seoFieldCanonical')?.value || '',
+        keywords: document.getElementById('seoFieldKeywords')?.value || '',
+        focusKeyword: document.getElementById('seoFieldFocusKw')?.value || '',
+        ogTitle: document.getElementById('seoFieldOgTitle')?.value || '',
+        ogDesc: document.getElementById('seoFieldOgDesc')?.value || '',
+        ogImage: document.getElementById('seoFieldOgImage')?.value || '',
+        twitterCard: document.getElementById('seoFieldTwitterCard')?.value || 'summary_large_image',
+        robotsIndex: document.getElementById('seoFieldRobotsIndex')?.checked !== false,
+        robotsFollow: document.getElementById('seoFieldRobotsFollow')?.checked !== false,
+        schemaJson: document.getElementById('seoFieldSchema')?.value || ''
       };
+
       try {
         const encodedKey = encodeURIComponent(pageKey);
         await apiRequest(`/seo/pages/${encodedKey}`, {
-          method: 'PUT', body: JSON.stringify(payload)
+          method: 'PUT',
+          body: JSON.stringify(payload)
         });
-        toast('تم حفظ إعدادات SEO بنجاح ✓', 'success');
-        // Refresh pages list
+        toast('تم حفظ إعدادات وتحديث بيانات SEO بنجاح ✓', 'success');
         await loadSeoPagesList();
-      } catch(err) {
-        toast(err.message || 'خطأ في الحفظ', 'error');
+      } catch (err) {
+        toast(err.message || 'فشل حفظ الإعدادات', 'error');
       }
     }
 
-    function seoCountChars(fieldId, counterId, max) {
-      const field   = document.getElementById(fieldId);
-      const counter = document.getElementById(counterId);
-      if (!field || !counter) return;
-      const len = field.value.length;
-      counter.textContent = `${len}/${max}`;
-      counter.className = len > max ? 'font-mono text-red-400' : len >= max*0.8 ? 'font-mono text-amber-400' : 'font-mono text-slate-500';
-    }
-
     function validateSchemaJson() {
-      const raw = document.getElementById('seoFieldSchema').value.trim();
-      if (!raw) { toast('حقل JSON-LD فارغ', 'warning'); return; }
-      try { JSON.parse(raw); toast('JSON صالح ✓', 'success'); }
-      catch(e) { toast(`JSON غير صالح: ${e.message}`, 'error'); }
+      const raw = document.getElementById('seoFieldSchema')?.value.trim();
+      if (!raw) {
+        toast('حقل JSON-LD فارغ حالياً', 'warning');
+        return;
+      }
+      try {
+        JSON.parse(raw);
+        toast('كود JSON-LD سليم وصالح وفق مواصفات Schema.org ✓', 'success');
+      } catch (e) {
+        toast(`خطأ في صياغة JSON: ${e.message}`, 'error');
+      }
     }
 
-    // ── Redirects ─────────────────────────────────────────────────────────────
-    async function loadSeoRedirects() {
-      const tbody = document.getElementById('seoRedirectsTableBody');
-      tbody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-500">جاري التحميل...</td></tr>`;
+    // ── 3. URLs, Slugs & Redirects Manager ──────────────────────────────────
+    async function loadSeoUrlsAndRedirects() {
+      await Promise.all([loadSeoUrlsTable(), loadSeoRedirects()]);
+    }
+
+    async function loadSeoUrlsTable() {
+      const tbody = document.getElementById('seoUrlsTableBody');
+      if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="text-center py-6 text-slate-500">جاري تحميل الروابط...</td></tr>';
+
       try {
-        const res = await apiRequest('/seo/redirects');
-        renderRedirectsTable(res.redirects || []);
-      } catch(err) {
-        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-red-400">${err.message}</td></tr>`;
+        const res = await apiRequest('/seo/urls');
+        const urls = res.urls || [];
+        if (!urls.length) {
+          if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-slate-500">لا توجد روابط مسجلة</td></tr>';
+          return;
+        }
+
+        if (tbody) {
+          tbody.innerHTML = urls.map(u => {
+            const isArticle = u.type === 'article';
+            const typeBadge = isArticle
+              ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30 font-semibold">مقال</span>'
+              : '<span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-semibold">صفحة ثابتة</span>';
+
+            const safeTitle = (u.title || '').replace(/'/g, "\\'");
+            const actionBtn = isArticle
+              ? `<button onclick="openChangeSlugModal('${u.id}', '${safeTitle}', '${u.slug}')"
+                        class="text-xs font-bold text-sky-400 hover:text-sky-300 bg-sky-500/10 hover:bg-sky-500/20 px-3 py-1.5 rounded-xl border border-sky-500/30 transition flex items-center gap-1 mx-auto">
+                   <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                   تعديل الرابط (Slug)
+                 </button>`
+              : '<span class="text-slate-600 text-[11px]">رابط نظام ثابت</span>';
+
+            return `<tr class="hover:bg-slate-800/30 transition-colors">
+              <td class="p-4 font-medium text-slate-200">
+                <div class="truncate max-w-[220px]">${u.title || u.id}</div>
+              </td>
+              <td class="p-4">${typeBadge}</td>
+              <td class="p-4 font-mono text-[11px] text-sky-400 dir-ltr text-right">${u.slug || '-'}</td>
+              <td class="p-4 font-mono text-[11px] text-slate-400 dir-ltr text-right">
+                <a href="${u.url}" target="_blank" class="hover:underline hover:text-white truncate block max-w-[240px]">${u.url}</a>
+              </td>
+              <td class="p-4 text-center">${actionBtn}</td>
+            </tr>`;
+          }).join('');
+        }
+      } catch (err) {
+        if (tbody) tbody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-red-400">${err.message}</td></tr>`;
       }
       lucide.createIcons();
     }
 
-    function renderRedirectsTable(redirects) {
-      const tbody = document.getElementById('seoRedirectsTableBody');
-      if (!redirects.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-slate-500">لا توجد قواعد تحويل بعد</td></tr>`;
+    function openChangeSlugModal(articleId, title, currentSlug) {
+      document.getElementById('slugModalArticleId').value = articleId;
+      document.getElementById('slugModalArticleTitle').value = title;
+      document.getElementById('slugModalCurrentSlug').value = currentSlug;
+      document.getElementById('slugModalCurrentPath').value = `/article/${currentSlug}`;
+      document.getElementById('slugModalNewSlug').value = currentSlug;
+      document.getElementById('slugCreateRedirectCheckbox').checked = true;
+      openModal('seoSlugModal');
+    }
+
+    function onNewSlugInput(input) {
+      input.value = input.value
+        .toLowerCase()
+        .replace(/[^a-z0-9\-]/g, '-')
+        .replace(/-+/g, '-');
+    }
+
+    async function submitChangeSlug(e) {
+      e.preventDefault();
+      const articleId = document.getElementById('slugModalArticleId').value;
+      const newSlug = document.getElementById('slugModalNewSlug').value.trim();
+      const createRedirect = document.getElementById('slugCreateRedirectCheckbox').checked;
+
+      const btn = document.getElementById('btnSubmitSlug');
+      const origText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = 'جاري الحفظ...';
+
+      try {
+        const res = await apiRequest('/seo/articles/slug', {
+          method: 'POST',
+          body: JSON.stringify({ articleId, newSlug, createRedirect })
+        });
+
+        toast(res.message || 'تم تحديث رابط المقال بنجاح ✓', 'success');
+        closeModal('seoSlugModal');
+        await Promise.all([loadSeoUrlsTable(), loadSeoRedirects()]);
+      } catch (err) {
+        toast(err.message || 'فشل تحديث الرابط', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origText;
+      }
+    }
+
+    async function testRedirectNow() {
+      const input = document.getElementById('seoTestRedirectPathInput');
+      const resultBox = document.getElementById('seoRedirectTestResult');
+      const testPath = (input ? input.value : '').trim();
+
+      if (!testPath) {
+        toast('يرجى إدخال مسار لاختباره', 'warning');
         return;
       }
-      tbody.innerHTML = redirects.map(r => `
-        <tr class="hover:bg-slate-800/30 transition-colors">
-          <td class="p-4 font-mono text-sky-400 dir-ltr text-right">${r.fromPath}</td>
-          <td class="p-4 text-slate-300 font-mono text-[11px] dir-ltr max-w-[200px] truncate">${r.toUrl}</td>
-          <td class="p-4"><span class="px-2 py-0.5 rounded text-[11px] font-bold ${r.statusCode===301?'bg-emerald-500/15 text-emerald-400':'bg-amber-500/15 text-amber-400'}">${r.statusCode}</span></td>
-          <td class="p-4">
-            <button onclick="toggleSeoRedirect('${r.id}')" class="text-[11px] font-bold px-2 py-0.5 rounded ${r.isActive?'bg-emerald-500/15 text-emerald-400':'bg-slate-700 text-slate-400'}">
-              ${r.isActive ? 'نشط' : 'معطل'}
-            </button>
-          </td>
-          <td class="p-4 text-slate-500 text-[11px]">${r.note || '-'}</td>
-          <td class="p-4 text-center">
-            <button onclick="deleteSeoRedirect('${r.id}','${r.fromPath}')" class="text-rose-400 hover:text-rose-300">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
-          </td>
-        </tr>`).join('');
+
+      resultBox.classList.remove('hidden');
+      resultBox.innerHTML = '<div class="text-center py-3 text-slate-500">جاري فحص المسار...</div>';
+
+      try {
+        const res = await apiRequest(`/seo/redirects/test?path=${encodeURIComponent(testPath)}`);
+        if (res.hasLoop) {
+          resultBox.innerHTML = `
+            <div class="border border-red-500/40 bg-red-500/10 p-3 rounded-xl space-y-1">
+              <div class="font-bold text-red-400 flex items-center gap-1.5">
+                <i data-lucide="alert-octagon" class="w-4 h-4"></i>
+                <span>تم اكتشاف حلقة تحويل لانهائية (Redirect Loop Detected)!</span>
+              </div>
+              <p class="text-slate-300">سلسلة المسارات: <code class="font-mono text-red-300 dir-ltr">${res.chain.join(' ➔ ')}</code></p>
+              <p class="text-red-300 text-[11px]">يرجى تعديل أو حذف أحد قواعد التحويل المتعارضة فوراً.</p>
+            </div>`;
+        } else if (res.isRedirected) {
+          const chainSteps = res.chain.map(c => `<span class="font-mono text-sky-300 dir-ltr">${c}</span>`).join(' ➔ ');
+          resultBox.innerHTML = `
+            <div class="border border-emerald-500/40 bg-emerald-500/10 p-3 rounded-xl space-y-1.5">
+              <div class="font-bold text-emerald-400 flex items-center gap-1.5">
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                <span>المسار ينتقل بنجاح إلى الوجهة النهائية</span>
+              </div>
+              <div class="text-slate-300 text-[11px]">
+                <span class="text-slate-400">سلسلة التحويل (${res.steps} خطوة): </span>
+                ${chainSteps}
+              </div>
+              <div class="text-slate-200 font-semibold text-[11px]">
+                الوجهة النهائية: <code class="text-lime-400 font-mono dir-ltr">${res.destination}</code> (كود: ${res.statusCode})
+              </div>
+            </div>`;
+        } else {
+          resultBox.innerHTML = `
+            <div class="border border-slate-700 bg-slate-900 p-3 rounded-xl text-slate-300 flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-sky-400"></i>
+              <span>لا توجد أي قاعدة تحويل تنطبق على المسار <code class="text-sky-300 font-mono dir-ltr">${res.path}</code> (يُفتح مباشرة دون إعادة توجيه).</span>
+            </div>`;
+        }
+      } catch (err) {
+        resultBox.innerHTML = `<div class="text-red-400 p-2">خطأ أثناء الفحص: ${err.message}</div>`;
+      }
+      lucide.createIcons();
+    }
+
+    async function loadSeoRedirects() {
+      const tbody = document.getElementById('seoRedirectsTableBody');
+      if (tbody) tbody.innerHTML = '<tr><td colspan="7" class="text-center py-6 text-slate-500">جاري تحميل قواعد التحويل...</td></tr>';
+
+      try {
+        const res = await apiRequest('/seo/redirects');
+        const redirects = res.redirects || [];
+        if (!redirects.length) {
+          if (tbody) tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-slate-500">لا توجد قواعد تحويل مسجلة بعد</td></tr>';
+          return;
+        }
+
+        if (tbody) {
+          tbody.innerHTML = redirects.map(r => `
+            <tr class="hover:bg-slate-800/30 transition-colors">
+              <td class="p-4 font-mono text-sky-400 dir-ltr text-right font-medium">${r.fromPath}</td>
+              <td class="p-4 text-slate-300 font-mono text-[11px] dir-ltr text-right max-w-[220px] truncate">${r.toUrl}</td>
+              <td class="p-4">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold ${r.statusCode === 301 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">${r.statusCode}</span>
+              </td>
+              <td class="p-4 font-mono text-slate-400 font-bold">${r.hitCount || 0}</td>
+              <td class="p-4">
+                <button onclick="toggleSeoRedirect('${r.id}')" class="text-[11px] font-bold px-2.5 py-1 rounded-full transition ${r.isActive ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 text-slate-500 border border-slate-700'}">
+                  ${r.isActive ? 'نشط' : 'معطل'}
+                </button>
+              </td>
+              <td class="p-4 text-slate-500 text-[11px] max-w-[160px] truncate">${r.note || '-'}</td>
+              <td class="p-4 text-center">
+                <button onclick="deleteSeoRedirect('${r.id}','${r.fromPath}')" class="text-rose-400 hover:text-rose-300 p-1 rounded-lg transition" title="حذف القاعدة">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </td>
+            </tr>`).join('');
+        }
+      } catch (err) {
+        if (tbody) tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-red-400">${err.message}</td></tr>`;
+      }
       lucide.createIcons();
     }
 
     function openSeoRedirectModal() {
       document.getElementById('redirectFromPath').value = '';
-      document.getElementById('redirectToUrl').value    = '';
+      document.getElementById('redirectToUrl').value = '';
       document.getElementById('redirectStatusCode').value = '301';
-      document.getElementById('redirectNote').value     = '';
+      document.getElementById('redirectNote').value = '';
       openModal('seoRedirectModal');
     }
 
@@ -4126,16 +5117,16 @@
         await apiRequest('/seo/redirects', {
           method: 'POST',
           body: JSON.stringify({
-            fromPath:   document.getElementById('redirectFromPath').value.trim(),
-            toUrl:      document.getElementById('redirectToUrl').value.trim(),
+            fromPath: document.getElementById('redirectFromPath').value.trim(),
+            toUrl: document.getElementById('redirectToUrl').value.trim(),
             statusCode: parseInt(document.getElementById('redirectStatusCode').value),
-            note:       document.getElementById('redirectNote').value.trim(),
+            note: document.getElementById('redirectNote').value.trim(),
           })
         });
-        toast('تم إضافة قاعدة التحويل بنجاح ✓', 'success');
+        toast('تمت إضافة قاعدة التحويل بنجاح ✓', 'success');
         closeModal('seoRedirectModal');
         loadSeoRedirects();
-      } catch(err) {
+      } catch (err) {
         toast(err.message || 'خطأ في إضافة التحويل', 'error');
       }
     }
@@ -4144,113 +5135,482 @@
       try {
         await apiRequest(`/seo/redirects/${id}`, { method: 'PATCH' });
         loadSeoRedirects();
-      } catch(err) { toast(err.message, 'error'); }
+      } catch (err) {
+        toast(err.message, 'error');
+      }
     }
 
     async function deleteSeoRedirect(id, path) {
-      if (!confirm(`هل تريد حذف قاعدة التحويل "${path}"؟`)) return;
+      if (!confirm(`هل تريد بالتأكيد حذف قاعدة التحويل "${path}"؟`)) return;
       try {
         await apiRequest(`/seo/redirects/${id}`, { method: 'DELETE' });
-        toast('تم حذف التحويل ✓', 'success');
+        toast('تم حذف قاعدة التحويل ✓', 'success');
         loadSeoRedirects();
-      } catch(err) { toast(err.message, 'error'); }
+      } catch (err) {
+        toast(err.message, 'error');
+      }
     }
 
-    // ── Robots.txt ────────────────────────────────────────────────────────────
+    // ── 4. Automatic Sitemap Management ─────────────────────────────────────
+    async function loadSitemapTab() {
+      const tbody = document.getElementById('sitemapUrlsTableBody');
+      if (tbody) tbody.innerHTML = '<tr><td colspan="4" class="text-center py-6 text-slate-500">جاري قراءة خريطة الموقع...</td></tr>';
+
+      try {
+        const res = await apiRequest('/seo/sitemap/status');
+        const countEl = document.getElementById('sitemapTabCount');
+        if (countEl) countEl.textContent = res.totalUrls || 0;
+        const dateEl = document.getElementById('sitemapTabDate');
+        if (dateEl) dateEl.textContent = res.lastGenerated ? formatDate(res.lastGenerated) : 'جاهزة ومحدثة';
+
+        const urls = res.urls || [];
+        if (!urls.length) {
+          if (tbody) tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-slate-500">لا توجد روابط في خريطة الموقع</td></tr>';
+          return;
+        }
+
+        if (tbody) {
+          tbody.innerHTML = urls.map(u => `
+            <tr class="hover:bg-slate-800/30 transition-colors">
+              <td class="p-3.5 font-mono text-[11px] text-sky-400 dir-ltr text-right">
+                <a href="${u.loc}" target="_blank" class="hover:underline">${u.loc}</a>
+              </td>
+              <td class="p-3.5 font-mono text-emerald-400 font-bold">${u.priority || '0.7'}</td>
+              <td class="p-3.5 font-mono text-slate-300">${u.changefreq || 'weekly'}</td>
+              <td class="p-3.5 font-mono text-[11px] text-slate-400 dir-ltr text-right">${u.lastmod ? formatDate(u.lastmod) : '-'}</td>
+            </tr>`).join('');
+        }
+      } catch (err) {
+        if (tbody) tbody.innerHTML = `<tr><td colspan="4" class="text-center py-6 text-red-400">${err.message}</td></tr>`;
+      }
+      lucide.createIcons();
+    }
+
+    async function regenerateSitemapNow() {
+      try {
+        const res = await apiRequest('/seo/sitemap/regenerate', { method: 'POST' });
+        toast(res.message || 'تمت إعادة بناء وتوليد sitemap.xml بنجاح ✓', 'success');
+        loadSitemapTab();
+      } catch (err) {
+        toast(err.message || 'فشل توليد خريطة الموقع', 'error');
+      }
+    }
+
+    // ── 5. Robots.txt Management ─────────────────────────────────────────────
     async function loadRobotsTxtContent() {
+      const alertBox = document.getElementById('robotsValidationAlert');
+      if (alertBox) alertBox.classList.add('hidden');
+
       try {
         const res = await apiRequest('/seo/robots');
         document.getElementById('robotsTxtContent').value = res.content || '';
-      } catch(err) {
+      } catch (err) {
         document.getElementById('robotsTxtContent').value = `# Error: ${err.message}`;
       }
     }
 
-    async function saveRobotsTxt() {
-      const content = document.getElementById('robotsTxtContent').value;
+    function onRobotsContentChanged() {
+      const alertBox = document.getElementById('robotsValidationAlert');
+      if (alertBox) alertBox.classList.add('hidden');
+    }
+
+    async function validateRobotsNow() {
+      const content = document.getElementById('robotsTxtContent')?.value || '';
+      const alertBox = document.getElementById('robotsValidationAlert');
+
       try {
-        await apiRequest('/seo/robots', { method: 'PUT', body: JSON.stringify({ content }) });
-        toast('تم حفظ robots.txt بنجاح ✓', 'success');
-      } catch(err) { toast(err.message || 'خطأ في الحفظ', 'error'); }
+        const res = await apiRequest('/seo/robots/validate', {
+          method: 'POST',
+          body: JSON.stringify({ content })
+        });
+
+        if (alertBox) {
+          alertBox.classList.remove('hidden');
+          if (res.hasWarning) {
+            alertBox.className = 'p-4 rounded-xl text-xs space-y-1 bg-amber-500/15 border border-amber-500/40 text-amber-300';
+            alertBox.innerHTML = `
+              <div class="font-bold flex items-center gap-1.5">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i>
+                <span>تنبيه أمان في ملف Robots:</span>
+              </div>
+              <ul class="list-disc list-inside mr-2 space-y-0.5">
+                ${res.warnings.map(w => `<li>${w}</li>`).join('')}
+              </ul>`;
+          } else {
+            alertBox.className = 'p-4 rounded-xl text-xs space-y-1 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
+            alertBox.innerHTML = `
+              <div class="font-bold flex items-center gap-1.5">
+                <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+                <span>فحص الأمان سليم ✓ ملف robots.txt لا يحظر الموقع ومطابق للمعايير.</span>
+              </div>`;
+          }
+        }
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+      lucide.createIcons();
+    }
+
+    async function saveRobotsTxt() {
+      const content = document.getElementById('robotsTxtContent')?.value || '';
+      try {
+        const res = await apiRequest('/seo/robots', {
+          method: 'PUT',
+          body: JSON.stringify({ content })
+        });
+        toast(res.message || 'تم حفظ ملف robots.txt بنجاح ✓', 'success');
+        validateRobotsNow();
+      } catch (err) {
+        toast(err.message || 'فشل حفظ robots.txt', 'error');
+      }
     }
 
     function insertRobotsTemplate(type) {
       const ta = document.getElementById('robotsTxtContent');
+      if (!ta) return;
       const snippets = {
-        ai: `\n# AI Crawlers\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: Claude-Web\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n`,
-        sitemap: `\nSitemap: https://roqiaonline.com/sitemap.xml\n`,
+        ai: `\n# AI Crawlers Directives\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: Claude-Web\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n`,
+        sitemap: `\nSitemap: https://roqiaonline.com/sitemap.xml\n`
       };
       ta.value += snippets[type] || '';
-      toast('تم إضافة المقطع ✓', 'success');
+      toast('تم إدراج القالب ✓', 'success');
     }
 
-    // ── Analysis ──────────────────────────────────────────────────────────────
-    async function loadSeoAnalysisResults() {
+    // ── 6. Indexing & IndexNow ───────────────────────────────────────────────
+    async function loadIndexingTab() {
+      await loadIndexingHistory();
+    }
+
+    async function loadIndexingHistory() {
+      const tbody = document.getElementById('seoIndexingLogsTableBody');
+      if (tbody) tbody.innerHTML = '<tr><td colspan="7" class="text-center py-6 text-slate-500">جاري تحميل السجل...</td></tr>';
+
       try {
-        const res = await apiRequest('/seo/analysis');
-        if (!res.results || res.results.length === 0) {
-          document.getElementById('seoAnalysisResults').innerHTML =
-            `<div class="text-center py-10 text-slate-500 text-sm">لا توجد نتائج. اضغط "تحديث التحليل" لبدء الفحص.</div>`;
+        const res = await apiRequest('/seo/indexing/history');
+        const logs = res.history || [];
+        if (!logs.length) {
+          if (tbody) tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-slate-500">لا توجد عمليات إرسال مسجلة بعد</td></tr>';
           return;
         }
-        renderSeoAnalysisCards(res.results);
-      } catch(err) {
-        document.getElementById('seoAnalysisResults').innerHTML =
-          `<div class="text-center py-10 text-red-400 text-sm">${err.message}</div>`;
+
+        if (tbody) {
+          tbody.innerHTML = logs.map(l => {
+            const isSuccess = l.status === 'success' || (l.responseCode >= 200 && l.responseCode < 300);
+            const statusBadge = isSuccess
+              ? '<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">ناجح</span>'
+              : '<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-red-500/15 text-red-400 border border-red-500/30">فشل</span>';
+
+            const urlsPreview = (l.urls || []).slice(0, 2).join('<br>') + ((l.urls || []).length > 2 ? `<br><span class="text-slate-500">+ ${(l.urls || []).length - 2} روابط أخرى</span>` : '');
+
+            return `<tr class="hover:bg-slate-800/30 transition-colors">
+              <td class="p-3.5 font-mono text-[11px] text-slate-300 dir-ltr text-right">${formatDate(l.submittedAt)}</td>
+              <td class="p-3.5 font-mono text-[11px] text-sky-400 dir-ltr text-right max-w-[260px] truncate leading-tight">${urlsPreview}</td>
+              <td class="p-3.5 font-bold font-mono text-white">${l.count || (l.urls || []).length}</td>
+              <td class="p-3.5">${statusBadge}</td>
+              <td class="p-3.5 font-mono text-xs">${l.responseCode || 200}</td>
+              <td class="p-3.5 text-slate-400 text-xs">${l.searchEngine || 'IndexNow Network'}</td>
+              <td class="p-3.5 text-slate-500 text-[11px] max-w-[180px] truncate">${l.note || '-'}</td>
+            </tr>`;
+          }).join('');
+        }
+      } catch (err) {
+        if (tbody) tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-red-400">${err.message}</td></tr>`;
       }
+      lucide.createIcons();
+    }
+
+    async function submitManualUrlsIndexNow() {
+      const ta = document.getElementById('indexNowManualUrls');
+      const raw = (ta ? ta.value : '').trim();
+      if (!raw) {
+        toast('يرجى كتابة رابط واحد على الأقل في الحقل', 'warning');
+        return;
+      }
+
+      const urls = raw.split('\n').map(u => u.trim()).filter(Boolean);
+      try {
+        const res = await apiRequest('/seo/indexnow', {
+          method: 'POST',
+          body: JSON.stringify({ urls })
+        });
+        toast(res.message || `تم إرسال ${urls.length} رابط إلى شبكة IndexNow بنجاح ✓`, 'success');
+        if (ta) ta.value = '';
+        loadIndexingHistory();
+      } catch (err) {
+        toast(err.message || 'فشل إرسال الروابط', 'error');
+      }
+    }
+
+    async function triggerIndexNow() {
+      try {
+        const res = await apiRequest('/seo/indexnow', { method: 'POST', body: JSON.stringify({}) });
+        toast(res.message || 'تم إرسال إشعار IndexNow لكافة صفحات الموقع المؤهلة ✓', 'success');
+        loadSeoOverview();
+      } catch (err) {
+        toast(err.message || 'فشل إرسال IndexNow', 'error');
+      }
+    }
+
+    // ── 7. Advanced SEO Audit ───────────────────────────────────────────────
+    async function runSeoAnalysis() {
+      const btn = document.getElementById('btnRunAnalysis');
+      const originalHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>جاري التحليل...</span>';
+        lucide.createIcons();
+      }
+
+      try {
+        const res = await apiRequest('/seo/analyze', { method: 'POST' });
+        toast(`تم فحص وتدقيق ${res.totalPages} صفحة بنجاح. معدل السكور: ${res.avgScore}/100`, 'success');
+
+        seoAuditCache = res.results || [];
+        renderSeoOverviewTable(seoAuditCache);
+        renderSeoAnalysisCards(seoAuditCache);
+
+        document.getElementById('seoAvgScore').textContent = res.avgScore;
+        document.getElementById('seoTotalPages').textContent = res.totalPages;
+
+        let criticals = 0;
+        seoAuditCache.forEach(r => {
+          criticals += (r.issues || []).filter(i => i.severity === 'critical').length;
+        });
+        document.getElementById('seoCriticalIssues').textContent = criticals;
+        document.getElementById('seoLastScan').textContent = formatDate(new Date());
+
+        const badge = document.getElementById('navSeoBadge');
+        if (badge) {
+          if (criticals > 0) {
+            badge.textContent = criticals;
+            badge.classList.remove('hidden');
+          } else {
+            badge.classList.add('hidden');
+          }
+        }
+      } catch (err) {
+        toast(err.message || 'تعذر تشغيل التحليل', 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+          lucide.createIcons();
+        }
+      }
+    }
+
+    async function loadSeoAnalysisResults() {
+      const container = document.getElementById('seoAnalysisResults');
+      if (container) container.innerHTML = '<div class="text-center py-10 text-slate-500 text-sm">جاري جلب نتائج التحليل...</div>';
+
+      try {
+        const res = await apiRequest('/seo/analysis');
+        seoAuditCache = res.results || [];
+        renderSeoAnalysisCards(seoAuditCache);
+      } catch (err) {
+        if (container) container.innerHTML = `<div class="text-center py-10 text-red-400 text-sm">${err.message}</div>`;
+      }
+    }
+
+    function filterAuditResults() {
+      const filter = document.getElementById('seoAuditSeverityFilter')?.value || 'all';
+      if (!seoAuditCache.length) return;
+
+      if (filter === 'all') {
+        renderSeoAnalysisCards(seoAuditCache);
+        return;
+      }
+
+      const filtered = seoAuditCache.filter(r => (r.issues || []).some(i => i.severity === filter));
+      renderSeoAnalysisCards(filtered);
     }
 
     function renderSeoAnalysisCards(results) {
       const container = document.getElementById('seoAnalysisResults');
+      if (!container) return;
+
       if (!results || !results.length) {
-        container.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm">لا توجد نتائج بعد.</div>`;
+        container.innerHTML = `<div class="text-center py-12 text-slate-500 text-sm bg-slate-900 border border-slate-800 rounded-2xl">
+          <i data-lucide="shield-check" class="w-10 h-10 text-emerald-400 mx-auto mb-2 opacity-80"></i>
+          <p class="font-bold text-white mb-1">لا توجد مشاكل مطابقة أو لم يتم تشغيل الفحص بعد</p>
+          <p class="text-xs text-slate-400">اضغط "تحديث التحليل الآن" لفحص كافة الصفحات</p>
+        </div>`;
+        lucide.createIcons();
         return;
       }
+
       const sevIcons = { critical: '🔴', warning: '🟡', info: '🔵' };
-      const sevColors = {
-        critical: 'border-red-500/40 bg-red-500/5',
-        warning:  'border-amber-500/40 bg-amber-500/5',
-        info:     'border-sky-500/40 bg-sky-500/5',
-      };
 
       container.innerHTML = results.map(r => {
         const score = r.seoScore || 0;
         const scoreColor = score >= 80 ? 'text-emerald-400' : score >= 60 ? 'text-amber-400' : 'text-red-400';
         const issues = r.issues || [];
+
         const issueHtml = issues.length === 0
-          ? `<p class="text-xs text-emerald-400 flex items-center gap-1.5 mt-2"><span>✓</span> لا توجد مشاكل — هذه الصفحة ممتازة!</p>`
+          ? '<p class="text-xs text-emerald-400 flex items-center gap-1.5 py-2 font-medium"><span>✓</span> لا توجد مشاكل تم رصدها — هذه الصفحة ممتازة ومطابقة لمعايير السيو!</p>'
           : issues.map(i => `
-            <div class="flex items-start gap-2 py-1.5 border-b border-slate-800/50 last:border-0">
+            <div class="flex items-start gap-2.5 py-2 border-b border-slate-800/60 last:border-0">
               <span class="text-sm mt-0.5">${sevIcons[i.severity] || '⚪'}</span>
-              <div class="min-w-0">
-                <span class="text-[11px] font-bold text-slate-400">[${i.code}]</span>
-                <span class="text-xs text-slate-300 mr-1">${i.label}</span>
+              <div class="min-w-0 flex-1">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${i.severity === 'critical' ? 'bg-red-500/15 text-red-400 border border-red-500/30' : i.severity === 'warning' ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30' : 'bg-sky-500/15 text-sky-400 border border-sky-500/30'} ml-1 font-mono">${i.code}</span>
+                <span class="text-xs text-slate-200 font-medium">${i.label}</span>
+                ${i.recommendation ? `<p class="text-[11px] text-slate-400 mt-1 leading-relaxed"><span class="text-lime-400 font-bold">الحل الموصى به:</span> ${i.recommendation}</p>` : ''}
               </div>
             </div>`).join('');
 
         return `
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-            <div class="px-5 py-3.5 flex items-center justify-between">
-              <div>
-                <h4 class="font-bold text-sm text-white">${r.pageTitle || r.pageKey}</h4>
-                <p class="text-[11px] text-slate-500 font-mono">${r.pageUrl}</p>
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition">
+            <div class="px-5 py-4 flex items-center justify-between border-b border-slate-800/80 bg-slate-950/40">
+              <div class="min-w-0 flex-1 pl-3">
+                <h4 class="font-bold text-sm text-white truncate">${r.pageTitle || r.pageKey}</h4>
+                <p class="text-[11px] text-slate-500 font-mono truncate dir-ltr text-right">${r.pageUrl}</p>
               </div>
-              <div class="text-center">
+              <div class="text-center pr-3 border-r border-slate-800">
                 <div class="text-2xl font-black ${scoreColor}">${score}</div>
                 <div class="text-[10px] text-slate-500">/ 100</div>
               </div>
             </div>
-            <div class="px-5 pb-4 space-y-0.5">
+            <div class="px-5 py-3 space-y-1">
               ${issueHtml}
             </div>
-            <div class="px-5 pb-4">
-              <button onclick="openSeoMetaEditor('${r.pageKey}')" class="text-xs text-lime-400 hover:text-lime-300 flex items-center gap-1">
-                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>تحرير إعدادات SEO لهذه الصفحة
+            <div class="px-5 py-3 bg-slate-950/30 border-t border-slate-800/60 flex items-center justify-between">
+              <span class="text-[11px] text-slate-500">${issues.length} ملاحظات مسجلة</span>
+              <button onclick="openSeoMetaEditor('${r.pageKey}')" class="text-xs text-lime-400 hover:text-lime-300 font-bold flex items-center gap-1 transition">
+                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                <span>تحرير إعدادات الصفحة في محرر SEO</span>
               </button>
             </div>
           </div>`;
       }).join('');
       lucide.createIcons();
+    }
+
+    // ── 8. Schema.org Builder Modal ──────────────────────────────────────────
+    function openSchemaGeneratorModal() {
+      openModal('seoSchemaModal');
+      generateSchemaFromCurrentPage();
+    }
+
+    function onSchemaTypeChange() {
+      generateSchemaFromCurrentPage();
+    }
+
+    async function generateSchemaFromCurrentPage() {
+      const type = document.getElementById('schemaGenType')?.value || 'Article';
+      const pageKey = document.getElementById('seoEditingPageKey')?.value || '';
+      const title = document.getElementById('seoFieldTitle')?.value || 'عنوان الصفحة';
+      const desc = document.getElementById('seoFieldDesc')?.value || 'وصف الصفحة';
+      const canonical = document.getElementById('seoFieldCanonical')?.value || `https://roqiaonline.com/${pageKey}`;
+      const ogImage = document.getElementById('seoFieldOgImage')?.value || 'https://roqiaonline.com/images/default-share.jpg';
+
+      try {
+        const res = await apiRequest('/seo/schema/generate', {
+          method: 'POST',
+          body: JSON.stringify({ type, title, desc, url: canonical, image: ogImage })
+        });
+        const out = document.getElementById('schemaGenOutput');
+        if (out) out.value = JSON.stringify(res.schema, null, 2);
+      } catch (err) {
+        const localSchema = buildLocalSchemaJson(type, title, desc, canonical, ogImage);
+        const out = document.getElementById('schemaGenOutput');
+        if (out) out.value = JSON.stringify(localSchema, null, 2);
+      }
+    }
+
+    function executeSchemaGeneration() {
+      generateSchemaFromCurrentPage();
+      toast('تم تحديث وتوليد كود الـ Schema بنجاح ✓', 'success');
+    }
+
+    function buildLocalSchemaJson(type, title, desc, url, image) {
+      if (type === 'Organization') {
+        return {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "منصة الرقية الشرعية أونلاين",
+          "url": "https://roqiaonline.com",
+          "logo": "https://roqiaonline.com/images/logo.png",
+          "description": desc || "المنصة الرائدة في خدمات الرقية الشرعية المعتمدة والاستشارات الشرعية وفق الكتاب والسنة"
+        };
+      }
+      if (type === 'WebSite') {
+        return {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "منصة الرقية الشرعية أونلاين",
+          "url": "https://roqiaonline.com",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://roqiaonline.com/blog?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        };
+      }
+      if (type === 'Article') {
+        return {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": title,
+          "description": desc,
+          "mainEntityOfPage": { "@type": "WebPage", "@id": url },
+          "image": image,
+          "author": { "@type": "Organization", "name": "هيئة الرقية المعتمدة" },
+          "publisher": { "@type": "Organization", "name": "منصة الرقية الشرعية أونلاين", "logo": { "@type": "ImageObject", "url": "https://roqiaonline.com/images/logo.png" } },
+          "datePublished": new Date().toISOString()
+        };
+      }
+      if (type === 'FAQPage') {
+        return {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "ما هي شروط الرقية الشرعية الصحيحة؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "أن تكون بكلام الله تعالى وأسمائه وصفاته، وباللسان العربي وما يُفهم معناه، وأن يعتقد أن الرقية لا تؤثر بذاتها بل بتقدير الله تعالى."
+              }
+            }
+          ]
+        };
+      }
+      return {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": title,
+        "description": desc,
+        "url": url
+      };
+    }
+
+    function copySchemaGenerated() {
+      const out = document.getElementById('schemaGenOutput');
+      if (!out || !out.value) {
+        toast('لا يوجد كود لنسخه', 'warning');
+        return;
+      }
+      navigator.clipboard.writeText(out.value).then(() => {
+        toast('تم نسخ كود الـ Schema إلى الحافظة بنجاح ✓', 'success');
+      }).catch(() => {
+        toast('تعذر النسخ تلقائياً، يرجى النسخ اليدوي', 'error');
+      });
+    }
+
+    function insertSchemaToCurrentEditor() {
+      const out = document.getElementById('schemaGenOutput');
+      if (!out || !out.value.trim()) {
+        toast('كود الـ Schema فارغ', 'warning');
+        return;
+      }
+      try {
+        JSON.parse(out.value);
+        document.getElementById('seoFieldSchema').value = out.value.trim();
+        closeModal('seoSchemaModal');
+        toast('تم إدراج كود Schema في محرر الصفحة بنجاح ✓', 'success');
+      } catch (err) {
+        toast(`كود JSON غير صالح: ${err.message}`, 'error');
+      }
     }
 
   </script>

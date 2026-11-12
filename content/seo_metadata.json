@@ -46,5 +46,58 @@
     "ogDesc": "دليل شامل لأعظم أذكار التحصين اليومي من صحيح السنة النبوية، تشمل أذكار الصباح والمساء ودفع البلاء، وكيفية حماية نفسك وأهل بيتك بكلمات يسيرة.",
     "ogImage": null,
     "updatedAt": "2026-10-02T11:13:29.088Z"
+  },
+  "article:ayat-ibtalo-sihr-written-quran-guide": {
+    "pageKey": "article:ayat-ibtalo-sihr-written-quran-guide",
+    "pageUrl": "/articles?slug=ayat-ibtalo-sihr-written-quran-guide",
+    "metaTitle": "آيات إبطال السحر مكتوبة كاملة من القرآن الكريم | مدونة الشفاء",
+    "metaDesc": "دليل يضم آيات إبطال السحر مكتوبة كاملة بالترتيب من القرآن الكريم، مع بيان طريقة الرقية الشرعية الصحيحة من السنة النبوية لفك السحر وطرده.",
+    "focusKeyword": "آيات إبطال السحر مكتوبة",
+    "canonical": "https://roqiaonline.com/articles?slug=ayat-ibtalo-sihr-written-quran-guide",
+    "ogTitle": "آيات إبطال السحر مكتوبة كاملة من القرآن الكريم | مدونة الشفاء",
+    "ogDesc": "دليل يضم آيات إبطال السحر مكتوبة كاملة بالترتيب من القرآن الكريم، مع بيان طريقة الرقية الشرعية الصحيحة من السنة النبوية لفك السحر وطرده.",
+    "ogImage": "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1200&q=80",
+    "updatedAt": "2026-10-31T18:10:46.546Z"
+  },
+  "article:indian-costus-qust-al-hindi-prophetic-medicine": {
+    "pageKey": "article:indian-costus-qust-al-hindi-prophetic-medicine",
+    "pageUrl": "/articles?slug=indian-costus-qust-al-hindi-prophetic-medicine",
+    "metaTitle": "القسط الهندي في الطب النبوي: الفوائد والاستخدام | مدونة الشفاء",
+    "metaDesc": "دليل شامل حول فوائد القسط الهندي في الطب النبوي وفق صحيح السنة، مع شرح معنى سبعة أشفية وطرق الاستخدام الصحيحة للوقاية والاستشفاء بإذن الله تعالى.",
+    "focusKeyword": "القسط الهندي في الطب النبوي",
+    "canonical": "https://roqiaonline.com/articles?slug=indian-costus-qust-al-hindi-prophetic-medicine",
+    "ogTitle": "القسط الهندي في الطب النبوي: الفوائد والاستخدام | مدونة الشفاء",
+    "ogDesc": "دليل شامل حول فوائد القسط الهندي في الطب النبوي وفق صحيح السنة، مع شرح معنى سبعة أشفية وطرق الاستخدام الصحيحة للوقاية والاستشفاء بإذن الله تعالى.",
+    "ogImage": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1200&q=80",
+    "updatedAt": "2026-10-31T18:12:05.343Z"
+  },
+  "article:how-to-protect-home-from-devils-evil-eye": {
+    "pageKey": "article:how-to-protect-home-from-devils-evil-eye",
+    "pageUrl": "/articles?slug=how-to-protect-home-from-devils-evil-eye",
+    "metaTitle": "تحصين البيت من الشياطين والسحر: 7 خطوات نبوية | مدونة الشفاء",
+    "metaDesc": "دليل شرعي شامل يوضح كيفية تحصين البيت من الشياطين والسحر والعين بالقرآن وصحيح السنة النبوية، مع بيان 7 خطوات عملية لطرد الطاقة السلبية وحفظ الأسرة.",
+    "focusKeyword": "تحصين البيت من الشياطين",
+    "canonical": "https://roqiaonline.com/articles?slug=how-to-protect-home-from-devils-evil-eye",
+    "ogTitle": "تحصين البيت من الشياطين والسحر: 7 خطوات نبوية | مدونة الشفاء",
+    "ogDesc": "دليل شرعي شامل يوضح كيفية تحصين البيت من الشياطين والسحر والعين بالقرآن وصحيح السنة النبوية، مع بيان 7 خطوات عملية لطرد الطاقة السلبية وحفظ الأسرة.",
+    "ogImage": "https://images.unsplash.com/photo-1584286595398-a59f21d313f5?auto=format&fit=crop&w=1200&q=80",
+    "updatedAt": "2026-10-31T18:13:07.312Z"
+  },
+  "home": {
+    "pageKey": "home",
+    "pageUrl": "https://roqiaonline.com/",
+    "metaTitle": "الرقية الشرعية أونلاين | استشارات وعلاج الرقية المعتمدة",
+    "metaDesc": "منصة الرقية الشرعية أونلاين: استشارات علاجية شرعية وفق الكتاب والسنة، رقاة معتمدون، ومقالات توعوية شاملة لعلاج السحر والحسد والعين.",
+    "keywords": null,
+    "canonical": "https://roqiaonline.com/",
+    "ogTitle": null,
+    "ogDesc": null,
+    "ogImage": null,
+    "twitterCard": "summary_large_image",
+    "robotsIndex": true,
+    "robotsFollow": true,
+    "schemaJson": null,
+    "focusKeyword": "رقية شرعية",
+    "updatedAt": "2026-11-11T19:33:34.916Z"
   }
 }

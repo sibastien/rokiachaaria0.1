@@ -1,0 +1,35 @@
+[
+  {
+    "id": "redir_index_html",
+    "fromPath": "/index.html",
+    "toUrl": "/",
+    "statusCode": 301,
+    "isActive": true,
+    "note": "تحويل الصفحة الرئيسية القديمة للرابط النظيف",
+    "hitsCount": 0,
+    "createdAt": "2026-10-01T12:00:00.000Z",
+    "updatedAt": "2026-10-01T12:00:00.000Z"
+  },
+  {
+    "id": "redir_blog_html",
+    "fromPath": "/blog.html",
+    "toUrl": "/blog",
+    "statusCode": 301,
+    "isActive": true,
+    "note": "تحويل صفحة المدونة القديمة",
+    "hitsCount": 0,
+    "createdAt": "2026-10-01T12:00:00.000Z",
+    "updatedAt": "2026-10-01T12:00:00.000Z"
+  },
+  {
+    "id": "redir_portal_html",
+    "fromPath": "/portal.html",
+    "toUrl": "/dashboard",
+    "statusCode": 301,
+    "isActive": true,
+    "note": "تحويل بوابة المريض القديمة",
+    "hitsCount": 0,
+    "createdAt": "2026-10-01T12:00:00.000Z",
+    "updatedAt": "2026-10-01T12:00:00.000Z"
+  }
+]

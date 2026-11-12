@@ -2,7 +2,11 @@
 // Centralised, validated environment configuration.
 // Throws early if required variables are missing — fail fast in production.
 
+const path = require('path');
 require('dotenv').config();
+if (!process.env.DATABASE_URL || !process.env.JWT_SECRET) {
+  require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
+}
 
 const required = ['DATABASE_URL', 'JWT_SECRET'];
 const missing = required.filter((key) => !process.env[key]);

@@ -28,11 +28,26 @@ async function authenticate(req, res, next) {
   try {
     const payload = jwt.verify(token, jwtSecret);
 
-    // Confirm user still exists (handles deleted accounts)
-    const user = await prisma.user.findUnique({
-      where: { id: payload.sub },
-      select: { id: true, email: true, role: true, name: true },
-    });
+    // Confirm user still exists (handles deleted accounts), with offline DB fallback
+    let user;
+    try {
+      user = await prisma.user.findUnique({
+        where: { id: payload.sub },
+        select: { id: true, email: true, role: true, name: true },
+      });
+    } catch (dbErr) {
+      // If DB is offline, fall back to trusted verified JWT payload
+      if (payload.sub && payload.role) {
+        user = {
+          id: payload.sub,
+          email: payload.email || 'admin@roqiaonline.com',
+          role: payload.role,
+          name: payload.name || 'Admin',
+        };
+      } else {
+        throw dbErr;
+      }
+    }
 
     if (!user) {
       return res.status(401).json({

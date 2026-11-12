@@ -51,6 +51,11 @@ function createApp() {
 
   // ── SEO & Search Engine Discovery ─────────────────────────────────────────
   const { getSitemap, getIndexNowKey } = require('./controllers/seo.controller');
+  const { handleRedirects, renderHtmlWithSeo } = require('./middleware/seoMiddleware');
+
+  // Dynamic SEO 301/302 Redirect Interceptor
+  app.use(handleRedirects);
+
   app.get('/sitemap.xml', getSitemap);
   app.get('/c03fa41f17e04505bf775083a2169572.txt', getIndexNowKey);
 
@@ -70,28 +75,23 @@ function createApp() {
   });
   app.get('/forum.html', (req, res) => res.redirect(301, '/forum'));
 
-  // Clean Public & Member Routes
-  app.get('/', (req, res) => {
-    res.sendFile(path.join(staticRoot, 'index.html'));
-  });
+  // Clean Public & Member Routes with Server-Side HTML SEO Metadata Injection
+  app.get('/', renderHtmlWithSeo(path.join(staticRoot, 'index.html'), 'home'));
 
   app.get(['/login', '/register'], (req, res) => {
     res.sendFile(path.join(staticRoot, 'index.html'));
   });
 
-  // Dedicated standalone pages
-  app.get(['/blog', '/articles'], (req, res) => {
-    res.sendFile(path.join(staticRoot, 'blog.html'));
-  });
+  // Dedicated standalone pages with SSR metadata
+  app.get(['/blog', '/articles'], renderHtmlWithSeo(path.join(staticRoot, 'blog.html'), 'blog'));
 
-  // Dedicated single article page (slug or ID)
-  app.get(['/blog/:slug', '/article/:slug', '/articles/:slug'], (req, res) => {
-    res.sendFile(path.join(staticRoot, 'article.html'));
-  });
+  // Dedicated single article page (slug or ID) with SSR metadata
+  app.get(
+    ['/blog/:slug', '/article/:slug', '/articles/:slug'],
+    renderHtmlWithSeo(path.join(staticRoot, 'article.html'), 'article')
+  );
 
-  app.get('/forum', (req, res) => {
-    res.sendFile(path.join(staticRoot, 'forum.html'));
-  });
+  app.get('/forum', renderHtmlWithSeo(path.join(staticRoot, 'forum.html'), 'forum'));
 
   app.get(['/dashboard', '/portal', '/profile'], (req, res) => {
     res.sendFile(path.join(staticRoot, 'portal.html'));
