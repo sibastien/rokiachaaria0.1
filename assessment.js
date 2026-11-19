@@ -2,11 +2,9 @@
  * assessment.js — Hybrid Initial Assessment & Consultation Funnel
  * للرقية الشرعية أونلاين — التشخيص الأولي والاستبيان التفصيلي
  *
- * Completely self-contained. Inject via <script src="/assessment.js"></script>
- * on any public page (index.html etc.)
- *
- * No external dependencies (vanilla JS + Tailwind CDN already on page).
- * All user-facing text is in Arabic, RTL.
+ * Light & Sky Blue Design (مطابق تماماً لهوية الموقع الرسمية: أبيض وسماوي)
+ * Centered medium-size popup (نافذة متوسطة الحجم في منتصف الموقع)
+ * Mandatory contact & WhatsApp ONLY (التواصل إلزامي وحصري عبر الواتساب)
  */
 
 (function () {
@@ -14,18 +12,17 @@
 
   // ── Config ────────────────────────────────────────────────────────────────
   const API = '/api/assessment';
-  const INVITATION_DELAY_MS = 8000;    // 8 s before showing invitation
+  const INVITATION_DELAY_MS = 6000;    // 6 seconds delay before showing invitation
   const LS_KEY_DISMISSED = 'roa_assessment_dismissed';
   const LS_KEY_COMPLETED = 'roa_assessment_completed';
   const LS_KEY_TOKEN = 'roa_assessment_token';
-  const CONSENT_VERSION = '1.0';
+  const DEFAULT_WHATSAPP_NUMBER = '966500000000'; // Platform official WhatsApp
 
   // ── State ─────────────────────────────────────────────────────────────────
   let sessionToken = null;
   let quickAnswers = {};
   let currentStep = 0;
   let recommendation = null;
-  let detailedAnswers = {};
 
   // ── Questions ─────────────────────────────────────────────────────────────
   const QUESTIONS = [
@@ -33,31 +30,31 @@
       id: 'q1',
       text: 'ما الذي دفعك إلى زيارة موقعنا اليوم؟',
       options: [
-        'أبحث عن الرقية الشرعية.',
-        'أبحث عن استشارة وتوجيه.',
-        'أعاني من القلق أو الضيق.',
-        'أعاني من مشاكل في النوم.',
-        'أبحث عن السكينة والطمأنينة.',
-        'أريد التعرف على خدمات الموقع.',
+        'أبحث عن الرقية الشرعية المباشرة.',
+        'أبحث عن استشارة وتوجيه شرعي.',
+        'أعاني من القلق أو الضيق أو الوسواس.',
+        'أعاني من مشاكل واضطرابات في النوم.',
+        'أبحث عن السكينة والطمأنينة والأذكار.',
+        'أريد التعرف على خدمات ورقاة الموقع.',
       ],
     },
     {
       id: 'q2',
       text: 'ما نوع الصعوبات التي ترغب في مناقشتها؟',
       options: [
-        'القلق والتوتر.',
-        'صعوبات النوم.',
-        'الخوف والانزعاج.',
-        'الإرهاق والتعب.',
-        'صعوبات أخرى.',
-        'لا توجد لدي صعوبات محددة، أبحث عن التوجيه فقط.',
+        'القلق والتوتر المستمر.',
+        'صعوبات النوم والكوابيس.',
+        'الخوف والانزعاج غير المبرر.',
+        'الإرهاق والتعب وثقل الجسد.',
+        'صعوبات أسرية أو شخصية أخرى.',
+        'لا توجد صعوبات محددة، أبحث عن التوجيه العام.',
       ],
     },
     {
       id: 'q3',
       text: 'منذ متى تواجه هذه الصعوبات؟',
       options: [
-        'منذ أيام.',
+        'منذ أيام قليلة.',
         'منذ عدة أسابيع.',
         'منذ عدة أشهر.',
         'منذ سنوات.',
@@ -69,7 +66,7 @@
       id: 'q4',
       text: 'ما مدى تكرار هذه الصعوبات؟',
       options: [
-        'يومياً.',
+        'يومياً وبشكل متواصل.',
         'عدة مرات في الأسبوع.',
         'من حين لآخر.',
         'بشكل نادر.',
@@ -80,10 +77,10 @@
       id: 'q5',
       text: 'ما نوع المساعدة التي تبحث عنها؟',
       options: [
-        'جلسة رقية شرعية.',
-        'استشارة أولية.',
-        'برنامج متابعة.',
-        'معلومات وإرشادات.',
+        'جلسة رقية شرعية فردية ومباشرة.',
+        'استشارة أولية مع راقٍ معتمد.',
+        'برنامج متابعة وتحصين منزلي.',
+        'معلومات وإرشادات وأذكار.',
         'أريد معرفة المزيد قبل اتخاذ القرار.',
       ],
     },
@@ -93,42 +90,35 @@
   const RECOMMENDATIONS = {
     ruqyah: {
       icon: '🌙',
-      title: 'جلسة رقية شرعية',
-      desc: 'بناءً على إجاباتك، يبدو أن جلسة رقية شرعية قد تكون الأنسب لاحتياجاتك. يمكننا توجيهك نحو أحد الرقاة المعتمدين لدينا.',
-      cta: 'احجز جلسة الآن',
+      title: 'جلسة رقية شرعية فردية ومباشرة',
+      desc: 'بناءً على إجاباتك الكريمة، الخيار الأنسب لك هو حجز جلسة رقية فردية ومباشرة (صوت أو فيديو) مع أحد الرقاة المجازين والمعتمدين لدينا.',
+      cta: 'حجز موعد الجلسة الآن',
       ctaAction: 'booking',
-      color: 'sky',
     },
     consultation: {
       icon: '💬',
-      title: 'استشارة وتوجيه',
-      desc: 'يبدو أنك تبحث عن توجيه ومشورة. يمكننا توصيلك بأحد المختصين للتحدث معك وفهم احتياجاتك بشكل أعمق.',
-      cta: 'طلب استشارة',
+      title: 'استشارة وتوجيه شرعي',
+      desc: 'يبدو أنك تبحث عن التوجيه والنصح. يسعدنا تقديم استشارة شرعية وتوجيه مخصص لمساعدتك في فهم حالتك واختيار الخطوات الصحيحة.',
+      cta: 'طلب استشارة موجهة',
       ctaAction: 'consultation',
-      color: 'emerald',
     },
     program: {
       icon: '📋',
-      title: 'برنامج متابعة',
-      desc: 'يبدو أنك تحتاج إلى برنامج متابعة مستمر. سنقوم بتوجيهك نحو الخيار الأنسب لوضعك.',
-      cta: 'اعرف المزيد',
+      title: 'برنامج متابعة وتحصين شامل',
+      desc: 'حالتك تتناسب مع برنامج متابعة دوري يتضمن أدعية وأذكار التحصين النبوي وجلسات استماع موجهة لترسيخ السكينة والطمأنينة.',
+      cta: 'التعرف على برامج المتابعة',
       ctaAction: 'program',
-      color: 'purple',
     },
     information: {
       icon: '📚',
-      title: 'معلومات وإرشادات',
-      desc: 'يسعدنا مساعدتك في التعرف على خدماتنا. استكشف موقعنا أو تواصل معنا لمزيد من المعلومات.',
-      cta: 'استكشف خدماتنا',
+      title: 'إرشادات عامة ومكتبة السكينة',
+      desc: 'يسعدنا مساعدتك في التعرف على خدماتنا ومكتبة الرقية الصوتية المعتمدة ومقالات التوعية الشرعية لمساعدتك في اتخاذ القرار الأمثل.',
+      cta: 'استكشف خدمات المنصة',
       ctaAction: 'explore',
-      color: 'amber',
     },
   };
 
   // ── Utilities ─────────────────────────────────────────────────────────────
-  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
-  function $$(sel, ctx) { return Array.from((ctx || document).querySelectorAll(sel)); }
-
   function safeLocalGet(key) {
     try { return localStorage.getItem(key); } catch (_) { return null; }
   }
@@ -145,341 +135,367 @@
     return res.json();
   }
 
-  // ── Build & inject HTML ────────────────────────────────────────────────────
+  // ── Build & Inject HTML ────────────────────────────────────────────────────
   function buildHTML() {
     const html = `
-<!-- ═══════════════════════════════════════ ASSESSMENT SYSTEM ═══ -->
+<!-- ═══════════════════════════════════════ ASSESSMENT FUNNEL (WHITE & SKY BLUE) ═══ -->
 
-<!-- Invitation card (bottom-right corner, dismissible) -->
-<div id="assessmentInvitation" dir="rtl"
-     style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9000;width:min(340px,calc(100vw - 2rem));
-            background:linear-gradient(135deg,#0c1428 0%,#0f172a 100%);
-            border:1px solid rgba(14,165,233,0.3);border-radius:1.25rem;
-            box-shadow:0 25px 50px rgba(0,0,0,0.6),0 0 0 1px rgba(14,165,233,0.1);
-            padding:1.25rem;font-family:'Cairo',sans-serif;
-            transform:translateY(120px);opacity:0;transition:transform 0.5s cubic-bezier(.34,1.56,.64,1),opacity 0.4s ease;
-            pointer-events:none;">
-  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;">
-    <div style="display:flex;align-items:center;gap:0.6rem;">
-      <div style="width:2.5rem;height:2.5rem;border-radius:50%;
-                  background:linear-gradient(135deg,#0ea5e9,#6366f1);
-                  display:flex;align-items:center;justify-content:center;
-                  font-size:1.1rem;flex-shrink:0;">🌙</div>
-      <div>
-        <div style="font-size:0.8rem;font-weight:700;color:#e2e8f0;line-height:1.3;">
-          هل ترغب في إجراء التشخيص الأولي؟
-        </div>
-        <div style="font-size:0.7rem;color:#94a3b8;margin-top:0.15rem;line-height:1.4;">
-          ساعدنا على فهم احتياجاتك من خلال مجموعة من الأسئلة البسيطة.
-        </div>
-      </div>
-    </div>
+<!-- 1. Centered Invitation Modal (Medium size, white & sky blue) -->
+<div id="assessmentInvitationWrap" dir="rtl"
+     style="display:none;position:fixed;inset:0;z-index:9000;
+            background:rgba(15,23,42,0.55);backdrop-filter:blur(5px);
+            font-family:'Cairo',sans-serif;align-items:center;justify-content:center;padding:1rem;">
+  <div id="assessmentInvitationCard"
+       style="background:#ffffff;border:1px solid #bae6fd;border-radius:1.5rem;
+              box-shadow:0 25px 50px -12px rgba(2,132,199,0.25),0 10px 30px -5px rgba(0,0,0,0.1);
+              width:100%;max-width:440px;padding:1.75rem;position:relative;
+              transform:scale(0.95);opacity:0;transition:transform 0.3s cubic-bezier(.34,1.56,.64,1),opacity 0.25s ease;">
+
+    <!-- Close button -->
     <button id="assessmentDismiss" aria-label="إغلاق"
-      style="color:#64748b;background:none;border:none;cursor:pointer;
-             font-size:1.1rem;padding:0.1rem;line-height:1;flex-shrink:0;margin-top:-0.15rem;">✕</button>
-  </div>
-  <div style="display:flex;gap:0.5rem;margin-top:0.9rem;">
-    <button id="assessmentInviteStart"
-      style="flex:1;padding:0.5rem 0.75rem;border-radius:0.75rem;
-             background:linear-gradient(135deg,#0ea5e9,#0284c7);
-             color:#fff;font-weight:700;font-size:0.78rem;border:none;cursor:pointer;
-             box-shadow:0 4px 12px rgba(14,165,233,0.35);transition:opacity 0.2s;">
-      ابدأ الآن
+      style="position:absolute;top:1rem;left:1rem;width:2rem;height:2rem;border-radius:50%;
+             background:#f8fafc;border:1px solid #e2e8f0;color:#64748b;font-size:1rem;
+             display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;">
+      ✕
     </button>
-    <button id="assessmentInviteLater"
-      style="padding:0.5rem 0.75rem;border-radius:0.75rem;
-             background:rgba(255,255,255,0.05);color:#94a3b8;
-             font-size:0.78rem;border:1px solid rgba(255,255,255,0.08);
-             cursor:pointer;transition:opacity 0.2s;">
-      لاحقاً
-    </button>
+
+    <!-- Header & Icon -->
+    <div style="text-align:center;margin-bottom:1.25rem;">
+      <div style="width:3.25rem;height:3.25rem;border-radius:1rem;background:#e0f2fe;
+                  color:#0284c7;display:inline-flex;align-items:center;justify-content:center;
+                  font-size:1.5rem;margin-bottom:0.75rem;box-shadow:0 4px 12px rgba(14,165,233,0.15);">
+        🌙
+      </div>
+      <h3 style="font-size:1.15rem;font-weight:800;color:#0c4a6e;margin:0 0 0.35rem;line-height:1.4;">
+        هل ترغب في إجراء التشخيص الأولي؟
+      </h3>
+      <p style="font-size:0.82rem;color:#475569;margin:0;line-height:1.6;">
+        أجب عن 5 أسئلة بسيطة لمساعدتنا على فهم احتياجاتك بدقة وتوجيهك إلى الخدمة الشرعية الأنسب لحالتك.
+      </p>
+    </div>
+
+    <!-- Feature badges -->
+    <div style="display:flex;justify-content:center;gap:0.4rem;margin-bottom:1.25rem;flex-wrap:wrap;">
+      <span style="font-size:0.7rem;font-weight:700;color:#0369a1;background:#f0f9ff;
+                   border:1px solid #bae6fd;padding:0.25rem 0.65rem;border-radius:9999px;">
+        ⏱️ دقيقة واحدة
+      </span>
+      <span style="font-size:0.7rem;font-weight:700;color:#047857;background:#ecfdf5;
+                   border:1px solid #a7f3d0;padding:0.25rem 0.65rem;border-radius:9999px;">
+        🔒 سرية تامة
+      </span>
+      <span style="font-size:0.7rem;font-weight:700;color:#0284c7;background:#f0f9ff;
+                   border:1px solid #bae6fd;padding:0.25rem 0.65rem;border-radius:9999px;">
+        ✨ بدون تسجيل مسبق
+      </span>
+    </div>
+
+    <!-- Actions -->
+    <div style="display:flex;flex-direction:column;gap:0.5rem;">
+      <button id="assessmentInviteStart"
+        style="width:100%;padding:0.75rem;border-radius:0.875rem;
+               background:#0284c7;color:#ffffff;font-weight:800;font-size:0.875rem;
+               border:none;cursor:pointer;box-shadow:0 4px 14px rgba(2,132,199,0.3);
+               transition:all 0.2s;font-family:'Cairo',sans-serif;">
+        ابدأ التشخيص الآن
+      </button>
+      <button id="assessmentInviteLater"
+        style="width:100%;padding:0.65rem;border-radius:0.875rem;
+               background:#f8fafc;color:#64748b;font-weight:600;font-size:0.8rem;
+               border:1px solid #e2e8f0;cursor:pointer;transition:all 0.15s;
+               font-family:'Cairo',sans-serif;">
+        لاحقاً
+      </button>
+    </div>
+
   </div>
 </div>
 
-<!-- Main Assessment Modal -->
+<!-- 2. Main 5-Step Assessment Modal (White & Sky Blue, Medium size) -->
 <div id="assessmentModal" dir="rtl"
      style="display:none;position:fixed;inset:0;z-index:9100;
-            background:rgba(2,8,23,0.85);backdrop-filter:blur(8px);
-            font-family:'Cairo',sans-serif;overflow-y:auto;padding:1rem;">
+            background:rgba(15,23,42,0.55);backdrop-filter:blur(6px);
+            font-family:'Cairo',sans-serif;overflow-y:auto;padding:1rem;
+            align-items:center;justify-content:center;">
   <div id="assessmentPanel"
-       style="max-width:560px;margin:auto;background:#0f172a;
-              border:1px solid rgba(14,165,233,0.2);border-radius:1.5rem;
-              box-shadow:0 32px 64px rgba(0,0,0,0.7);overflow:hidden;">
+       style="width:100%;max-width:540px;margin:auto;background:#ffffff;
+              border:1px solid #e0f2fe;border-radius:1.5rem;
+              box-shadow:0 25px 60px -15px rgba(2,132,199,0.25);overflow:hidden;">
 
     <!-- Header -->
-    <div style="padding:1.25rem 1.5rem 1rem;border-bottom:1px solid rgba(255,255,255,0.06);
+    <div style="padding:1.25rem 1.5rem 1rem;border-bottom:1px solid #f1f5f9;
                 display:flex;align-items:center;justify-content:space-between;">
-      <div>
-        <div style="font-size:1rem;font-weight:800;color:#e2e8f0;">التشخيص الأولي</div>
-        <div style="font-size:0.72rem;color:#64748b;margin-top:0.1rem;">
-          نرغب في فهم احتياجاتك بشكل أفضل
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <span style="display:inline-flex;padding:0.4rem;background:#e0f2fe;color:#0284c7;
+                     border-radius:0.75rem;font-size:1.1rem;">🌙</span>
+        <div>
+          <div style="font-size:1.05rem;font-weight:800;color:#0c4a6e;">التشخيص الأولي</div>
+          <div style="font-size:0.75rem;color:#64748b;">نرغب في فهم احتياجاتك لتوجيهك نحو الخدمة المناسبة</div>
         </div>
       </div>
       <button id="assessmentClose"
-        style="color:#64748b;background:rgba(255,255,255,0.05);border:none;
-               cursor:pointer;border-radius:50%;width:2rem;height:2rem;
-               display:flex;align-items:center;justify-content:center;font-size:1rem;">✕</button>
+        style="color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;
+               cursor:pointer;border-radius:50%;width:2.1rem;height:2.1rem;
+               display:flex;align-items:center;justify-content:center;font-size:0.9rem;">✕</button>
     </div>
 
     <!-- Progress bar -->
-    <div id="assessmentProgressWrap"
-         style="height:3px;background:rgba(255,255,255,0.06);">
+    <div id="assessmentProgressWrap" style="height:4px;background:#f0f9ff;">
       <div id="assessmentProgressBar"
-           style="height:100%;background:linear-gradient(90deg,#0ea5e9,#6366f1);
-                  width:0%;transition:width 0.5s ease;border-radius:0 2px 2px 0;"></div>
+           style="height:100%;background:linear-gradient(90deg,#38bdf8,#0284c7);
+                  width:0%;transition:width 0.4s ease;"></div>
     </div>
 
-    <!-- Step indicator -->
+    <!-- Step indicator label -->
     <div id="assessmentStepLabel"
-         style="padding:0.75rem 1.5rem 0;font-size:0.7rem;color:#64748b;text-align:center;"></div>
+         style="padding:0.75rem 1.5rem 0;font-size:0.75rem;color:#0284c7;font-weight:700;"></div>
 
     <!-- Content area -->
-    <div id="assessmentContent" style="padding:1.25rem 1.5rem 1.5rem;min-height:260px;">
+    <div id="assessmentContent" style="padding:1.25rem 1.5rem 1.5rem;min-height:280px;">
     </div>
 
   </div>
 </div>
 
-<!-- ═══ Detailed Assessment Modal ═══ -->
+<!-- 3. Stage 2 Detailed Form (Mandatory WhatsApp & Contact) -->
 <div id="detailedModal" dir="rtl"
      style="display:none;position:fixed;inset:0;z-index:9200;
-            background:rgba(2,8,23,0.85);backdrop-filter:blur(8px);
-            font-family:'Cairo',sans-serif;overflow-y:auto;padding:1rem;">
-  <div style="max-width:620px;margin:auto;background:#0f172a;
-              border:1px solid rgba(16,185,129,0.2);border-radius:1.5rem;
-              box-shadow:0 32px 64px rgba(0,0,0,0.7);overflow:hidden;">
+            background:rgba(15,23,42,0.6);backdrop-filter:blur(6px);
+            font-family:'Cairo',sans-serif;overflow-y:auto;padding:1rem;
+            align-items:center;justify-content:center;">
+  <div style="width:100%;max-width:560px;margin:auto;background:#ffffff;
+              border:1px solid #bae6fd;border-radius:1.5rem;
+              box-shadow:0 25px 60px -15px rgba(2,132,199,0.3);overflow:hidden;">
 
-    <div style="padding:1.25rem 1.5rem 1rem;border-bottom:1px solid rgba(255,255,255,0.06);
+    <div style="padding:1.25rem 1.5rem 1rem;border-bottom:1px solid #f1f5f9;
                 display:flex;align-items:center;justify-content:space-between;">
-      <div>
-        <div style="font-size:1rem;font-weight:800;color:#e2e8f0;">الاستبيان التفصيلي</div>
-        <div style="font-size:0.72rem;color:#64748b;margin-top:0.1rem;">
-          سيمكّننا ذلك من تقديم أفضل توجيه ممكن لك
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <span style="display:inline-flex;padding:0.4rem;background:#ecfdf5;color:#059669;
+                     border-radius:0.75rem;font-size:1.1rem;">📱</span>
+        <div>
+          <div style="font-size:1.05rem;font-weight:800;color:#0c4a6e;">تأكيد الطلب والتواصل عبر واتساب</div>
+          <div style="font-size:0.75rem;color:#64748b;">بياناتك مشفرة ومحفوظة بسرية تامة لمتابعة طلبك</div>
         </div>
       </div>
       <button onclick="closeDetailedModal()"
-        style="color:#64748b;background:rgba(255,255,255,0.05);border:none;
-               cursor:pointer;border-radius:50%;width:2rem;height:2rem;
-               display:flex;align-items:center;justify-content:center;font-size:1rem;">✕</button>
+        style="color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;
+               cursor:pointer;border-radius:50%;width:2.1rem;height:2.1rem;
+               display:flex;align-items:center;justify-content:center;font-size:0.9rem;">✕</button>
     </div>
 
     <form id="detailedForm" style="padding:1.25rem 1.5rem 1.5rem;" onsubmit="submitDetailed(event)">
 
-      <!-- Section A: Contact info -->
+      <!-- WhatsApp Notice Banner -->
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:0.875rem;
+                  padding:0.75rem 1rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.6rem;">
+        <span style="font-size:1.3rem;">💬</span>
+        <div style="font-size:0.78rem;color:#065f46;line-height:1.5;font-weight:600;">
+          التواصل وتأكيد الموعد يتم <strong>حصراً عبر تطبيق واتساب</strong> لضمان الخصوصية والسرعة في التنسيق.
+        </div>
+      </div>
+
+      <!-- Mandatory Contact Fields -->
       <div style="margin-bottom:1.25rem;">
-        <div style="font-size:0.8rem;font-weight:700;color:#94a3b8;margin-bottom:0.75rem;
-                    padding-bottom:0.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">
-          أ — معلومات التواصل (اختياري)
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
-          <div>
-            <label style="display:block;font-size:0.72rem;color:#64748b;margin-bottom:0.3rem;">الاسم</label>
-            <input id="da_name" type="text" placeholder="اسمك (اختياري)"
-              style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);
-                     border-radius:0.6rem;padding:0.5rem 0.75rem;color:#e2e8f0;font-size:0.78rem;
-                     font-family:'Cairo',sans-serif;outline:none;box-sizing:border-box;">
-          </div>
-          <div>
-            <label style="display:block;font-size:0.72rem;color:#64748b;margin-bottom:0.3rem;">رقم الهاتف</label>
-            <input id="da_phone" type="tel" placeholder="رقم التواصل (اختياري)"
-              style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);
-                     border-radius:0.6rem;padding:0.5rem 0.75rem;color:#e2e8f0;font-size:0.78rem;
-                     font-family:'Cairo',sans-serif;outline:none;box-sizing:border-box;">
-          </div>
-        </div>
-        <div style="margin-top:0.6rem;">
-          <label style="display:block;font-size:0.72rem;color:#64748b;margin-bottom:0.3rem;">البريد الإلكتروني</label>
-          <input id="da_email" type="email" placeholder="بريدك الإلكتروني (اختياري)"
-            style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);
-                   border-radius:0.6rem;padding:0.5rem 0.75rem;color:#e2e8f0;font-size:0.78rem;
+        <label style="display:block;font-size:0.78rem;font-weight:700;color:#0c4a6e;margin-bottom:0.35rem;">
+          الاسم الكريم <span style="color:#e11d48;">*</span>
+        </label>
+        <input id="da_name" type="text" required placeholder="مثال: عبد الله أحمد"
+          style="width:100%;background:#ffffff;border:1.5px solid #cbd5e1;
+                 border-radius:0.75rem;padding:0.65rem 0.85rem;color:#0f172a;font-size:0.85rem;
+                 font-family:'Cairo',sans-serif;outline:none;box-sizing:border-box;transition:border-color 0.2s;"
+          onfocus="this.style.borderColor='#0284c7'" onblur="this.style.borderColor='#cbd5e1'">
+      </div>
+
+      <div style="margin-bottom:1.25rem;">
+        <label style="display:block;font-size:0.78rem;font-weight:700;color:#0c4a6e;margin-bottom:0.35rem;display:flex;justify-content:space-between;align-items:center;">
+          <span>رقم الواتساب للتواصل وتأكيد الجلسة <span style="color:#e11d48;">*</span></span>
+          <span style="font-size:0.7rem;color:#059669;font-weight:600;">(مطلوب لإتمام الطلب)</span>
+        </label>
+        <input id="da_phone" type="tel" required dir="ltr" placeholder="+966 50 000 0000 أو 0500000000"
+          style="width:100%;background:#ffffff;border:1.5px solid #cbd5e1;
+                 border-radius:0.75rem;padding:0.65rem 0.85rem;color:#0f172a;font-size:0.85rem;text-align:left;
+                 font-family:'Cairo',sans-serif;outline:none;box-sizing:border-box;transition:border-color 0.2s;"
+          onfocus="this.style.borderColor='#0284c7'" onblur="this.style.borderColor='#cbd5e1'">
+        <p style="font-size:0.7rem;color:#64748b;margin:0.3rem 0 0;">
+          سنرسل لك رابط الموعد ومعلومات الجلسة مباشرة عبر هذا الرقم على تطبيق واتساب.
+        </p>
+      </div>
+
+      <!-- Schedule Preferences -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.25rem;">
+        <div>
+          <label style="display:block;font-size:0.75rem;font-weight:700;color:#0c4a6e;margin-bottom:0.35rem;">
+            اليوم المفضل
+          </label>
+          <select id="da_day"
+            style="width:100%;background:#ffffff;border:1.5px solid #cbd5e1;
+                   border-radius:0.75rem;padding:0.6rem 0.75rem;color:#0f172a;font-size:0.8rem;
                    font-family:'Cairo',sans-serif;outline:none;box-sizing:border-box;">
+            <option value="">أي يوم متاح</option>
+            <option>اليوم أو غداً (عاجل)</option>
+            <option>السبت</option><option>الأحد</option><option>الاثنين</option>
+            <option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:0.75rem;font-weight:700;color:#0c4a6e;margin-bottom:0.35rem;">
+            الوقت المفضل للتواصل
+          </label>
+          <select id="da_time"
+            style="width:100%;background:#ffffff;border:1.5px solid #cbd5e1;
+                   border-radius:0.75rem;padding:0.6rem 0.75rem;color:#0f172a;font-size:0.8rem;
+                   font-family:'Cairo',sans-serif;outline:none;box-sizing:border-box;">
+            <option value="">أي وقت مناسب</option>
+            <option>صباحاً (8 ص - 12 م)</option>
+            <option>ظهراً (12 م - 4 م)</option>
+            <option>مساءً (4 م - 8 م)</option>
+            <option>ليلاً (8 م - 11 م)</option>
+          </select>
         </div>
       </div>
 
-      <!-- Section B: Preferred contact -->
+      <!-- Preferred Language -->
       <div style="margin-bottom:1.25rem;">
-        <div style="font-size:0.8rem;font-weight:700;color:#94a3b8;margin-bottom:0.75rem;
-                    padding-bottom:0.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">
-          ب — طريقة التواصل المفضلة
-        </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-          ${['whatsapp:واتساب','email:بريد إلكتروني','phone:اتصال هاتفي'].map(o => {
-            const [val,label]=o.split(':');
-            return `<label style="cursor:pointer;display:flex;align-items:center;gap:0.4rem;
-                                  padding:0.4rem 0.75rem;border-radius:2rem;
-                                  border:1px solid rgba(255,255,255,0.1);
-                                  background:rgba(255,255,255,0.03);font-size:0.75rem;color:#94a3b8;">
-                      <input type="radio" name="da_contact" value="${val}"
-                             style="accent-color:#0ea5e9;"> ${label}
-                    </label>`;
-          }).join('')}
-        </div>
-      </div>
-
-      <!-- Section C: Preferred time -->
-      <div style="margin-bottom:1.25rem;">
-        <div style="font-size:0.8rem;font-weight:700;color:#94a3b8;margin-bottom:0.75rem;
-                    padding-bottom:0.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">
-          ج — الوقت المفضل للتواصل
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
-          <div>
-            <label style="display:block;font-size:0.72rem;color:#64748b;margin-bottom:0.3rem;">اليوم المفضل</label>
-            <select id="da_day"
-              style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);
-                     border-radius:0.6rem;padding:0.5rem 0.75rem;color:#e2e8f0;font-size:0.78rem;
-                     font-family:'Cairo',sans-serif;outline:none;box-sizing:border-box;">
-              <option value="">أي يوم</option>
-              <option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option>
-              <option>الخميس</option><option>الجمعة</option><option>السبت</option><option>الأحد</option>
-            </select>
-          </div>
-          <div>
-            <label style="display:block;font-size:0.72rem;color:#64748b;margin-bottom:0.3rem;">الوقت المفضل</label>
-            <select id="da_time"
-              style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);
-                     border-radius:0.6rem;padding:0.5rem 0.75rem;color:#e2e8f0;font-size:0.78rem;
-                     font-family:'Cairo',sans-serif;outline:none;box-sizing:border-box;">
-              <option value="">أي وقت</option>
-              <option>الصباح (8 - 12)</option><option>الظهر (12 - 16)</option>
-              <option>المساء (16 - 20)</option><option>الليل (20 - 23)</option>
-            </select>
-          </div>
+        <label style="display:block;font-size:0.75rem;font-weight:700;color:#0c4a6e;margin-bottom:0.4rem;">
+          لغة التواصل المفضلة
+        </label>
+        <div style="display:flex;gap:0.5rem;">
+          <label style="cursor:pointer;display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.8rem;
+                        border-radius:9999px;border:1px solid #bae6fd;background:#f0f9ff;font-size:0.78rem;color:#0369a1;font-weight:700;">
+            <input type="radio" name="da_lang" value="ar" checked style="accent-color:#0284c7;"> العربية
+          </label>
+          <label style="cursor:pointer;display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.8rem;
+                        border-radius:9999px;border:1px solid #e2e8f0;background:#ffffff;font-size:0.78rem;color:#475569;">
+            <input type="radio" name="da_lang" value="fr" style="accent-color:#0284c7;"> الفرنسية
+          </label>
+          <label style="cursor:pointer;display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.8rem;
+                        border-radius:9999px;border:1px solid #e2e8f0;background:#ffffff;font-size:0.78rem;color:#475569;">
+            <input type="radio" name="da_lang" value="en" style="accent-color:#0284c7;"> الإنجليزية
+          </label>
         </div>
       </div>
 
-      <!-- Section D: Language -->
-      <div style="margin-bottom:1.25rem;">
-        <div style="font-size:0.8rem;font-weight:700;color:#94a3b8;margin-bottom:0.75rem;
-                    padding-bottom:0.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">
-          د — اللغة المفضلة
-        </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-          ${['ar:العربية','fr:الفرنسية','en:الإنجليزية'].map(o => {
-            const [val,label]=o.split(':');
-            return `<label style="cursor:pointer;display:flex;align-items:center;gap:0.4rem;
-                                  padding:0.4rem 0.75rem;border-radius:2rem;
-                                  border:1px solid rgba(255,255,255,0.1);
-                                  background:rgba(255,255,255,0.03);font-size:0.75rem;color:#94a3b8;">
-                      <input type="radio" name="da_lang" value="${val}"
-                             style="accent-color:#0ea5e9;"> ${label}
-                    </label>`;
-          }).join('')}
-        </div>
-      </div>
-
-      <!-- Consent -->
-      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);
-                  border-radius:0.75rem;padding:0.9rem 1rem;margin-bottom:1.1rem;">
+      <!-- Consent Checkbox -->
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.75rem;
+                  padding:0.85rem 1rem;margin-bottom:1.25rem;">
         <label style="display:flex;align-items:flex-start;gap:0.6rem;cursor:pointer;">
           <input id="da_consent" type="checkbox" required
-                 style="accent-color:#0ea5e9;margin-top:0.15rem;flex-shrink:0;">
-          <span style="font-size:0.72rem;color:#94a3b8;line-height:1.6;">
-            أوافق على <a href="/privacy" style="color:#0ea5e9;text-decoration:underline;">سياسة الخصوصية</a>.
-            أفهم أن معلوماتي الواردة أعلاه تُستخدم حصرياً للتواصل معي وتقديم الخدمة المطلوبة،
-            ولن تُشارك مع أي طرف ثالث.
+                 style="accent-color:#0284c7;margin-top:0.15rem;width:1.1rem;height:1.1rem;flex-shrink:0;">
+          <span style="font-size:0.74rem;color:#475569;line-height:1.6;">
+            أوافق على سياسة الخصوصية وأفهم أن رقم الواتساب يُستخدم حصرياً للتواصل معي وتأكيد الجلسة في سرية تامة دون مشاركته مع أي طرف.
           </span>
         </label>
       </div>
 
-      <div id="detailedError" style="color:#f87171;font-size:0.75rem;margin-bottom:0.75rem;display:none;"></div>
+      <div id="detailedError" style="color:#e11d48;font-size:0.78rem;font-weight:700;margin-bottom:0.85rem;display:none;"></div>
 
       <button type="submit" id="detailedSubmitBtn"
-        style="width:100%;padding:0.75rem;border-radius:0.9rem;
-               background:linear-gradient(135deg,#10b981,#059669);color:#fff;
-               font-weight:700;font-size:0.85rem;border:none;cursor:pointer;
-               box-shadow:0 6px 16px rgba(16,185,129,0.3);transition:opacity 0.2s;
-               font-family:'Cairo',sans-serif;">
-        إرسال الاستبيان
+        style="width:100%;padding:0.8rem;border-radius:0.875rem;
+               background:#0284c7;color:#ffffff;font-weight:800;font-size:0.9rem;
+               border:none;cursor:pointer;box-shadow:0 6px 18px rgba(2,132,199,0.3);
+               transition:all 0.2s;font-family:'Cairo',sans-serif;display:flex;align-items:center;justify-content:center;gap:0.5rem;">
+        <span>📱 تأكيد وإرسال الطلب عبر واتساب</span>
       </button>
+
     </form>
   </div>
 </div>
-
-<!-- ═══════════════════════════════════════ END ASSESSMENT ═══ -->
+<!-- ═══════════════════════════════════════ END HTML ═══ -->
 `;
     document.body.insertAdjacentHTML('beforeend', html);
   }
 
-  // ── Render question step ───────────────────────────────────────────────────
+  // ── Render Question Step (White & Sky Blue Options) ────────────────────────
   function renderStep(step) {
     const q = QUESTIONS[step];
     const content = document.getElementById('assessmentContent');
     const bar = document.getElementById('assessmentProgressBar');
     const label = document.getElementById('assessmentStepLabel');
 
-    const pct = Math.round(((step) / QUESTIONS.length) * 100);
+    const pct = Math.round(((step + 1) / QUESTIONS.length) * 100);
     bar.style.width = pct + '%';
     label.textContent = `السؤال ${step + 1} من ${QUESTIONS.length}`;
 
-    // Animate out
     content.style.opacity = '0';
-    content.style.transform = 'translateX(16px)';
+    content.style.transform = 'translateX(12px)';
 
     setTimeout(() => {
       content.innerHTML = `
-        <div style="margin-bottom:1.25rem;">
-          <div style="font-size:1rem;font-weight:700;color:#e2e8f0;line-height:1.5;margin-bottom:1rem;">
+        <div style="margin-bottom:1.5rem;">
+          <div style="font-size:1.05rem;font-weight:800;color:#0c4a6e;line-height:1.5;margin-bottom:1.1rem;">
             ${q.text}
           </div>
-          <div style="display:flex;flex-direction:column;gap:0.5rem;" id="optionsWrap">
-            ${q.options.map((opt, i) => `
+          <div style="display:flex;flex-direction:column;gap:0.55rem;" id="optionsWrap">
+            ${q.options.map((opt, i) => {
+              const isSelected = quickAnswers[q.id] === opt;
+              return `
               <button class="qa-opt" data-idx="${i}" data-val="${opt}"
                 onclick="window._assessmentSelectOption(this,'${q.id}')"
-                style="text-align:right;padding:0.65rem 0.9rem;border-radius:0.75rem;
-                       background:${quickAnswers[q.id] === opt ? 'rgba(14,165,233,0.15)' : 'rgba(255,255,255,0.03)'};
-                       border:1px solid ${quickAnswers[q.id] === opt ? 'rgba(14,165,233,0.5)' : 'rgba(255,255,255,0.08)'};
-                       color:${quickAnswers[q.id] === opt ? '#7dd3fc' : '#94a3b8'};
-                       font-size:0.82rem;cursor:pointer;transition:all 0.15s;
-                       font-family:'Cairo',sans-serif;width:100%;">
-                ${opt}
+                style="text-align:right;padding:0.75rem 1rem;border-radius:0.875rem;
+                       background:${isSelected ? '#e0f2fe' : '#f8fafc'};
+                       border:${isSelected ? '2px solid #0284c7' : '1.5px solid #e2e8f0'};
+                       color:${isSelected ? '#0369a1' : '#334155'};
+                       font-weight:${isSelected ? '700' : '500'};
+                       font-size:0.85rem;cursor:pointer;transition:all 0.15s;
+                       font-family:'Cairo',sans-serif;width:100%;display:flex;align-items:center;justify-content:space-between;">
+                <span>${opt}</span>
+                <span class="qa-indicator" style="width:1.2rem;height:1.2rem;border-radius:50%;
+                            border:${isSelected ? 'none' : '1.5px solid #cbd5e1'};
+                            background:${isSelected ? '#0284c7' : '#ffffff'};
+                            display:inline-flex;align-items:center;justify-content:center;
+                            color:#ffffff;font-size:0.75rem;shrink:0;">
+                  ${isSelected ? '✓' : ''}
+                </span>
               </button>
-            `).join('')}
+            `;}).join('')}
           </div>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;gap:0.5rem;">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.25rem;gap:0.6rem;">
           <button onclick="window._assessmentBack()"
-            style="padding:0.55rem 1.25rem;border-radius:0.75rem;
-                   background:rgba(255,255,255,0.05);color:#64748b;
-                   border:1px solid rgba(255,255,255,0.08);cursor:pointer;
-                   font-size:0.78rem;font-family:'Cairo',sans-serif;
-                   display:${step === 0 ? 'none' : 'block'};">
+            style="padding:0.6rem 1.25rem;border-radius:0.75rem;
+                   background:#f1f5f9;color:#475569;font-weight:600;
+                   border:1px solid #e2e8f0;cursor:pointer;font-size:0.8rem;
+                   font-family:'Cairo',sans-serif;display:${step === 0 ? 'none' : 'block'};">
             → السابق
           </button>
           <button id="qaNextBtn" onclick="window._assessmentNext()"
-            style="flex:1;padding:0.6rem 1.25rem;border-radius:0.75rem;
-                   background:linear-gradient(135deg,#0ea5e9,#0284c7);
-                   color:#fff;font-weight:700;font-size:0.82rem;border:none;cursor:pointer;
-                   opacity:${quickAnswers[q.id] ? '1' : '0.4'};
+            style="flex:1;padding:0.65rem 1.25rem;border-radius:0.75rem;
+                   background:#0284c7;color:#ffffff;font-weight:800;font-size:0.85rem;
+                   border:none;cursor:pointer;box-shadow:0 4px 12px rgba(2,132,199,0.25);
+                   opacity:${quickAnswers[q.id] ? '1' : '0.45'};
                    pointer-events:${quickAnswers[q.id] ? 'auto' : 'none'};
-                   transition:opacity 0.2s;font-family:'Cairo',sans-serif;">
-            ${step === QUESTIONS.length - 1 ? 'إنهاء وعرض التوصية ←' : 'التالي ←'}
+                   transition:all 0.2s;font-family:'Cairo',sans-serif;">
+            ${step === QUESTIONS.length - 1 ? 'إنهاء وعرض التوجيه المناسب ←' : 'التالي ←'}
           </button>
         </div>
       `;
 
-      content.style.transition = 'none';
-      content.style.transform = 'translateX(-16px)';
-      requestAnimationFrame(() => {
-        content.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-        content.style.opacity = '1';
-        content.style.transform = 'translateX(0)';
-      });
-    }, 180);
+      content.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+      content.style.opacity = '1';
+      content.style.transform = 'translateX(0)';
+    }, 120);
   }
 
   window._assessmentSelectOption = function (btn, qId) {
     const val = btn.dataset.val;
     quickAnswers[qId] = val;
-    // Update styling for all options in this group
+
     const opts = btn.closest('#optionsWrap').querySelectorAll('.qa-opt');
     opts.forEach(o => {
       const sel = o.dataset.val === val;
-      o.style.background = sel ? 'rgba(14,165,233,0.15)' : 'rgba(255,255,255,0.03)';
-      o.style.border = `1px solid ${sel ? 'rgba(14,165,233,0.5)' : 'rgba(255,255,255,0.08)'}`;
-      o.style.color = sel ? '#7dd3fc' : '#94a3b8';
+      o.style.background = sel ? '#e0f2fe' : '#f8fafc';
+      o.style.border = sel ? '2px solid #0284c7' : '1.5px solid #e2e8f0';
+      o.style.color = sel ? '#0369a1' : '#334155';
+      o.style.fontWeight = sel ? '700' : '500';
+      const ind = o.querySelector('.qa-indicator');
+      if (ind) {
+        ind.style.background = sel ? '#0284c7' : '#ffffff';
+        ind.style.border = sel ? 'none' : '1.5px solid #cbd5e1';
+        ind.textContent = sel ? '✓' : '';
+      }
     });
-    // Enable next button
+
     const nextBtn = document.getElementById('qaNextBtn');
     if (nextBtn) {
       nextBtn.style.opacity = '1';
@@ -495,7 +511,6 @@
       currentStep++;
       renderStep(currentStep);
     } else {
-      // All answered — submit Stage 1
       await finishQuickAssessment();
     }
   };
@@ -507,16 +522,16 @@
     }
   };
 
-  // ── Finish quick assessment & show recommendation ──────────────────────────
+  // ── Finish Stage 1 & Show Recommendation ──────────────────────────────────
   async function finishQuickAssessment() {
     const content = document.getElementById('assessmentContent');
     content.innerHTML = `
-      <div style="text-align:center;padding:2rem 0;">
-        <div style="font-size:2rem;margin-bottom:0.75rem;">⏳</div>
-        <div style="color:#94a3b8;font-size:0.85rem;">جارٍ تحليل إجاباتك...</div>
+      <div style="text-align:center;padding:3rem 1rem;">
+        <div style="font-size:2.5rem;margin-bottom:0.75rem;animation:pulse 1s infinite;">⏳</div>
+        <div style="font-size:1rem;font-weight:800;color:#0c4a6e;margin-bottom:0.35rem;">جارٍ تحليل إجاباتك...</div>
+        <div style="color:#64748b;font-size:0.8rem;">نحدد الخدمة والتوجيه الشرعي الأنسب لك</div>
       </div>`;
 
-    // POST to backend
     try {
       if (!sessionToken) {
         const r = await fetch(`${API}/start`, { method: 'POST', headers: { 'Content-Type': 'application/json' } });
@@ -525,63 +540,82 @@
         safeLocalSet(LS_KEY_TOKEN, sessionToken);
       }
       const resp = await apiPost('/quick', { sessionToken, answers: quickAnswers });
-      recommendation = resp.recommendation || 'information';
+      recommendation = resp.recommendation || 'ruqyah';
     } catch (_) {
-      recommendation = 'information';
+      recommendation = 'ruqyah';
     }
 
     safeLocalSet(LS_KEY_COMPLETED, '1');
     renderRecommendation();
   }
 
-  // ── Recommendation screen ─────────────────────────────────────────────────
+  // ── Render Recommendation Screen (White & Sky Blue) ──────────────────────
   function renderRecommendation() {
-    const rec = RECOMMENDATIONS[recommendation] || RECOMMENDATIONS.information;
+    const rec = RECOMMENDATIONS[recommendation] || RECOMMENDATIONS.ruqyah;
     const bar = document.getElementById('assessmentProgressBar');
     bar.style.width = '100%';
-    document.getElementById('assessmentStepLabel').textContent = 'النتيجة';
+    document.getElementById('assessmentStepLabel').textContent = 'النتيجة والتوجيه المقترح';
 
-    const colorMap = {
-      sky: { bg: 'rgba(14,165,233,0.12)', border: 'rgba(14,165,233,0.3)', text: '#7dd3fc', btn: 'linear-gradient(135deg,#0ea5e9,#0284c7)' },
-      emerald: { bg: 'rgba(16,185,129,0.12)', border: 'rgba(16,185,129,0.3)', text: '#6ee7b7', btn: 'linear-gradient(135deg,#10b981,#059669)' },
-      purple: { bg: 'rgba(139,92,246,0.12)', border: 'rgba(139,92,246,0.3)', text: '#c4b5fd', btn: 'linear-gradient(135deg,#8b5cf6,#7c3aed)' },
-      amber: { bg: 'rgba(245,158,11,0.12)', border: 'rgba(245,158,11,0.3)', text: '#fcd34d', btn: 'linear-gradient(135deg,#f59e0b,#d97706)' },
-    };
-    const c = colorMap[rec.color] || colorMap.sky;
+    const waText = encodeURIComponent(`السلام عليكم ورحمة الله، قمت بإجراء التشخيص الأولي على الموقع وأرغب في المتابعة بخصوص: ${rec.title}`);
+    const directWaUrl = `https://wa.me/${DEFAULT_WHATSAPP_NUMBER}?text=${waText}`;
 
     document.getElementById('assessmentContent').innerHTML = `
-      <div style="text-align:center;padding:0.5rem 0 0.75rem;">
-        <div style="font-size:2.5rem;margin-bottom:0.75rem;">${rec.icon}</div>
-        <div style="font-size:1.1rem;font-weight:800;color:#e2e8f0;margin-bottom:0.6rem;">${rec.title}</div>
-        <div style="background:${c.bg};border:1px solid ${c.border};border-radius:0.9rem;
-                    padding:0.9rem 1.1rem;margin-bottom:1.1rem;">
-          <p style="font-size:0.82rem;color:${c.text};line-height:1.7;margin:0;">${rec.desc}</p>
+      <div style="text-align:center;padding:0.5rem 0;">
+        <div style="width:3.5rem;height:3.5rem;border-radius:1rem;background:#e0f2fe;color:#0284c7;
+                    display:inline-flex;align-items:center;justify-content:center;font-size:1.75rem;margin-bottom:0.75rem;">
+          ${rec.icon}
         </div>
-        <div style="background:rgba(255,193,7,0.08);border:1px solid rgba(255,193,7,0.2);
-                    border-radius:0.75rem;padding:0.7rem;margin-bottom:1.1rem;">
-          <p style="font-size:0.72rem;color:#fbbf24;margin:0;line-height:1.6;">
-            ⚠️ هذه التوصية مبنية على تفضيلاتك وليست تشخيصاً طبياً أو دينياً.
+        <h4 style="font-size:1.15rem;font-weight:900;color:#0c4a6e;margin:0 0 0.65rem;">
+          ${rec.title}
+        </h4>
+
+        <!-- Recommendation description card -->
+        <div style="background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:1rem;
+                    padding:1rem 1.25rem;margin-bottom:1rem;text-align:right;">
+          <p style="font-size:0.85rem;color:#0369a1;line-height:1.7;margin:0;">
+            ${rec.desc}
           </p>
         </div>
-        <div style="display:flex;flex-direction:column;gap:0.5rem;">
+
+        <!-- Disclaimer -->
+        <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:0.75rem;
+                    padding:0.65rem 0.85rem;margin-bottom:1.25rem;text-align:right;">
+          <p style="font-size:0.72rem;color:#92400e;margin:0;line-height:1.5;">
+            ⚠️ <strong>تنبيه شرعي وطبي:</strong> هذا التوجيه مبني على تفضيلاتك ورغبتك الشخصية، وليس تشخيصاً طبياً أو نفسياً أو جزماً بأمر غيبي.
+          </p>
+        </div>
+
+        <!-- Actions -->
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <!-- Primary CTA (Direct Booking Modal or action) -->
           <button onclick="window._assessmentCTA('${rec.ctaAction}')"
-            style="width:100%;padding:0.7rem;border-radius:0.9rem;
-                   background:${c.btn};color:#fff;font-weight:700;
-                   font-size:0.85rem;border:none;cursor:pointer;
-                   box-shadow:0 6px 16px rgba(0,0,0,0.3);font-family:'Cairo',sans-serif;">
+            style="width:100%;padding:0.75rem;border-radius:0.875rem;
+                   background:#0284c7;color:#ffffff;font-weight:800;font-size:0.9rem;
+                   border:none;cursor:pointer;box-shadow:0 4px 14px rgba(2,132,199,0.3);
+                   transition:all 0.2s;font-family:'Cairo',sans-serif;">
             ${rec.cta}
           </button>
+
+          <!-- Direct WhatsApp Button -->
+          <a href="${directWaUrl}" target="_blank"
+            style="width:100%;padding:0.75rem;border-radius:0.875rem;
+                   background:#10b981;color:#ffffff;font-weight:800;font-size:0.85rem;
+                   text-decoration:none;display:flex;align-items:center;justify-content:center;gap:0.5rem;
+                   box-shadow:0 4px 12px rgba(16,185,129,0.25);box-sizing:border-box;">
+            <span>💬 تواصل مباشرة عبر واتساب الآن</span>
+          </a>
+
+          <!-- Stage 2 detailed form CTA -->
           <button onclick="window._openDetailedModal()"
-            style="width:100%;padding:0.65rem;border-radius:0.9rem;
-                   background:rgba(255,255,255,0.05);color:#94a3b8;
-                   font-size:0.78rem;border:1px solid rgba(255,255,255,0.08);
-                   cursor:pointer;font-family:'Cairo',sans-serif;">
-            إكمال الاستبيان التفصيلي للحصول على خدمة مخصصة
+            style="width:100%;padding:0.65rem;border-radius:0.875rem;
+                   background:#f0f9ff;color:#0369a1;font-weight:700;font-size:0.8rem;
+                   border:1px solid #bae6fd;cursor:pointer;font-family:'Cairo',sans-serif;">
+            تأكيد موعدك بالتفصيل وإرسال رقم الواتساب
           </button>
+
           <button onclick="closeAssessmentModal()"
-            style="width:100%;padding:0.55rem;border-radius:0.9rem;
-                   background:transparent;color:#475569;
-                   font-size:0.75rem;border:none;cursor:pointer;font-family:'Cairo',sans-serif;">
+            style="width:100%;padding:0.45rem;border:none;background:transparent;
+                   color:#64748b;font-size:0.75rem;cursor:pointer;font-family:'Cairo',sans-serif;">
             إغلاق
           </button>
         </div>
@@ -592,7 +626,6 @@
   window._assessmentCTA = function (action) {
     closeAssessmentModal();
     if (action === 'booking' || action === 'consultation' || action === 'program') {
-      // Try to open existing booking modal
       if (typeof openBookingModal === 'function') {
         openBookingModal();
       } else {
@@ -605,14 +638,15 @@
 
   window._openDetailedModal = function () {
     document.getElementById('assessmentModal').style.display = 'none';
-    document.getElementById('detailedModal').style.display = 'block';
+    const det = document.getElementById('detailedModal');
+    det.style.display = 'flex';
   };
 
   window.closeDetailedModal = function () {
     document.getElementById('detailedModal').style.display = 'none';
   };
 
-  // ── Detailed form submit ───────────────────────────────────────────────────
+  // ── Stage 2: Detailed Submit (Mandatory Contact & WhatsApp) ────────────────
   window.submitDetailed = async function (evt) {
     evt.preventDefault();
     const errEl = document.getElementById('detailedError');
@@ -621,26 +655,35 @@
 
     const consent = document.getElementById('da_consent').checked;
     if (!consent) {
-      errEl.textContent = 'يرجى الموافقة على سياسة الخصوصية للمتابعة.';
+      errEl.textContent = 'يرجى الموافقة على استخدام رقم الواتساب للتواصل للمتابعة.';
       errEl.style.display = 'block';
       return;
     }
 
-    const contactEmail = document.getElementById('da_email').value.trim();
-    if (contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
-      errEl.textContent = 'البريد الإلكتروني غير صالح.';
+    const contactName = document.getElementById('da_name').value.trim();
+    const contactPhone = document.getElementById('da_phone').value.trim();
+
+    if (!contactName) {
+      errEl.textContent = 'الاسم الكريم مطلوب لإتمام الطلب.';
       errEl.style.display = 'block';
+      document.getElementById('da_name').focus();
       return;
     }
 
-    submitBtn.textContent = 'جارٍ الإرسال...';
+    if (!contactPhone) {
+      errEl.textContent = 'رقم الواتساب مطلوب للتواصل وتأكيد الموعد.';
+      errEl.style.display = 'block';
+      document.getElementById('da_phone').focus();
+      return;
+    }
+
+    submitBtn.textContent = 'جارٍ إرسال وتأكيد الطلب...';
     submitBtn.disabled = true;
 
     if (!sessionToken) {
       sessionToken = safeLocalGet(LS_KEY_TOKEN);
     }
     if (!sessionToken) {
-      // Start a new session if none
       try {
         const r = await fetch(`${API}/start`, { method: 'POST', headers: { 'Content-Type': 'application/json' } });
         const d = await r.json();
@@ -652,11 +695,10 @@
     const body = {
       sessionToken,
       consent: true,
-      contactName: document.getElementById('da_name').value.trim() || null,
-      contactEmail: contactEmail || null,
-      contactPhone: document.getElementById('da_phone').value.trim() || null,
-      preferredContact: (document.querySelector('input[name="da_contact"]:checked') || {}).value || null,
-      preferredLanguage: (document.querySelector('input[name="da_lang"]:checked') || {}).value || null,
+      contactName,
+      contactPhone,
+      preferredContact: 'whatsapp', // Strictly WhatsApp only
+      preferredLanguage: (document.querySelector('input[name="da_lang"]:checked') || {}).value || 'ar',
       preferredDay: document.getElementById('da_day').value || null,
       preferredTime: document.getElementById('da_time').value || null,
     };
@@ -664,51 +706,68 @@
     try {
       const resp = await apiPost('/detailed', body);
       if (resp.success) {
+        const waMsg = encodeURIComponent(`السلام عليكم، أنا ${contactName}، قمت بملء استبيان التشخيص الأولي على المنصة ورقمي للتواصل هو ${contactPhone}. أرغب في تأكيد الموعد.`);
+        const directWaLink = `https://wa.me/${DEFAULT_WHATSAPP_NUMBER}?text=${waMsg}`;
+
         document.getElementById('detailedForm').innerHTML = `
-          <div style="text-align:center;padding:2rem 0;">
-            <div style="font-size:3rem;margin-bottom:1rem;">✅</div>
-            <div style="font-size:1rem;font-weight:700;color:#e2e8f0;margin-bottom:0.5rem;">
-              شكراً لك!
+          <div style="text-align:center;padding:2rem 0.5rem;">
+            <div style="width:4rem;height:4rem;border-radius:50%;background:#ecfdf5;color:#059669;
+                        display:inline-flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:1rem;">
+              ✓
             </div>
-            <div style="font-size:0.82rem;color:#64748b;line-height:1.6;">
-              ${resp.message}
-            </div>
+            <h4 style="font-size:1.2rem;font-weight:900;color:#0c4a6e;margin:0 0 0.5rem;">
+              تم استلام طلبك بنجاح!
+            </h4>
+            <p style="font-size:0.85rem;color:#475569;line-height:1.7;margin:0 0 1.5rem;">
+              شكراً لك أخي / أختي الكريمة <strong>${contactName}</strong>.<br>
+              سيقوم أحد الرقاة أو المشرفين بالتواصل معك عبر الواتساب على الرقم <strong>${contactPhone}</strong> في أقرب وقت لتأكيد الموعد.
+            </p>
+
+            <a href="${directWaLink}" target="_blank"
+              style="display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;
+                     width:100%;padding:0.8rem;border-radius:0.875rem;
+                     background:#10b981;color:#ffffff;font-weight:800;font-size:0.9rem;
+                     text-decoration:none;box-shadow:0 4px 14px rgba(16,185,129,0.3);box-sizing:border-box;">
+              <span>💬 فتح محادثة الواتساب فوراً</span>
+            </a>
+
             <button onclick="closeDetailedModal()"
-              style="margin-top:1.5rem;padding:0.6rem 1.5rem;border-radius:0.75rem;
-                     background:rgba(255,255,255,0.05);color:#94a3b8;border:none;
-                     cursor:pointer;font-family:'Cairo',sans-serif;font-size:0.82rem;">
+              style="margin-top:0.75rem;width:100%;padding:0.6rem;border-radius:0.875rem;
+                     background:#f1f5f9;color:#64748b;border:1px solid #e2e8f0;
+                     cursor:pointer;font-family:'Cairo',sans-serif;font-size:0.8rem;font-weight:600;">
               إغلاق
             </button>
           </div>`;
       } else {
-        errEl.textContent = resp.message || 'حدث خطأ. الرجاء المحاولة مجدداً.';
+        errEl.textContent = resp.message || 'حدث خطأ أثناء الإرسال. يرجى المحاولة ثانية.';
         errEl.style.display = 'block';
-        submitBtn.textContent = 'إرسال الاستبيان';
+        submitBtn.textContent = '📱 تأكيد وإرسال الطلب عبر واتساب';
         submitBtn.disabled = false;
       }
     } catch (_) {
-      errEl.textContent = 'تعذر الاتصال بالخادم. الرجاء المحاولة لاحقاً.';
+      errEl.textContent = 'تعذر الاتصال بالخادم. يرجى المحاولة لاحقاً.';
       errEl.style.display = 'block';
-      submitBtn.textContent = 'إرسال الاستبيان';
+      submitBtn.textContent = '📱 تأكيد وإرسال الطلب عبر واتساب';
       submitBtn.disabled = false;
     }
   };
 
-  // ── Modal open/close ───────────────────────────────────────────────────────
+  // ── Open / Close Modals ───────────────────────────────────────────────────
   function openAssessmentModal() {
     hideInvitation();
     currentStep = 0;
     quickAnswers = {};
-    document.getElementById('assessmentModal').style.display = 'block';
+    const m = document.getElementById('assessmentModal');
+    m.style.display = 'flex';
     document.body.style.overflow = 'hidden';
 
-    // Start session in background
     startSessionInBackground();
     renderStep(0);
   }
 
   window.closeAssessmentModal = function () {
-    document.getElementById('assessmentModal').style.display = 'none';
+    const m = document.getElementById('assessmentModal');
+    m.style.display = 'none';
     document.body.style.overflow = '';
   };
 
@@ -722,27 +781,32 @@
     } catch (_) {}
   }
 
-  // ── Invitation logic ───────────────────────────────────────────────────────
+  // ── Centered Invitation Logic ─────────────────────────────────────────────
   function showInvitation() {
-    const inv = document.getElementById('assessmentInvitation');
-    if (!inv) return;
-    inv.style.pointerEvents = 'auto';
+    const wrap = document.getElementById('assessmentInvitationWrap');
+    const card = document.getElementById('assessmentInvitationCard');
+    if (!wrap || !card) return;
+
+    wrap.style.display = 'flex';
     requestAnimationFrame(() => {
-      inv.style.transform = 'translateY(0)';
-      inv.style.opacity = '1';
+      card.style.transform = 'scale(1)';
+      card.style.opacity = '1';
     });
   }
 
   function hideInvitation() {
-    const inv = document.getElementById('assessmentInvitation');
-    if (!inv) return;
-    inv.style.transform = 'translateY(120px)';
-    inv.style.opacity = '0';
-    inv.style.pointerEvents = 'none';
+    const wrap = document.getElementById('assessmentInvitationWrap');
+    const card = document.getElementById('assessmentInvitationCard');
+    if (!wrap || !card) return;
+
+    card.style.transform = 'scale(0.95)';
+    card.style.opacity = '0';
+    setTimeout(() => {
+      wrap.style.display = 'none';
+    }, 250);
   }
 
   function setupInvitation() {
-    // Don't show if already dismissed or completed
     if (safeLocalGet(LS_KEY_DISMISSED) || safeLocalGet(LS_KEY_COMPLETED)) return;
 
     setTimeout(showInvitation, INVITATION_DELAY_MS);
@@ -753,40 +817,53 @@
     });
     document.getElementById('assessmentInviteLater').addEventListener('click', () => {
       hideInvitation();
-      // Don't set dismissed — show again next session
     });
     document.getElementById('assessmentInviteStart').addEventListener('click', () => {
       openAssessmentModal();
     });
   }
 
-  // Close modal on outside click
   function setupModalClose() {
+    // Backdrop clicks
+    document.getElementById('assessmentInvitationWrap').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('assessmentInvitationWrap')) {
+        hideInvitation();
+      }
+    });
+
     document.getElementById('assessmentModal').addEventListener('click', (e) => {
       if (e.target === document.getElementById('assessmentModal')) {
         closeAssessmentModal();
       }
     });
+
+    document.getElementById('detailedModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('detailedModal')) {
+        closeDetailedModal();
+      }
+    });
+
     document.getElementById('assessmentClose').addEventListener('click', () => {
       closeAssessmentModal();
     });
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        hideInvitation();
         closeAssessmentModal();
         closeDetailedModal();
       }
     });
   }
 
-  // ── Expose public API ──────────────────────────────────────────────────────
+  // ── Public Global API ─────────────────────────────────────────────────────
   window.openAssessmentModal = openAssessmentModal;
 
-  // ── Init ───────────────────────────────────────────────────────────────────
+  // ── Init ──────────────────────────────────────────────────────────────────
   function init() {
     buildHTML();
     setupInvitation();
     setupModalClose();
-    // Load existing token if any
     sessionToken = safeLocalGet(LS_KEY_TOKEN);
   }
 

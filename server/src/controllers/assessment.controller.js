@@ -214,12 +214,23 @@ async function saveDetailedAssessment(req, res) {
     return res.status(400).json({ success: false, message: 'يجب الموافقة على سياسة الخصوصية لإرسال الاستبيان.' });
   }
 
-  // Validate contact info minimally
+  // Contact info is mandatory (Name & WhatsApp phone required)
+  const trimmedName = contactName ? String(contactName).trim() : '';
+  const trimmedPhone = contactPhone ? String(contactPhone).trim() : '';
+
+  if (!trimmedName || !trimmedPhone) {
+    return res.status(400).json({
+      success: false,
+      message: 'الاسم الكريم ورقم الواتساب مطلوبان لإرسال الطلب.',
+    });
+  }
+
+  if (trimmedPhone.length < 6 || trimmedPhone.length > 25) {
+    return res.status(400).json({ success: false, message: 'يرجى إدخال رقم واتساب صحيح.' });
+  }
+
   if (contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
     return res.status(400).json({ success: false, message: 'البريد الإلكتروني غير صالح.' });
-  }
-  if (contactPhone && contactPhone.length > 20) {
-    return res.status(400).json({ success: false, message: 'رقم الهاتف غير صالح.' });
   }
 
   // Only keep allowed keys in detailed answers
@@ -241,11 +252,11 @@ async function saveDetailedAssessment(req, res) {
     consentGiven: true,
     consentVersion: '1.0',
     consentAt: new Date(),
-    contactName: contactName ? String(contactName).slice(0, 100) : null,
+    contactName: trimmedName.slice(0, 100),
     contactEmail: contactEmail ? String(contactEmail).slice(0, 150) : null,
-    contactPhone: contactPhone ? String(contactPhone).slice(0, 25) : null,
-    preferredContact: preferredContact || null,
-    preferredLanguage: preferredLanguage || null,
+    contactPhone: trimmedPhone.slice(0, 25),
+    preferredContact: 'whatsapp', // WhatsApp only
+    preferredLanguage: preferredLanguage || 'ar',
     preferredDay: preferredDay || null,
     preferredTime: preferredTime || null,
     submittedAt: new Date(),
