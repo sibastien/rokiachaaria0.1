@@ -16,7 +16,8 @@
   const LS_KEY_DISMISSED = 'roa_assessment_dismissed';
   const LS_KEY_COMPLETED = 'roa_assessment_completed';
   const LS_KEY_TOKEN = 'roa_assessment_token';
-  const DEFAULT_WHATSAPP_NUMBER = '966500000000'; // Platform official WhatsApp
+  const DEFAULT_WHATSAPP_NUMBER = '44743407856'; // Official Platform WhatsApp
+  const DISPLAY_WHATSAPP_NUMBER = '+44 7434 07856';
 
   // ── State ─────────────────────────────────────────────────────────────────
   let sessionToken = null;
@@ -285,12 +286,23 @@
 
     <form id="detailedForm" style="padding:1.25rem 1.5rem 1.5rem;" onsubmit="submitDetailed(event)">
 
-      <!-- WhatsApp Notice Banner -->
-      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:0.875rem;
-                  padding:0.75rem 1rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.6rem;">
-        <span style="font-size:1.3rem;">💬</span>
-        <div style="font-size:0.78rem;color:#065f46;line-height:1.5;font-weight:600;">
-          التواصل وتأكيد الموعد يتم <strong>حصراً عبر تطبيق واتساب</strong> لضمان الخصوصية والسرعة في التنسيق.
+      <!-- WhatsApp Notice Banner with Official Number -->
+      <div style="background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:1rem;
+                  padding:0.9rem 1.1rem;margin-bottom:1.25rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span style="font-size:1.4rem;">💬</span>
+            <div>
+              <div style="font-size:0.82rem;font-weight:800;color:#065f46;">واتساب المنصة الرسمي المعتمد:</div>
+              <div style="font-size:0.72rem;color:#047857;">للتواصل والمتابعة المباشرة مع الرقاة</div>
+            </div>
+          </div>
+          <a href="https://wa.me/44743407856" target="_blank" dir="ltr"
+             style="font-size:0.88rem;font-weight:800;color:#047857;background:#ffffff;
+                    border:1px solid #6ee7b7;padding:0.3rem 0.75rem;border-radius:0.6rem;
+                    text-decoration:none;display:inline-flex;align-items:center;gap:0.35rem;box-shadow:0 2px 6px rgba(16,185,129,0.15);">
+            <span>+44 7434 07856</span>
+          </a>
         </div>
       </div>
 
@@ -308,16 +320,16 @@
 
       <div style="margin-bottom:1.25rem;">
         <label style="display:block;font-size:0.78rem;font-weight:700;color:#0c4a6e;margin-bottom:0.35rem;display:flex;justify-content:space-between;align-items:center;">
-          <span>رقم الواتساب للتواصل وتأكيد الجلسة <span style="color:#e11d48;">*</span></span>
+          <span>رقم الواتساب الخاص بك للتواصل وتأكيد الطلب <span style="color:#e11d48;">*</span></span>
           <span style="font-size:0.7rem;color:#059669;font-weight:600;">(مطلوب لإتمام الطلب)</span>
         </label>
-        <input id="da_phone" type="tel" required dir="ltr" placeholder="+966 50 000 0000 أو 0500000000"
+        <input id="da_phone" type="tel" required dir="ltr" placeholder="+44 7434 07856 أو رقم هاتفك مع رمز الدولة"
           style="width:100%;background:#ffffff;border:1.5px solid #cbd5e1;
                  border-radius:0.75rem;padding:0.65rem 0.85rem;color:#0f172a;font-size:0.85rem;text-align:left;
                  font-family:'Cairo',sans-serif;outline:none;box-sizing:border-box;transition:border-color 0.2s;"
           onfocus="this.style.borderColor='#0284c7'" onblur="this.style.borderColor='#cbd5e1'">
         <p style="font-size:0.7rem;color:#64748b;margin:0.3rem 0 0;">
-          سنرسل لك رابط الموعد ومعلومات الجلسة مباشرة عبر هذا الرقم على تطبيق واتساب.
+          سنقوم بمراسلتك وتأكيد حجزك عبر الواتساب من الرقم الرسمي <strong dir="ltr" style="color:#0284c7;">+44 7434 07856</strong>.
         </p>
       </div>
 
@@ -602,7 +614,7 @@
                    background:#10b981;color:#ffffff;font-weight:800;font-size:0.85rem;
                    text-decoration:none;display:flex;align-items:center;justify-content:center;gap:0.5rem;
                    box-shadow:0 4px 12px rgba(16,185,129,0.25);box-sizing:border-box;">
-            <span>💬 تواصل مباشرة عبر واتساب الآن</span>
+            <span>💬 تواصل مباشرة عبر واتساب (+44 7434 07856)</span>
           </a>
 
           <!-- Stage 2 detailed form CTA -->
@@ -720,7 +732,7 @@
             </h4>
             <p style="font-size:0.85rem;color:#475569;line-height:1.7;margin:0 0 1.5rem;">
               شكراً لك أخي / أختي الكريمة <strong>${contactName}</strong>.<br>
-              سيقوم أحد الرقاة أو المشرفين بالتواصل معك عبر الواتساب على الرقم <strong>${contactPhone}</strong> في أقرب وقت لتأكيد الموعد.
+              سيقوم أحد الرقاة أو المشرفين بالتواصل معك عبر الواتساب على رقمك <strong>${contactPhone}</strong> من رقم المنصة الرسمي: <strong dir="ltr" style="color:#059669;">+44 7434 07856</strong> في أقرب وقت.
             </p>
 
             <a href="${directWaLink}" target="_blank"
@@ -728,7 +740,7 @@
                      width:100%;padding:0.8rem;border-radius:0.875rem;
                      background:#10b981;color:#ffffff;font-weight:800;font-size:0.9rem;
                      text-decoration:none;box-shadow:0 4px 14px rgba(16,185,129,0.3);box-sizing:border-box;">
-              <span>💬 فتح محادثة الواتساب فوراً</span>
+              <span>💬 فتح محادثة الواتساب (+44 7434 07856) فوراً</span>
             </a>
 
             <button onclick="closeDetailedModal()"
