@@ -314,6 +314,15 @@
           </div>
           <span id="navSeoBadge" class="bg-red-500/20 text-red-300 text-[10px] font-bold px-2 py-0.5 rounded-full hidden">!</span>
         </button>
+
+        <button onclick="switchTab('assessments')" data-tab="assessments"
+                class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all text-slate-300 hover:bg-slate-800/60 hover:text-white">
+          <div class="flex items-center gap-3">
+            <i data-lucide="clipboard-list" class="w-4 h-4 text-violet-400"></i>
+            <span>التشخيصات والاستبيانات</span>
+          </div>
+          <span id="navAssessmentsBadge" class="bg-violet-500/20 text-violet-300 text-[10px] font-bold px-2 py-0.5 rounded-full hidden">0</span>
+        </button>
       </nav>
 
       <!-- Sidebar Footer -->
@@ -1597,11 +1606,137 @@
 
         </section>
 
+        <!-- ================= 10. ASSESSMENTS TAB ================= -->
+        <section id="tab-assessments" class="tab-pane hidden space-y-6">
+
+          <!-- Header -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                <i data-lucide="clipboard-list" class="w-5 h-5 text-violet-400"></i>
+                <span>التشخيصات الأولية والاستبيانات</span>
+              </h3>
+              <p class="text-xs text-slate-400 mt-0.5">إدارة استبيانات الزوار ومتابعة حالة التحويل إلى الحجز</p>
+            </div>
+            <button onclick="loadAssessmentData()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-500/15 text-violet-300 border border-violet-500/30 text-sm font-semibold hover:bg-violet-500/25 transition">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              <span>تحديث</span>
+            </button>
+          </div>
+
+          <!-- Metrics -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+              <div class="text-xs text-slate-400 mb-1">إجمالي الجلسات</div>
+              <div id="asmTotal" class="text-2xl font-black text-white">—</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+              <div class="text-xs text-slate-400 mb-1">التشخيص السريع مكتمل</div>
+              <div id="asmQuick" class="text-2xl font-black text-sky-400">—</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+              <div class="text-xs text-slate-400 mb-1">استبيانات مرسلة</div>
+              <div id="asmSubmitted" class="text-2xl font-black text-emerald-400">—</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+              <div class="text-xs text-slate-400 mb-1">معدل التحويل</div>
+              <div id="asmConversion" class="text-2xl font-black text-violet-400">—</div>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <select id="asmStatusFilter" onchange="loadAssessmentData()"
+              class="bg-slate-900 border border-slate-800 text-slate-300 text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-violet-500">
+              <option value="">كل الحالات</option>
+              <option value="started">بدأ فقط</option>
+              <option value="quick_completed">التشخيص السريع مكتمل</option>
+              <option value="submitted">مرسل</option>
+              <option value="under_review">قيد المراجعة</option>
+              <option value="contacted">تم التواصل</option>
+              <option value="converted">تحويل لحجز</option>
+              <option value="closed">مغلق</option>
+            </select>
+            <input id="asmSearchInput" type="text" placeholder="بحث بالاسم أو البريد..."
+              class="flex-1 bg-slate-900 border border-slate-800 text-slate-300 text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-violet-500"
+              oninput="debounceAsmSearch()">
+          </div>
+
+          <!-- Table -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="border-b border-slate-800">
+                    <th class="text-right px-4 py-3 text-xs font-bold text-slate-400">التاريخ</th>
+                    <th class="text-right px-4 py-3 text-xs font-bold text-slate-400">التوصية</th>
+                    <th class="text-right px-4 py-3 text-xs font-bold text-slate-400">التواصل</th>
+                    <th class="text-right px-4 py-3 text-xs font-bold text-slate-400">الحالة</th>
+                    <th class="text-right px-4 py-3 text-xs font-bold text-slate-400">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="asmTableBody">
+                  <tr>
+                    <td colspan="5" class="text-center py-10 text-slate-500 text-xs">جارٍ التحميل...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Pagination -->
+            <div id="asmPagination" class="hidden px-4 py-3 border-t border-slate-800 flex items-center justify-between gap-3">
+              <div id="asmPagInfo" class="text-xs text-slate-400"></div>
+              <div class="flex gap-2">
+                <button id="asmPrevBtn" onclick="asmChangePage(-1)"
+                  class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs hover:bg-slate-700 disabled:opacity-30 disabled:cursor-not-allowed">
+                  السابق →
+                </button>
+                <button id="asmNextBtn" onclick="asmChangePage(1)"
+                  class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs hover:bg-slate-700 disabled:opacity-30 disabled:cursor-not-allowed">
+                  ← التالي
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
       </main>
     </div>
   </div>
 
   <!-- ================= MODALS ================= -->
+
+  <!-- ASSESSMENT DETAIL MODAL -->
+  <div id="asmDetailModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4" dir="rtl">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-xl rounded-2xl shadow-2xl relative overflow-hidden">
+      <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+        <h3 class="font-bold text-base text-white flex items-center gap-2">
+          <i data-lucide="clipboard-list" class="w-5 h-5 text-violet-400"></i>
+          <span>تفاصيل التشخيص</span>
+        </h3>
+        <button onclick="closeModal('asmDetailModal')" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="asmDetailContent" class="p-5 space-y-4 max-h-[70vh] overflow-y-auto text-sm"></div>
+      <div class="border-t border-slate-800 px-5 py-3 flex gap-2 justify-between items-center">
+        <div class="flex gap-2">
+          <select id="asmStatusSelect" class="bg-slate-800 border border-slate-700 text-slate-300 text-xs rounded-lg px-2 py-1.5 focus:outline-none">
+            <option value="under_review">قيد المراجعة</option>
+            <option value="contacted">تم التواصل</option>
+            <option value="converted">تحويل لحجز</option>
+            <option value="closed">مغلق</option>
+          </select>
+          <button onclick="asmUpdateStatus()" class="px-3 py-1.5 rounded-lg bg-violet-500/20 text-violet-300 text-xs font-semibold hover:bg-violet-500/30 border border-violet-500/30">
+            حفظ الحالة
+          </button>
+        </div>
+        <button onclick="asmDeleteCurrent()" class="px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 text-xs font-semibold hover:bg-red-500/20 border border-red-500/20">
+          حذف
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- 1. BOOKING MANAGEMENT MODAL -->
   <div id="bookingModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
@@ -2644,7 +2779,8 @@
         audio: 'المكتبة الصوتية ومقاطع الرقية',
         settings: 'إعدادات ونصوص الواجهة (CMS)',
         users: 'إدارة المستخدمين والأدوار',
-        seo: 'إدارة SEO والظهور في محركات البحث'
+        seo: 'إدارة SEO والظهور في محركات البحث',
+        assessments: 'التشخيصات الأولية والاستبيانات التفصيلية',
       };
       document.getElementById('pageTitle').textContent = titles[tabId] || 'لوحة التحكم';
 
@@ -2662,6 +2798,7 @@
       else if (currentTab === 'settings') loadSiteSettings();
       else if (currentTab === 'users') loadUsers();
       else if (currentTab === 'seo') loadSeoOverview();
+      else if (currentTab === 'assessments') loadAssessmentData();
     }
 
     // --- 1. STATS LOGIC ---
@@ -5610,6 +5747,246 @@
         toast('تم إدراج كود Schema في محرر الصفحة بنجاح ✓', 'success');
       } catch (err) {
         toast(`كود JSON غير صالح: ${err.message}`, 'error');
+      }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // ASSESSMENTS MODULE — التشخيصات والاستبيانات
+    // ══════════════════════════════════════════════════════════════════
+
+    let asmCurrentPage = 1;
+    let asmCurrentId = null;
+    let asmSearchTimer = null;
+
+    // Status label helper
+    function asmStatusLabel(s) {
+      const map = {
+        started: { label: 'بدأ', cls: 'bg-slate-700 text-slate-300' },
+        quick_completed: { label: 'سريع مكتمل', cls: 'bg-sky-900/40 text-sky-300' },
+        detailed_started: { label: 'تفصيلي بدأ', cls: 'bg-blue-900/40 text-blue-300' },
+        submitted: { label: 'مرسل', cls: 'bg-emerald-900/40 text-emerald-300' },
+        under_review: { label: 'قيد المراجعة', cls: 'bg-amber-900/40 text-amber-300' },
+        contacted: { label: 'تم التواصل', cls: 'bg-purple-900/40 text-purple-300' },
+        converted: { label: 'تحويل لحجز', cls: 'bg-lime-900/40 text-lime-300' },
+        closed: { label: 'مغلق', cls: 'bg-slate-800 text-slate-500' },
+      };
+      const d = map[s] || { label: s, cls: 'bg-slate-700 text-slate-400' };
+      return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${d.cls}">${d.label}</span>`;
+    }
+
+    function recLabel(r) {
+      const map = { ruqyah: '🌙 رقية', consultation: '💬 استشارة', program: '📋 برنامج', information: '📚 معلومات' };
+      return map[r] || (r || '—');
+    }
+
+    function asmFormatDate(d) {
+      if (!d) return '—';
+      return new Date(d).toLocaleString('ar-SA', { dateStyle: 'short', timeStyle: 'short' });
+    }
+
+    async function loadAssessmentData() {
+      // Load metrics
+      try {
+        const m = await apiRequest('/assessment/admin/metrics');
+        if (m.success && m.data) {
+          document.getElementById('asmTotal').textContent = m.data.total ?? '—';
+          document.getElementById('asmQuick').textContent = m.data.quick ?? '—';
+          document.getElementById('asmSubmitted').textContent = m.data.submitted ?? '—';
+          document.getElementById('asmConversion').textContent = (m.data.conversionRate ?? '—') + (m.data.conversionRate !== undefined ? '%' : '');
+          // Update nav badge
+          const badge = document.getElementById('navAssessmentsBadge');
+          if (badge && m.data.submitted > 0) {
+            badge.textContent = m.data.submitted;
+            badge.classList.remove('hidden');
+          }
+        }
+      } catch (e) {
+        console.warn('[Assessments] metrics error:', e);
+      }
+
+      // Load table
+      await loadAsmTable();
+    }
+
+    async function loadAsmTable() {
+      const tbody = document.getElementById('asmTableBody');
+      tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-slate-500 text-xs">جارٍ التحميل...</td></tr>`;
+
+      const status = document.getElementById('asmStatusFilter').value;
+      const search = document.getElementById('asmSearchInput').value.trim();
+      const params = new URLSearchParams({ page: asmCurrentPage, limit: 20 });
+      if (status) params.set('status', status);
+      if (search) params.set('search', search);
+
+      try {
+        const data = await apiRequest(`/assessment/admin?${params}`);
+        if (!data.success) throw new Error(data.message);
+
+        const items = data.data || [];
+        const pag = data.pagination || {};
+
+        if (items.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center py-10 text-slate-500 text-xs">لا توجد نتائج</td></tr>`;
+          document.getElementById('asmPagination').classList.add('hidden');
+          return;
+        }
+
+        tbody.innerHTML = items.map(a => `
+          <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition">
+            <td class="px-4 py-3 text-xs text-slate-400 whitespace-nowrap">${asmFormatDate(a.createdAt)}</td>
+            <td class="px-4 py-3 text-xs text-slate-300">${recLabel(a.recommendation)}</td>
+            <td class="px-4 py-3">
+              ${a.consentGiven && a.contactName ? `<div class="text-xs text-white font-medium">${a.contactName}</div>` : ''}
+              ${a.consentGiven && a.contactEmail ? `<div class="text-xs text-slate-400">${a.contactEmail}</div>` : ''}
+              ${!a.consentGiven ? `<span class="text-[10px] text-slate-600">مجهول</span>` : ''}
+            </td>
+            <td class="px-4 py-3">${asmStatusLabel(a.status)}</td>
+            <td class="px-4 py-3">
+              <button onclick="openAsmDetail('${a.id}')"
+                class="text-xs text-violet-400 hover:text-violet-300 font-semibold px-2 py-1 rounded-lg bg-violet-500/10 hover:bg-violet-500/20 transition">
+                عرض
+              </button>
+            </td>
+          </tr>
+        `).join('');
+
+        // Pagination
+        const pagEl = document.getElementById('asmPagination');
+        const info = document.getElementById('asmPagInfo');
+        if (pag.pages > 1) {
+          pagEl.classList.remove('hidden');
+          info.textContent = `صفحة ${pag.page} من ${pag.pages} (${pag.total} نتيجة)`;
+          document.getElementById('asmPrevBtn').disabled = pag.page <= 1;
+          document.getElementById('asmNextBtn').disabled = pag.page >= pag.pages;
+        } else {
+          pagEl.classList.add('hidden');
+        }
+
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-red-400 text-xs">${e.message || 'خطأ في التحميل'}</td></tr>`;
+      }
+    }
+
+    function asmChangePage(dir) {
+      asmCurrentPage = Math.max(1, asmCurrentPage + dir);
+      loadAsmTable();
+    }
+
+    function debounceAsmSearch() {
+      clearTimeout(asmSearchTimer);
+      asmSearchTimer = setTimeout(() => { asmCurrentPage = 1; loadAsmTable(); }, 400);
+    }
+
+    async function openAsmDetail(id) {
+      asmCurrentId = id;
+      document.getElementById('asmDetailContent').innerHTML = `
+        <div class="text-center py-8 text-slate-500 text-xs">جارٍ التحميل...</div>`;
+      openModal('asmDetailModal');
+
+      try {
+        const data = await apiRequest(`/assessment/admin/${id}`);
+        if (!data.success) throw new Error(data.message);
+        const a = data.data;
+
+        let quickHtml = '';
+        if (a.quickAnswers) {
+          try {
+            const qa = JSON.parse(a.quickAnswers);
+            const qLabels = { q1: 'السبب', q2: 'الصعوبات', q3: 'المدة', q4: 'التكرار', q5: 'المساعدة' };
+            quickHtml = `<div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+              <div class="text-xs font-bold text-slate-400 mb-3">إجابات التشخيص السريع</div>
+              ${Object.entries(qa).map(([k,v]) => `
+                <div class="flex gap-2 text-xs mb-1.5">
+                  <span class="text-slate-500 w-20 shrink-0">${qLabels[k] || k}:</span>
+                  <span class="text-slate-200">${v}</span>
+                </div>`).join('')}
+            </div>`;
+          } catch (_) {}
+        }
+
+        let contactHtml = '';
+        if (a.consentGiven) {
+          contactHtml = `<div class="bg-emerald-900/20 border border-emerald-500/20 rounded-xl p-4">
+            <div class="text-xs font-bold text-emerald-400 mb-3">معلومات التواصل (بموافقة)</div>
+            ${a.contactName ? `<div class="text-xs text-slate-300 mb-1"><span class="text-slate-500">الاسم: </span>${a.contactName}</div>` : ''}
+            ${a.contactEmail ? `<div class="text-xs text-slate-300 mb-1"><span class="text-slate-500">البريد: </span>${a.contactEmail}</div>` : ''}
+            ${a.contactPhone ? `<div class="text-xs text-slate-300 mb-1"><span class="text-slate-500">الهاتف: </span>${a.contactPhone}</div>` : ''}
+            ${a.preferredContact ? `<div class="text-xs text-slate-300 mb-1"><span class="text-slate-500">تفضيل التواصل: </span>${a.preferredContact}</div>` : ''}
+            ${a.preferredDay ? `<div class="text-xs text-slate-300 mb-1"><span class="text-slate-500">اليوم المفضل: </span>${a.preferredDay}</div>` : ''}
+            ${a.preferredTime ? `<div class="text-xs text-slate-300 mb-1"><span class="text-slate-500">الوقت المفضل: </span>${a.preferredTime}</div>` : ''}
+          </div>`;
+        }
+
+        document.getElementById('asmDetailContent').innerHTML = `
+          <div class="flex gap-2 items-center justify-between mb-2">
+            <div>${asmStatusLabel(a.status)}</div>
+            <div class="text-xs text-slate-500">${asmFormatDate(a.createdAt)}</div>
+          </div>
+          <div class="bg-slate-800/40 rounded-xl p-3 mb-3">
+            <div class="text-xs text-slate-400 mb-1">التوصية</div>
+            <div class="text-sm font-semibold text-white">${recLabel(a.recommendation)}</div>
+          </div>
+          ${quickHtml}
+          ${contactHtml}
+          ${a.adminNotes ? `
+          <div class="bg-amber-900/20 border border-amber-500/20 rounded-xl p-4">
+            <div class="text-xs font-bold text-amber-400 mb-2">ملاحظات الإدارة</div>
+            <div class="text-xs text-slate-300">${a.adminNotes}</div>
+          </div>` : ''}
+          <div class="mt-2">
+            <label class="text-xs text-slate-400 block mb-1">ملاحظات الإدارة</label>
+            <textarea id="asmNotesInput" placeholder="أضف ملاحظاتك هنا..."
+              class="w-full bg-slate-800 border border-slate-700 text-slate-300 text-xs rounded-xl p-2 h-20 resize-none focus:outline-none focus:border-violet-500">${a.adminNotes || ''}</textarea>
+            <button onclick="asmSaveNotes()" class="mt-2 text-xs px-3 py-1.5 rounded-lg bg-slate-700 text-slate-300 hover:bg-slate-600 transition">
+              حفظ الملاحظات
+            </button>
+          </div>
+        `;
+
+        // Set status select
+        const sel = document.getElementById('asmStatusSelect');
+        if (sel && a.status) sel.value = a.status;
+
+      } catch (e) {
+        document.getElementById('asmDetailContent').innerHTML = `
+          <div class="text-center py-8 text-red-400 text-xs">${e.message}</div>`;
+      }
+    }
+
+    async function asmUpdateStatus() {
+      if (!asmCurrentId) return;
+      const status = document.getElementById('asmStatusSelect').value;
+      try {
+        await apiRequest(`/assessment/admin/${asmCurrentId}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+        toast('تم تحديث الحالة بنجاح', 'success');
+        closeModal('asmDetailModal');
+        loadAsmTable();
+      } catch (e) {
+        toast(e.message || 'خطأ في الحفظ', 'error');
+      }
+    }
+
+    async function asmSaveNotes() {
+      if (!asmCurrentId) return;
+      const adminNotes = document.getElementById('asmNotesInput').value;
+      try {
+        await apiRequest(`/assessment/admin/${asmCurrentId}`, { method: 'PATCH', body: JSON.stringify({ adminNotes }) });
+        toast('تم حفظ الملاحظات بنجاح', 'success');
+      } catch (e) {
+        toast(e.message || 'خطأ في الحفظ', 'error');
+      }
+    }
+
+    async function asmDeleteCurrent() {
+      if (!asmCurrentId) return;
+      if (!confirm('هل أنت متأكد من حذف هذا التشخيص نهائياً؟')) return;
+      try {
+        await apiRequest(`/assessment/admin/${asmCurrentId}`, { method: 'DELETE' });
+        toast('تم الحذف بنجاح', 'success');
+        closeModal('asmDetailModal');
+        loadAsmTable();
+      } catch (e) {
+        toast(e.message || 'خطأ في الحذف', 'error');
       }
     }
 

@@ -27,6 +27,7 @@ router.use('/forum',    require('./forum'));     // Step 5
 router.use('/settings', require('./settings'));  // CMS Settings
 router.use('/audio',    require('./audio'));     // Audio Recitations
 router.use('/quran',    require('./quran'));     // QuranJS & Ruqyah Verses API
-router.use('/seo',      require('./seo'));       // Dynamic Sitemap & IndexNow API
+router.use('/seo',        require('./seo'));        // Dynamic Sitemap & IndexNow API
+router.use('/assessment', require('./assessment')); // Hybrid Assessment & Consultation Funnel
 
 module.exports = router;

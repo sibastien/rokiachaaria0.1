@@ -393,3 +393,51 @@ model SeoIssue {
 
   @@map("seo_issues")
 }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ASSESSMENT / CONSULTATION FUNNEL
+// ═══════════════════════════════════════════════════════════════════════════
+
+/// Anonymous initial assessment & consultation funnel submission.
+/// Visitors complete a 5-question quick assessment (Stage 1) and optionally
+/// a detailed questionnaire (Stage 2) before being routed to booking.
+/// No account required — identified by a secure sessionToken.
+model Assessment {
+  id               String    @id @default(cuid())
+  sessionToken     String    @unique @map("session_token") // random 32-byte hex, stored client-side
+  status           String    @default("started")
+  // Values: started | quick_completed | detailed_started | submitted | under_review | contacted | converted | closed
+
+  quickAnswers     String?   @map("quick_answers")    @db.Text  // JSON object of Stage 1 answers
+  detailedAnswers  String?   @map("detailed_answers") @db.Text  // JSON object of Stage 2 answers
+
+  recommendation   String?   // guidance path shown: "ruqyah" | "consultation" | "information"
+
+  // Consent (required before Stage 2 contact info is stored)
+  consentGiven     Boolean   @default(false) @map("consent_given")
+  consentVersion   String?   @map("consent_version")
+  consentAt        DateTime? @map("consent_at")
+
+  // Contact info (only stored after explicit consent in Stage 2)
+  contactName      String?   @map("contact_name")
+  contactEmail     String?   @map("contact_email")
+  contactPhone     String?   @map("contact_phone")
+  preferredContact String?   @map("preferred_contact")  // "whatsapp" | "email" | "phone"
+  preferredLanguage String?  @map("preferred_language") // "ar" | "fr" | "en"
+  preferredDay     String?   @map("preferred_day")
+  preferredTime    String?   @map("preferred_time")
+  serviceRequested String?   @map("service_requested")  // "ruqyah" | "consultation" | "program" | "information"
+
+  // Admin management
+  adminNotes       String?   @map("admin_notes") @db.Text
+  assignedRaqiId   String?   @map("assigned_raqi_id")
+  bookingId        String?   @map("booking_id")  // linked booking if converted
+
+  submittedAt      DateTime? @map("submitted_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt      @map("updated_at")
+
+  @@index([status, createdAt])
+  @@index([sessionToken])
+  @@map("assessments")
+}

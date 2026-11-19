@@ -29,6 +29,7 @@ Thumbs.db
 graphify-out/
 graph.html
 .agents/
+scratch/
 # Uploaded media files
 uploads/*
 !uploads/audio/
