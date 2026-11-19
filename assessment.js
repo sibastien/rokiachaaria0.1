@@ -16,8 +16,8 @@
   const LS_KEY_DISMISSED = 'roa_assessment_dismissed';
   const LS_KEY_COMPLETED = 'roa_assessment_completed';
   const LS_KEY_TOKEN = 'roa_assessment_token';
-  const DEFAULT_WHATSAPP_NUMBER = '44743407856'; // Official Platform WhatsApp
-  const DISPLAY_WHATSAPP_NUMBER = '+44 7434 07856';
+  const DEFAULT_WHATSAPP_NUMBER = '447453407856'; // Official Platform WhatsApp
+  const DISPLAY_WHATSAPP_NUMBER = '+44 7453 407856';
 
   // ── State ─────────────────────────────────────────────────────────────────
   let sessionToken = null;
@@ -297,11 +297,11 @@
               <div style="font-size:0.72rem;color:#047857;">للتواصل والمتابعة المباشرة مع الرقاة</div>
             </div>
           </div>
-          <a href="https://wa.me/44743407856" target="_blank" dir="ltr"
+          <a href="https://wa.me/447453407856" target="_blank" dir="ltr"
              style="font-size:0.88rem;font-weight:800;color:#047857;background:#ffffff;
                     border:1px solid #6ee7b7;padding:0.3rem 0.75rem;border-radius:0.6rem;
                     text-decoration:none;display:inline-flex;align-items:center;gap:0.35rem;box-shadow:0 2px 6px rgba(16,185,129,0.15);">
-            <span>+44 7434 07856</span>
+            <span>+44 7453 407856</span>
           </a>
         </div>
       </div>
@@ -323,13 +323,13 @@
           <span>رقم الواتساب الخاص بك للتواصل وتأكيد الطلب <span style="color:#e11d48;">*</span></span>
           <span style="font-size:0.7rem;color:#059669;font-weight:600;">(مطلوب لإتمام الطلب)</span>
         </label>
-        <input id="da_phone" type="tel" required dir="ltr" placeholder="+44 7434 07856 أو رقم هاتفك مع رمز الدولة"
+        <input id="da_phone" type="tel" required dir="ltr" placeholder="+44 7453 407856 أو رقم هاتفك مع رمز الدولة"
           style="width:100%;background:#ffffff;border:1.5px solid #cbd5e1;
                  border-radius:0.75rem;padding:0.65rem 0.85rem;color:#0f172a;font-size:0.85rem;text-align:left;
                  font-family:'Cairo',sans-serif;outline:none;box-sizing:border-box;transition:border-color 0.2s;"
           onfocus="this.style.borderColor='#0284c7'" onblur="this.style.borderColor='#cbd5e1'">
         <p style="font-size:0.7rem;color:#64748b;margin:0.3rem 0 0;">
-          سنقوم بمراسلتك وتأكيد حجزك عبر الواتساب من الرقم الرسمي <strong dir="ltr" style="color:#0284c7;">+44 7434 07856</strong>.
+          سنقوم بمراسلتك وتأكيد حجزك عبر الواتساب من الرقم الرسمي <strong dir="ltr" style="color:#0284c7;">+44 7453 407856</strong>.
         </p>
       </div>
 
@@ -614,7 +614,7 @@
                    background:#10b981;color:#ffffff;font-weight:800;font-size:0.85rem;
                    text-decoration:none;display:flex;align-items:center;justify-content:center;gap:0.5rem;
                    box-shadow:0 4px 12px rgba(16,185,129,0.25);box-sizing:border-box;">
-            <span>💬 تواصل مباشرة عبر واتساب (+44 7434 07856)</span>
+            <span>💬 تواصل مباشرة عبر واتساب (+44 7453 407856)</span>
           </a>
 
           <!-- Stage 2 detailed form CTA -->
@@ -732,7 +732,7 @@
             </h4>
             <p style="font-size:0.85rem;color:#475569;line-height:1.7;margin:0 0 1.5rem;">
               شكراً لك أخي / أختي الكريمة <strong>${contactName}</strong>.<br>
-              سيقوم أحد الرقاة أو المشرفين بالتواصل معك عبر الواتساب على رقمك <strong>${contactPhone}</strong> من رقم المنصة الرسمي: <strong dir="ltr" style="color:#059669;">+44 7434 07856</strong> في أقرب وقت.
+              سيقوم أحد الرقاة أو المشرفين بالتواصل معك عبر الواتساب على رقمك <strong>${contactPhone}</strong> من رقم المنصة الرسمي: <strong dir="ltr" style="color:#059669;">+44 7453 407856</strong> في أقرب وقت.
             </p>
 
             <a href="${directWaLink}" target="_blank"
@@ -740,7 +740,7 @@
                      width:100%;padding:0.8rem;border-radius:0.875rem;
                      background:#10b981;color:#ffffff;font-weight:800;font-size:0.9rem;
                      text-decoration:none;box-shadow:0 4px 14px rgba(16,185,129,0.3);box-sizing:border-box;">
-              <span>💬 فتح محادثة الواتساب (+44 7434 07856) فوراً</span>
+              <span>💬 فتح محادثة الواتساب (+44 7453 407856) فوراً</span>
             </a>
 
             <button onclick="closeDetailedModal()"
