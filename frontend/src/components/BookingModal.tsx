@@ -19,6 +19,10 @@ export function BookingModal() {
   const [time, setTime] = useState("morning");
   const [notes, setNotes] = useState("");
 
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const minBookingDate = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, "0")}-${String(tomorrow.getDate()).padStart(2, "0")}`;
+
   // Initialize defaults from user and preselected service
   useEffect(() => {
     if (user) {
@@ -28,11 +32,9 @@ export function BookingModal() {
     if (bookingServiceType) {
       setService(bookingServiceType);
     }
-    // Set default date to tomorrow
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    setDate(tomorrow.toISOString().split("T")[0]);
-  }, [user, bookingServiceType, isBookingModalOpen]);
+    // Use the user's local calendar date for tomorrow.
+    setDate(minBookingDate);
+  }, [user, bookingServiceType, isBookingModalOpen, minBookingDate]);
 
   if (!isBookingModalOpen) return null;
 
@@ -88,6 +90,16 @@ export function BookingModal() {
             <X className="w-6 h-6" />
           </button>
         </div>
+
+        {!success && (
+          <div className="mt-4 rounded-2xl bg-sky-50 border border-sky-100 p-4">
+            <p className="text-sm font-bold text-sky-950">اطلب جلستك في 3 خطوات بسيطة</p>
+            <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] text-sky-800">
+              <span>١. بيانات التواصل</span><span>٢. نوع الجلسة</span><span>٣. موعد مناسب</span>
+            </div>
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-600">هذا طلب مبدئي؛ سيتواصل معك المنسق عبر واتساب لتأكيد الموعد وتفاصيل الجلسة.</p>
+          </div>
+        )}
 
         {success ? (
           <div className="py-8 text-center space-y-4">
@@ -201,6 +213,7 @@ export function BookingModal() {
                 <input
                   type="date"
                   required
+                  min={minBookingDate}
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500"
@@ -221,10 +234,11 @@ export function BookingModal() {
                 </select>
               </div>
             </div>
+            <p className="-mt-2 text-[11px] text-slate-500">اختر اليوم والفترة الأنسب لك. الوقت المحدد تفضيل مبدئي وسيتم تأكيده معك.</p>
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">
-                وصف موجز للحالة أو الأعراض (اختياري وسري للغاية)
+                وصف موجز للحالة أو الأعراض (اختياري)
               </label>
               <textarea
                 rows={3}
@@ -233,6 +247,7 @@ export function BookingModal() {
                 placeholder="ضيق، صداع، كوابيس مستمرة، رغبة في التحصين العام..."
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500"
               />
+              <p className="text-[11px] text-slate-500">اكتب ما تراه مناسباً فقط؛ لا تشارك معلومات لا ترغب في إرسالها.</p>
             </div>
 
             <div className="pt-2">
@@ -245,7 +260,7 @@ export function BookingModal() {
                 <span>تأكيد طلب الموعد المبدئي</span>
               </button>
               <p className="text-[11px] text-slate-400 text-center mt-2">
-                ستصلك رسالة تأكيد فوري عبر الواتساب أو البريد مع رابط الغرفة الآمنة
+                بعد إرسال الطلب، سنتواصل معك لتأكيد الموعد وإرسال تعليمات الجلسة.
               </p>
             </div>
           </form>

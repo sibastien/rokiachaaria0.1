@@ -3,19 +3,29 @@
 # =============================================================================
 
 # --- Dependencies ---
+node_modules
 node_modules/
+**/node_modules
 **/node_modules/
 .pnp
 .pnp.js
 
 # --- Build Outputs & Caches (Crucial for fast git push) ---
+.next
 .next/
+**/.next
 **/.next/
+out
 out/
+**/out
 **/out/
+dist
 dist/
+**/dist
 **/dist/
+build
 build/
+**/build
 **/build/
 .open-next/
 **/.open-next/

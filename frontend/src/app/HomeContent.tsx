@@ -197,14 +197,14 @@ export default function HomeContent() {
   return (
     <div className="flex-grow">
       {/* ── HERO SECTION ──────────────────────────────────────────────── */}
-      <section id="hero" className="relative overflow-hidden py-14 lg:py-24 pattern-bg">
+      <section id="hero" className="relative overflow-hidden py-10 sm:py-14 lg:py-24 pattern-bg">
         <div className="absolute -top-24 right-1/4 w-96 h-96 bg-sky-200/40 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute top-1/2 left-10 w-80 h-80 bg-sky-300/20 rounded-full blur-2xl pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 text-right">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-100/80 text-sky-700 text-xs sm:text-sm font-bold mb-6 border border-sky-200/60 shadow-xs">
+              <div className="inline-flex max-w-full flex-wrap items-center justify-center sm:justify-start gap-2 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-sky-100/80 text-sky-700 text-xs sm:text-sm font-bold mb-6 border border-sky-200/60 shadow-xs">
                 <CheckCircle2 className="w-4 h-4 text-sky-600" />
                 <span>منهج نبوي قويم • جلسات خاصة مشفّرة • راحة وطمأنينة</span>
               </div>
@@ -222,34 +222,34 @@ export default function HomeContent() {
                 المعتمدين والمشايخ الموثوقين، وفق هدي المصطفى ﷺ، بدون خرافات أو ادعاءات باطلة.
               </p>
 
-              <div className="flex flex-wrap gap-4 items-center">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 items-stretch sm:items-center">
                 <button
                   onClick={() => openBookingModal()}
-                  className="px-7 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold shadow-lg shadow-sky-600/25 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer"
+                  className="max-w-full justify-center px-5 sm:px-7 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold shadow-lg shadow-sky-600/25 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer"
                 >
                   <span>احجز جلستك الآن</span>
                   <ArrowLeft className="w-5 h-5" />
                 </button>
                 <a
                   href="#how-it-works"
-                  className="px-6 py-3.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-sky-800 font-semibold shadow-xs transition-all duration-200 flex items-center gap-2"
+                  className="max-w-full justify-center px-4 sm:px-6 py-3.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-sky-800 font-semibold shadow-xs transition-all duration-200 flex items-center gap-2 text-sm sm:text-base"
                 >
                   <Video className="w-4 h-4 text-sky-500" />
                   <span>كيف تجري الجلسة عن بعد؟</span>
                 </a>
               </div>
 
-              <div className="mt-10 pt-8 border-t border-sky-100 grid grid-cols-3 gap-4 text-slate-700">
-                <div>
-                  <div className="text-2xl font-black text-sky-700">+12,500</div>
+              <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-sky-100 grid grid-cols-3 gap-2 sm:gap-4 text-slate-700 text-center sm:text-right">
+                <div className="min-w-0">
+                  <div className="text-xl sm:text-2xl font-black text-sky-700">+12,500</div>
                   <div className="text-xs text-slate-500">جلسة تمت بأمان</div>
                 </div>
-                <div>
-                  <div className="text-2xl font-black text-sky-700">100%</div>
+                <div className="min-w-0">
+                  <div className="text-xl sm:text-2xl font-black text-sky-700">100%</div>
                   <div className="text-xs text-slate-500">كتاب الله وسنة نبيه</div>
                 </div>
-                <div>
-                  <div className="text-2xl font-black text-sky-700">4.9/5</div>
+                <div className="min-w-0">
+                  <div className="text-xl sm:text-2xl font-black text-sky-700">4.9/5</div>
                   <div className="text-xs text-slate-500">تقييم الراحة والرضا</div>
                 </div>
               </div>
