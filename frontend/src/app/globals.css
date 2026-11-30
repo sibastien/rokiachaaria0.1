@@ -7,6 +7,8 @@
 html {
   scroll-behavior: smooth;
   direction: rtl;
+  width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -15,6 +17,9 @@ body {
   color: #1e293b;
   margin: 0;
   padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* ── Universal Pointer Cursor on All Clickable & Interactive Elements ────── */

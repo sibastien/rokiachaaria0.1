@@ -48,9 +48,10 @@ export function Header() {
         <span className="inline-flex items-center justify-center p-1 bg-white/20 rounded-full">
           <ShieldCheck className="w-3.5 h-3.5 text-white" />
         </span>
-        <span className="truncate">
+        <span className="hidden sm:inline truncate">
           جميع الرقاة لدينا معتمدون ومجازون في قراءة القرآن الكريم والسنة النبوية الصحيحة بلا بدع
         </span>
+        <span className="sm:hidden">رقاة معتمدون على منهج القرآن والسنة</span>
         <Link
           href="/ruqyah-online"
           className="underline decoration-white/60 hover:text-sky-100 font-semibold mr-1 transition-colors shrink-0 hidden sm:inline"
@@ -61,22 +62,22 @@ export function Header() {
 
       {/* Main Glass Header */}
       <header className="sticky top-0 z-40 sky-glass border-b border-sky-100/80 transition-all duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 gap-2 sm:gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 sm:h-20 gap-1 sm:gap-4">
             {/* 1. Brand Logo (Fixed Dimensions) */}
-            <Link href="/" className="flex items-center gap-3 shrink-0 group select-none">
-              <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center p-1 shadow-md shadow-sky-500/10 border border-sky-100 group-hover:scale-105 transition-transform duration-300 shrink-0 overflow-hidden">
+            <Link href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 group select-none">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white flex items-center justify-center p-1 shadow-md shadow-sky-500/10 border border-sky-100 group-hover:scale-105 transition-transform duration-300 shrink-0 overflow-hidden">
                 <img
                   src="/images/logo.png"
                   alt="شعار منصة الرقية الشرعية أونلاين"
                   className="w-full h-full object-contain"
                 />
               </div>
-              <div className="shrink-0">
-                <span className="text-xl font-extrabold text-sky-950 tracking-tight block leading-tight">
+              <div className="min-w-0">
+                <span className="text-base sm:text-xl font-extrabold text-sky-950 tracking-tight block leading-tight whitespace-nowrap">
                   الرقية الشرعية
                 </span>
-                <span className="text-xs font-semibold text-sky-600 tracking-wider flex items-center gap-1.5 leading-normal">
+                <span className="text-[10px] sm:text-xs font-semibold text-sky-600 tracking-wider flex items-center gap-1.5 leading-normal whitespace-nowrap">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                   أونلاين المعتمدة
                 </span>
@@ -124,22 +125,22 @@ export function Header() {
             </nav>
 
             {/* 3. Actions / CTA (Consistent Fixed Height & Strict Width Limits) */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-3 shrink-0">
               {user ? (
                 /* Logged-In User Menu (Compact Fixed-Width Pill + Dropdown) */
                 <div className="relative shrink-0" ref={dropdownRef}>
                   <button
                     type="button"
                     onClick={() => setUserDropdownOpen((prev) => !prev)}
-                    className="inline-flex items-center gap-2 h-10 px-2.5 sm:px-3 rounded-xl text-xs font-bold text-sky-950 bg-sky-50 hover:bg-sky-100 border border-sky-200/90 transition-all cursor-pointer shadow-2xs max-w-[140px] sm:max-w-[170px]"
+                    className="inline-flex items-center justify-center gap-2 h-10 w-10 sm:w-auto px-2.5 sm:px-3 rounded-xl text-xs font-bold text-sky-950 bg-sky-50 hover:bg-sky-100 border border-sky-200/90 transition-all cursor-pointer shadow-2xs max-w-[140px] sm:max-w-[170px]"
                     title={user.name}
                   >
                     <div className="w-6 h-6 rounded-lg bg-sky-600 text-white flex items-center justify-center font-bold text-[11px] shrink-0">
                       <span>{user.name?.trim().charAt(0) || "م"}</span>
                     </div>
-                    <span className="truncate text-right block flex-1 font-medium">{user.name}</span>
+                    <span className="hidden sm:block truncate text-right flex-1 font-medium">{user.name}</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${
+                      className={`hidden sm:block w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${
                         userDropdownOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -210,11 +211,11 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => openBookingModal()}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 px-3.5 sm:px-5 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-500 shadow-md shadow-sky-600/20 active:scale-95 transition-all duration-200 shrink-0 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1 sm:gap-2 h-10 px-2.5 sm:px-5 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-500 shadow-md shadow-sky-600/20 active:scale-95 transition-all duration-200 shrink-0 cursor-pointer whitespace-nowrap"
               >
                 <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span className="hidden sm:inline">حجز جلسة خاصة</span>
-                <span className="sm:hidden">حجز جلسة</span>
+                <span className="sm:hidden">حجز</span>
               </button>
 
               {/* Mobile Hamburger Toggle */}
