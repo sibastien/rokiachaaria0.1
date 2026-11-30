@@ -1,0 +1,15 @@
+{
+  "name": "ruqyah-online-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "منصة الرقية الشرعية أونلاين — Frontend (Next.js) & Backend (NestJS)",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "start:frontend": "npm --prefix frontend start",
+    "dev:server": "npm --prefix server run dev",
+    "build:server": "npm --prefix server run build",
+    "start:server": "npm --prefix server start",
+    "build": "npm run build:server && npm run build:frontend"
+  }
+}

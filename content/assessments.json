@@ -1,3 +1,29 @@
 {
-  "assessments": []
+  "assessments": [
+    {
+      "id": "0c6487ffb8e7a2978b91",
+      "sessionToken": "a3b034711f39a9813ad9e62b9ee3bd071821854150bfc070c9625ae285f5b377",
+      "status": "started",
+      "quickAnswers": null,
+      "detailedAnswers": null,
+      "recommendation": null,
+      "consentGiven": false,
+      "consentVersion": null,
+      "consentAt": null,
+      "contactName": null,
+      "contactEmail": null,
+      "contactPhone": null,
+      "preferredContact": null,
+      "preferredLanguage": null,
+      "preferredDay": null,
+      "preferredTime": null,
+      "serviceRequested": null,
+      "adminNotes": null,
+      "assignedRaqiId": null,
+      "bookingId": null,
+      "submittedAt": null,
+      "createdAt": "2026-11-21T20:22:09.786Z",
+      "updatedAt": "2026-11-21T20:22:09.786Z"
+    }
+  ]
 }

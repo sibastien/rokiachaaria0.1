@@ -1,13 +1,19 @@
 # Environment Variables — NEVER commit these!
 .env
-.env.local
-.env.production
+.env.*
+!.env.example
 
 # Node Modules
 node_modules/
+**/node_modules/
 
-# Prisma generated client (re-generated on install)
+# Prisma generated client
 node_modules/.prisma/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
 
 # Logs
 logs/
