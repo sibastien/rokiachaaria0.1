@@ -1,36 +1,102 @@
-# Dependencies
-node_modules/
-server/node_modules/
-mcp-server/node_modules/
+# =============================================================================
+# Root .gitignore — Ruqyah Online Platform
+# =============================================================================
 
-# Environment variables
+# --- Dependencies ---
+node_modules/
+**/node_modules/
+.pnp
+.pnp.js
+
+# --- Build Outputs & Caches (Crucial for fast git push) ---
+.next/
+**/.next/
+out/
+**/out/
+dist/
+**/dist/
+build/
+**/build/
+.open-next/
+**/.open-next/
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# --- Cache & Temp Directories ---
+.turbo/
+**/.turbo/
+.swc/
+**/.swc/
+.cache/
+**/.cache/
+.eslintcache
+tmp/
+**/tmp/
+temp/
+**/temp/
+*.tmp
+*.temp
+
+# --- Environment & Credentials (NEVER push secrets) ---
 .env
 .env.*
 !.env.example
-server/.env
-server/.env.*
+*.env
+*.env.*
+!*.env.example
+server/.env*
 !server/.env.example
+frontend/.env*
+!frontend/.env.example
 
-# Logs
+# --- Database & Local Storage ---
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+dev.db
+server/prisma/*.db
+server/prisma/*.db-journal
+
+# --- Logs ---
+logs/
+**/logs/
 *.log
 npm-debug.log*
-logs/
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# Editor & OS
+# --- Testing & Coverage ---
+coverage/
+**/coverage/
+.nyc_output/
+
+# --- IDE & OS Files ---
 .DS_Store
+.DS_Store?
+._*
 Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
 .vscode/
 .idea/
+*.sublime-project
+*.sublime-workspace
 *.winmd
-*.pdf
 *.exe
 
-# Graphify analysis outputs
+# --- Analysis & Agent scratchpads ---
 graphify-out/
 graph.html
 .agents/
 scratch/
-# Uploaded media files
+
+# --- Uploads / Media (Keep folder structure, ignore uploaded binaries) ---
 uploads/*
 !uploads/audio/
 !uploads/audio/.gitkeep
+!uploads/.gitkeep

@@ -21,8 +21,8 @@
     ],
     "author": "هيئة الرقاة الشرعية المعتمدة",
     "read_time": "5 دقائق",
-    "cover_image_url": "https://images.unsplash.com/photo-1584286595398-a59f21d313f5?auto=format&fit=crop&w=1200&q=80",
-    "cover_image_alt": "بيت مسلم هادئ تملؤه السكينة والقرآن الكريم",
+    "cover_image_url": "/images/blog/home-protection.jpg",
+    "cover_image_alt": "تحصين البيت من الشياطين والسحر بالقرآن الكريم وسورة البقرة",
     "faq": [
       {
         "question": "ما هي أهم الخطوات النبوية لتحصين المنزل من الشياطين؟",
@@ -63,8 +63,8 @@
     ],
     "author": "هيئة الرقاة الشرعية المعتمدة",
     "read_time": "5 دقائق",
-    "cover_image_url": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1200&q=80",
-    "cover_image_alt": "عيدان ومسحوق القسط الهندي الطبيعي في الطب النبوي الشريف",
+    "cover_image_url": "/images/blog/qust-al-hindi.jpg",
+    "cover_image_alt": "فوائد واستخدام القسط الهندي في الطب النبوي الشريف",
     "faq": [
       {
         "question": "ما الفرق الجوهري بين القسط الهندي والقسط البحري؟",
@@ -105,8 +105,8 @@
     ],
     "author": "هيئة الرقاة الشرعية المعتمدة",
     "read_time": "6 دقائق",
-    "cover_image_url": "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1200&q=80",
-    "cover_image_alt": "مصحف مفتوح وآيات إبطال السحر مكتوبة من القرآن الكريم",
+    "cover_image_url": "/images/blog/ayat-sihr.jpg",
+    "cover_image_alt": "آيات إبطال السحر مكتوبة من القرآن الكريم",
     "faq": [
       {
         "question": "هل يمكن للمريض رقية نفسه دون الحاجة للذهاب إلى راقٍ؟",
@@ -146,8 +146,8 @@
     ],
     "author": "د. يوسف النابلسي (إشراف هيئة التحرير)",
     "read_time": "4 دقائق",
-    "cover_image_url": null,
-    "cover_image_alt": null,
+    "cover_image_url": "/images/blog/daily-adhkar.jpg",
+    "cover_image_alt": "أذكار التحصين اليومي وأوراد الصباح والمساء",
     "faq": [
       {
         "question": "ما هي أهم 5 أذكار للتحصين اليومي؟",
@@ -183,8 +183,8 @@
     ],
     "author": "الشيخ عمر القاسم (إشراف هيئة التحرير)",
     "read_time": "6 دقائق",
-    "cover_image_url": null,
-    "cover_image_alt": null,
+    "cover_image_url": "/images/blog/evil-eye.jpg",
+    "cover_image_alt": "أعراض الإصابة بالعين والحسد وكيف ترقي نفسك",
     "faq": [
       {
         "question": "ما هي أهم أعراض الإصابة بالعين والحسد؟",
@@ -220,8 +220,8 @@
     ],
     "author": "د. عبد الرحمن السعدي (إشراف هيئة التحرير)",
     "read_time": "5 دقائق",
-    "cover_image_url": null,
-    "cover_image_alt": null,
+    "cover_image_url": "/images/blog/ruqyah-differences.jpg",
+    "cover_image_alt": "الفرق الجوهري بين الرقية الشرعية والكهانة المحرمة",
     "faq": [
       {
         "question": "ما هو الفرق الجوهري بين الرقية والكهانة؟",
@@ -257,11 +257,62 @@
     ],
     "author": "هيئة الرقاة الشرعية المعتمدة",
     "read_time": "2 دقائق",
-    "cover_image_url": null,
-    "cover_image_alt": null,
+    "cover_image_url": "/images/blog/evil-eye.jpg",
+    "cover_image_alt": "الرقية الشرعية للعين والحسد بالسنة النبوية",
     "faq": [],
     "published_at": "2026-10-02T10:47:26.218Z",
     "created_at": "2026-10-02T10:47:26.218Z",
     "updated_at": "2026-10-02T10:47:26.218Z"
+  },
+  {
+    "id": "art_1790938000001_seed1",
+    "title": "حصن المسلم المتين: 5 أذكار تحفظك طوال يومك وليلتك",
+    "slug": "hisn-almuslim-5-adhkar-protection",
+    "category_id": "adhkar",
+    "category_name": "الأذكار والتحصين",
+    "status": "published",
+    "excerpt": "كنوز نبوية عظيمة تحصنك من كل سوء بكلمات يسيرة لا تستغرق أكثر من خمس دقائق يومياً.",
+    "content": "## حصن المسلم المتين\n\nقال النبي ﷺ: «مَن قالَ: بسمِ اللهِ الذي لا يَضُرُّ مع اسمِهِ شيءٌ في الأرضِ ولا في السماءِ وهو السميعُ العليمُ، ثلاثَ مراتٍ، لم تُصِبْهُ فجأةُ بلاءٍ حتى يُصبِحَ».",
+    "author": "د. يوسف النابلسي",
+    "read_time": "3 دقائق",
+    "published_at": "2026-09-19T20:00:00.000Z",
+    "created_at": "2026-09-19T20:00:00.000Z",
+    "updated_at": "2026-09-19T20:00:00.000Z",
+    "cover_image_url": "/images/blog/daily-adhkar.jpg",
+    "cover_image_alt": "حصن المسلم: 5 أذكار تحفظك طوال اليوم والليلة"
+  },
+  {
+    "id": "art_1790938000002_seed2",
+    "title": "أعراض الإصابة بالعين وكيف ترقي نفسك في بيتك",
+    "slug": "symptoms-of-evil-eye-and-home-ruqyah",
+    "category_id": "hasad",
+    "category_name": "العين والحسد",
+    "status": "published",
+    "excerpt": "خطوات ميسرة وعملية لرشح النفس بالمعوذات والنفث، وأثر الوضوء والذكر في رد كيد الحاسدين.",
+    "content": "## أعراض الإصابة بالعين وكيف ترقي نفسك\n\nالعين حق كما قال النبي ﷺ: «العينُ حقٌّ ولو كان شيءٌ سابقَ القدَرَ سبقتْهُ العينُ».",
+    "author": "الشيخ عمر القاسم",
+    "read_time": "6 دقائق",
+    "published_at": "2026-09-19T20:00:00.000Z",
+    "created_at": "2026-09-19T20:00:00.000Z",
+    "updated_at": "2026-09-19T20:00:00.000Z",
+    "cover_image_url": "/images/blog/evil-eye.jpg",
+    "cover_image_alt": "أعراض الإصابة بالعين وكيف ترقي نفسك في بيتك"
+  },
+  {
+    "id": "art_1790938000003_seed3",
+    "title": "الفرق الجوهري بين الرقية الشرعية والكهانة المحرمة",
+    "slug": "difference-between-ruqyah-and-sorcery",
+    "category_id": "sunnah",
+    "category_name": "السنة النبوية",
+    "status": "published",
+    "excerpt": "كيف يعرف المسلم الراقي الشرعي الصادق الذي يكتفي بكتاب الله، وما هي علامات الدجالين التي يجب الحذر منها؟",
+    "content": "## الفرق الجوهري بين الرقية الشرعية والكهانة المحرمة\n\nالحمد لله والصلاة والسلام على رسول الله.",
+    "author": "د. عبد الرحمن السعدي",
+    "read_time": "4 دقائق",
+    "published_at": "2026-09-19T20:00:00.000Z",
+    "created_at": "2026-09-19T20:00:00.000Z",
+    "updated_at": "2026-09-19T20:00:00.000Z",
+    "cover_image_url": "/images/blog/ruqyah-differences.jpg",
+    "cover_image_alt": "الفرق بين الرقية الشرعية والكهانة المحرمة"
   }
 ]

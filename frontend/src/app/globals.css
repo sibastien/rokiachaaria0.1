@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --font-cairo: 'Cairo', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  direction: rtl;
+}
+
+body {
+  font-family: var(--font-cairo), system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Universal Pointer Cursor on All Clickable & Interactive Elements ────── */
+a,
+a *,
+button,
+button *,
+[role="button"],
+[role="button"] *,
+[role="tab"],
+[role="tab"] *,
+[role="link"],
+[role="link"] *,
+[role="checkbox"],
+[role="checkbox"] *,
+[role="switch"],
+[role="switch"] *,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+input[type="file"],
+select,
+option,
+label,
+label *,
+summary,
+summary *,
+.cursor-pointer,
+.cursor-pointer * {
+  cursor: pointer !important;
+}
+
+/* Text Inputs retain text selection cursor */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="search"],
+input[type="number"],
+input[type="url"],
+input:not([type]),
+textarea {
+  cursor: text !important;
+}
+
+/* Disabled states */
+button:disabled,
+button:disabled *,
+[role="button"]:disabled,
+[role="button"]:disabled *,
+input:disabled,
+select:disabled,
+textarea:disabled,
+.disabled,
+.disabled * {
+  cursor: not-allowed !important;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f9ff;
+}
+::-webkit-scrollbar-thumb {
+  background: #7dd3fc;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0284c7;
+}
+
+/* Glassmorphism */
+.sky-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.sky-glass-dark {
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Pattern background */
+.pattern-bg {
+  background-color: #ffffff;
+  background-image: radial-gradient(#bae6fd 0.75px, transparent 0.75px), radial-gradient(#bae6fd 0.75px, #ffffff 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.article-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(14, 165, 233, 0.15);
+}
+
+/* Navy custom colors helper */
+.bg-navy-900 { background-color: #0f172a; }
+.bg-navy-800 { background-color: #1e293b; }
+.text-navy-900 { color: #0f172a; }
+.text-navy-800 { color: #1e293b; }
