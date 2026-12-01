@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Cairo } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
@@ -81,6 +82,12 @@ export default function RootLayout({
     <html lang="ar" dir="rtl" className={`${cairo.variable} scroll-smooth`}>
       <head>
         <link rel="canonical" href="https://roqiaonline.com/" />
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5373772264489652"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
         {/* Schema JSON-LD */}
         <script
           type="application/ld+json"
